@@ -99,7 +99,7 @@ async function stampTree(dir, base, replacements) {
   let changed = 0;
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    const rel = path.relative(base, full);
+    const rel = path.relative(base, full).replace(/\\/g, "/");
     if (entry.isDirectory()) { changed += await stampTree(full, base, replacements); continue; }
     if (!/\.(html|css|js|json|hocon|md)$/.test(entry.name)) continue;
     if (GENERATED.some((re) => re.test(rel))) continue;

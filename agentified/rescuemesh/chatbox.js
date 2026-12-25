@@ -1,6 +1,6 @@
-/* RescueMesh AI chatbox — slide-over panel hosting the OFFICIAL runtime
-   assistant mount (#agent-app). Live AI only via visitor BYOK key entered
-   in the runtime's own AI model settings; guide answers below are
+/* RescueMesh AI chatbox — hosted AI first (main site, /api/chat, no visitor
+   key). Official BYOK runtime mount (#agent-app) is demoted to a collapsed
+   Advanced section for Open Agentic Web conformance. Guide answers are
    deterministic help content, clearly labelled, never faked AI replies. */
 (() => {
   const fab = document.querySelector(".ai-fab");
@@ -11,7 +11,7 @@
     ["Run the Evening Harvest demo", "Use the demo button below (or ask the live agent with your key). It allocates 40 synthetic meals: 25 to Seva Kitchen, 15 to Hope Tiffin, then needs your approval before dispatch."],
     ["What if Hope withdraws?", "Rescue Recovery invalidates Hope's offer, shows 15 unmet meals, re-asks Seva's recovery window, replans 40/40 and asks for fresh approval. It never silently dispatches the old plan."],
     ["Why was the milk batch rejected?", "Hope Tiffin is dairy-free. Batch B1 declares milk, so deterministic allergen rules reject it there; B2 (dairy-free) and B3 are accepted. Safety is code, not AI opinion."],
-    ["How do I add my API key?", "Get a Mozilla Otari (recommended) or OpenRouter key, open this panel, tap ⚙ AI model settings in the assistant, choose the provider and paste the key there. It stays in your browser — never paste it in chat, code, or send it to anyone. No key? The labelled deterministic demo still works fully."],
+    ["Do I need an API key?", "No. RescueMesh AI is hosted and works automatically — just ask. A bring-your-own-key Open Agentic Web agent is available under Advanced for judges who want peer-site agent calls with their own provider."],
     ["Explain Rescue Recovery", "When a partner withdraws, the coordinator identifies affected meals, discovers alternative capacity, rechecks diet/allergen/transport, shows a before/after diff, and requires fresh human approval."],
   ];
   const panel = document.createElement("section");
@@ -23,23 +23,25 @@
   panel.innerHTML = `
     <div class="chatbox-head">
       <div><strong>${agentName} Agent</strong>
-      <span class="chatbox-status" role="status">Guide ready · add your key for live AI</span></div>
+      <span class="chatbox-status" role="status">${isMain ? "RescueMesh AI · Online · no key needed" : "Guide ready · hosted AI on the main site"}</span></div>
       <div class="chatbox-actions">
-        <button type="button" class="chatbox-gear prompt-chip" aria-label="Open AI model settings to connect your Otari or OpenRouter key"><span aria-hidden="true">⚙</span> AI model settings</button>
         <button type="button" class="chatbox-close" aria-label="Close assistant panel">×</button>
       </div>
     </div>
-    <p class="chatbox-keystrip">To use <strong>live AI</strong>: tap <strong>⚙ AI model settings</strong> above →
-      <strong>Connect with Otari</strong> (or paste your Otari/OpenRouter key) → choose a model → save.
-      Your key stays in your browser — never paste it in chat or code.</p>
     <div class="chatbox-body" data-lenis-prevent>
-      <p class="chatbox-note">Specialised in RescueMesh. <strong>Guide</strong> answers are instant help
-      content (not AI). <strong>Live AI</strong> chat below runs the official agent in your
-      browser with your own Otari/OpenRouter key — synthetic demo data only.</p>
+      <p class="chatbox-note">${isMain
+        ? "<strong>RescueMesh AI is online</strong> — ask anything, no API key or sign-in needed. Synthetic demo data only; safety decisions are deterministic code."
+        : "Instant <strong>Guide</strong> answers here. For realtime AI chat and tickets, use <strong>RescueMesh AI</strong> on the main site — no API key needed."}</p>
+      <div class="chatbox-hosted"></div>
       <div class="prompt-chips chatbox-chips" role="group" aria-label="Quick prompts"></div>
       <div class="chatbox-guide" aria-live="polite"></div>
-      <div class="chatbox-hosted"></div>
-      <div class="chatbox-mount"></div>
+      <details class="chatbox-advanced">
+        <summary>Advanced: Open Agentic Web agent (bring your own key)</summary>
+        <p class="small muted">For judges/developers: the official runtime agent can call peer
+        sites with your own provider key and your consent. Everyday questions above need no key.</p>
+        <button type="button" class="chatbox-gear prompt-chip" aria-label="Open advanced AI model settings"><span aria-hidden="true">⚙</span> AI model settings</button>
+        <div class="chatbox-mount"></div>
+      </details>
     </div>`;
   document.body.append(panel);
   const chips = panel.querySelector(".chatbox-chips");
@@ -47,7 +49,7 @@
   const mountSlot = panel.querySelector(".chatbox-mount");
   const statusPill = panel.querySelector(".chatbox-status");
   const gearBtn = panel.querySelector(".chatbox-gear");
-  const keyStrip = panel.querySelector(".chatbox-keystrip");
+  let sendHosted = null;
   let lastFocus = null, moved = false, settingsTimer = null;
 
   function showGuide(q, a) {
@@ -60,14 +62,14 @@
     box.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   function fillChat(text) {
-    const input = panel.querySelector("#ns-input, textarea, input[type='text']");
-    if (input) { input.focus(); input.value = text; input.dispatchEvent(new Event("input", { bubbles: true })); }
-    else showGuide(text, "Live AI is still loading or needs your key first — tap ⚙ AI model settings in the assistant below, add an Otari/OpenRouter key, then paste this prompt.");
+    if (sendHosted) { sendHosted(text); return; }
+    const hit = HELP.find(([q]) => q === text);
+    if (hit) showGuide(hit[0], hit[1]);
   }
   for (const [q, a] of HELP) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "prompt-chip"; b.textContent = q;
-    b.addEventListener("click", () => { showGuide(q, a); if (!q.startsWith("How do I")) fillChat(q); });
+    b.addEventListener("click", () => { if (sendHosted) fillChat(q); else showGuide(q, a); });
     chips.append(b);
   }
   const demoBtn = document.querySelector("#start-demo, #launch-demo");
@@ -101,24 +103,19 @@
     if (status) {
       const sync = () => {
         const t = status.textContent || "";
-        statusPill.textContent = /needs your|API key/i.test(t) ? "Guide ready · add your key for live AI"
-          : /connected/i.test(t) ? "Live AI connected · your key, your browser"
-          : /could not load/i.test(t) ? "Guide ready · live AI unavailable here" : "Loading live assistant…";
-        keyStrip.hidden = /connected/i.test(t) && !/needs your/i.test(t);
+        if (!isMain) statusPill.textContent = "Guide ready · hosted AI on the main site";
       };
       sync(); new MutationObserver(sync).observe(status, { childList: true, characterData: true, subtree: true });
     }
   }
   function settingsFallback() {
     showGuide("⚙ AI model settings",
-      "The live assistant could not load here (for example in a check-preview), so its settings cannot open on this page. "
-      + "On the deployed/local RescueMesh site: tap Ask the Agent, then the ⚙ AI model settings button at the top of this panel — "
-      + "it opens the official runtime settings, where you choose Connect with Otari (sign in at otari.ai and approve a key for this site) "
-      + "or paste your own Otari/OpenRouter key, choose a model and Save and start. Your key is stored only in your browser by the "
-      + "official runtime — never paste it in chat, code, or send it to anyone. Without a key, the labelled deterministic demo and Guide still work.");
+      "The advanced agent could not load here. Everyday RescueMesh AI above needs no key. "
+      + "Advanced is only for judges/developers who want peer-site agent calls with their own provider key, entered in the official runtime settings and stored only in their browser.");
   }
   function openSettings(from) {
     if (panel.hidden) open(from || gearBtn);
+    const adv = panel.querySelector(".chatbox-advanced"); if (adv) adv.open = true;
     gearBtn.setAttribute("aria-busy", "true");
     let tries = 0, done = false;
     clearInterval(settingsTimer);
@@ -153,7 +150,7 @@
     requestAnimationFrame(() => panel.classList.add("is-open"));
     fab.setAttribute("aria-expanded", "true");
     document.documentElement.classList.add("chatbox-open");
-    (panel.querySelector("#ns-input") || panel.querySelector(".chatbox-close")).focus({ preventScroll: true });
+    (panel.querySelector("#hosted-input") || panel.querySelector(".chatbox-close")).focus({ preventScroll: true });
   }
   function close() {
     clearInterval(settingsTimer); gearBtn.removeAttribute("aria-busy");
@@ -226,6 +223,7 @@
     box.querySelector(".hosted-ticket-btn").addEventListener("click", () => {
       ticketForm.hidden = !ticketForm.hidden;
       if (!ticketForm.hidden) ticketForm.querySelector("[name=subject]").focus(); });
+    sendHosted = (text) => { input.value = text; form.requestSubmit(); };
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); const text = input.value.trim(); if (!text) return;
       input.value = ""; addMsg("user", text); history.push({ role: "user", content: text });
@@ -236,12 +234,15 @@
         const data = await r.json().catch(() => ({}));
         typing.remove();
         if (!r.ok) throw new Error(data.error || "Hosted AI unavailable.");
-        addMsg("ai", data.reply); history.push({ role: "assistant", content: data.reply }); window.rmTrack && window.rmTrack("hosted_chat_used");
+        statusPill.textContent = "RescueMesh AI · Online · no key needed"; addMsg("ai", data.reply); history.push({ role: "assistant", content: data.reply }); window.rmTrack && window.rmTrack("hosted_chat_used");
         if (data.suggestTicket) { ticketForm.hidden = false;
           addMsg("ai", "I opened the ticket form below — submit it and you'll get a ticket number."); }
       } catch (err) { typing.remove();
-        addMsg("ai", (err.message || "Hosted AI unavailable here.") +
-          " You can still use the Guide chips above, create a ticket below, or the BYOK agent further down."); }
+        const m = addMsg("ai", "Sorry — RescueMesh AI could not answer just now. Please retry, use a quick prompt, or create a ticket below.");
+        const retry = document.createElement("button"); retry.type = "button";
+        retry.className = "prompt-chip"; retry.textContent = "↻ Retry";
+        retry.addEventListener("click", () => sendHosted(text)); m.append(document.createElement("br"), retry);
+        statusPill.textContent = "RescueMesh AI · reconnecting…"; }
     });
     ticketForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -259,6 +260,13 @@
         window.rmTrack && window.rmTrack("ticket_created"); ticketForm.reset();
       } catch (err) { status.textContent = "⚠️ " + err.message; }
     });
+  }
+  if (!isMain) {
+    const box = panel.querySelector(".chatbox-hosted");
+    box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
+      <span class="chatbox-tag">Hosted · no key needed</span></div>
+      <p class="small muted">Realtime AI chat and support tickets run on the main RescueMesh site.</p>
+      <p><a class="btn accent" href="https://rescuemesh-coordinator.vercel.app/#assistant">Open RescueMesh AI</a></p>`;
   }
   if (!document.querySelector("#agent-app")) hostMount();
   if (location.hash === "#assistant") open(fab);

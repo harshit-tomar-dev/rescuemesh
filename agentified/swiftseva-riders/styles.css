@@ -572,3 +572,47 @@ html.chatbox-open .ai-fab{opacity:0;pointer-events:none}
 .chatbox-keystrip[hidden]{display:none}
 .chatbox-head{flex-wrap:wrap}
 @media (max-width:560px){.chatbox-gear{padding:.55rem .7rem;font-size:.85rem}}
+
+/* ---- Phase 7: hosted-AI-first + layout/text alignment fixes ---- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%}
+img,svg,video,canvas{max-width:100%;height:auto}
+h1,h2,h3,p,li,a,button{overflow-wrap:break-word}
+.grid>* ,.cols2>* ,.card{min-width:0}
+.card p,.card li{line-height:1.55}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.controls .btn,.controls button{white-space:normal;text-align:center}
+.prompt-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.prompt-chip{white-space:normal;text-align:left;line-height:1.35;height:auto}
+footer a{overflow-wrap:anywhere}
+table{display:block;max-width:100%;overflow-x:auto}
+.chatbox-panel{height:100dvh;max-height:100dvh}
+.chatbox-head{align-items:flex-start}
+.chatbox-head>div{min-width:0}
+.chatbox-status{display:block;margin-top:.15rem;line-height:1.35}
+.chatbox-advanced,.advanced-note{margin-top:1rem;border:1px solid #DCC7AC;border-radius:12px;padding:.7rem .9rem;background:#FFFDF8}
+.chatbox-advanced summary,.advanced-note summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.chatbox-hosted{border:1px solid #DCC7AC;background:#FFFDF8;border-radius:14px;padding:.9rem;margin:.8rem 0}
+.hosted-head{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hosted-log{display:flex;flex-direction:column;gap:.5rem;max-height:320px;overflow-y:auto;margin:.6rem 0}
+.hosted-msg{padding:.55rem .75rem;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.hosted-msg.user{background:#5C4033;color:#FFFDF8;align-self:flex-end;max-width:88%}
+.hosted-msg.ai{background:#EFE3D3;color:#2E211A;align-self:flex-start;max-width:92%}
+.hosted-msg.typing{opacity:.75;font-style:italic}
+.hosted-form{display:flex;gap:.5rem;align-items:flex-end}
+.hosted-form textarea{flex:1;min-width:0;min-height:44px;resize:vertical}
+.hosted-ticket{display:flex;flex-direction:column;gap:.55rem;margin-top:.7rem}
+.hosted-ticket[hidden]{display:none}
+.hosted-ticket label{display:flex;flex-direction:column;gap:.25rem;font-weight:600}
+.hosted-ticket input,.hosted-ticket select,.hosted-ticket textarea,.hosted-form textarea{font:inherit;padding:.55rem;border:1px solid #DCC7AC;border-radius:10px;background:#fff;color:#2E211A;width:100%}
+.ai-fab{bottom:max(1rem,env(safe-area-inset-bottom));right:max(1rem,env(safe-area-inset-right));max-width:calc(100vw - 2rem)}
+@media (max-width:700px){
+  .grid.cols2,.cols2{grid-template-columns:1fr!important}
+  .site-header .wrap{flex-wrap:wrap;row-gap:.4rem}
+  .main-nav,.primary-nav{flex-wrap:wrap}
+  .hero h1{font-size:clamp(2rem,11vw,3.2rem);line-height:1.08}
+  .chatbox-body{padding:.85rem .85rem 1.6rem}
+  .hosted-form{flex-direction:column;align-items:stretch}
+  .hosted-form .btn{width:100%}
+  .controls .btn,.controls button{flex:1 1 auto}
+}

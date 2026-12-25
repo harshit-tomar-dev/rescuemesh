@@ -371,17 +371,18 @@ document.addEventListener('focusin', (e) => {
   if (el) { el.style.transitionDelay = '0ms'; el.classList.add('is-in'); }
 });
 
-/* Example-prompt chips: copy the prompt and glide to the assistant.
-   Honest by design — this never fakes a chat reply; the visitor pastes
-   the prompt into the official runtime assistant themselves. */
+/* Example-prompt chips: open hosted RescueMesh AI and send directly.
+   No key, no copy-paste. Falls back to opening the panel. */
 document.querySelectorAll(".prompt-chip[data-prompt]").forEach((chip) => {
-  chip.addEventListener("click", async () => {
+  chip.addEventListener("click", () => {
     const text = chip.getAttribute("data-prompt") || "";
-    try { await navigator.clipboard.writeText(text); chip.textContent = "Copied — paste it in the assistant ↓"; }
-    catch { chip.textContent = text; }
-    const target = document.getElementById("assistant");
-    if (target) target.scrollIntoView({ behavior: (typeof reduced === "boolean" ? reduced : reduced.matches) ? "auto" : "smooth", block: "start" });
-    else location.href = "command.html#assistant";
+    const fab = document.querySelector(".ai-fab");
+    if (fab) fab.click();
+    setTimeout(() => {
+      const input = document.querySelector("#hosted-input");
+      const form = document.querySelector(".hosted-form");
+      if (input && form) { input.value = text; form.requestSubmit(); }
+    }, 350);
   });
 });
 /* Pause floating animation when its section leaves the viewport. */
