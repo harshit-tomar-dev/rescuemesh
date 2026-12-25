@@ -80,7 +80,7 @@ Details, sizes and fallbacks: `docs/DESIGN_SYSTEM.md`.
 
 `docs/PRD.md`, `ARCHITECTURE.md`, `AGENT_NETWORK.md`, `NETWORK_PROTOCOL.md`,
 `SAFETY.md`, `DESIGN_SYSTEM.md`, `TESTING.md`, `DEPLOYMENT.md`,
-`DEMO_SCRIPT.md`. Plan: `IMPLEMENTATION_PLAN.md`.
+`DEMO_SCRIPT.md`, `HOSTED_ASSISTANT.md`.
 
 ## Limitations (honest)
 

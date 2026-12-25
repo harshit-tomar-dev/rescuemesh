@@ -11,3 +11,11 @@ scripts/origins.production.json
 **/.env
 **/.env.*
 !**/.env.example
+
+# Owner-only planning / audit notes (kept locally outside repo)
+FINAL_RELEASE_AUDIT.md
+IMPLEMENTATION_PLAN.md
+PLAN.md
+TOMORROW.md
+CHECK_SITES.md
+ZIP_CONTENTS.md
