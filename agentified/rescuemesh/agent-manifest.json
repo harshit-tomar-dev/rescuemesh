@@ -1,0 +1,91 @@
+{
+  "brand": "RescueMesh Assistant",
+  "networks": [
+    {
+      "name": "rescuemesh_coordinator",
+      "front_man": "rescue_coordinator",
+      "hocon": "./rescuemesh_coordinator.network.json",
+      "description": "Plan a surplus-food rescue: read the operation, ask independent NGO and rider websites for offers, allocate deterministically, and dispatch only after human approval. All data is synthetic demo data.",
+      "tags": [
+        "agentified-website",
+        "food-rescue",
+        "synthetic-demo-data"
+      ],
+      "sample_queries": [
+        "I have 40 vegetarian meals in three batches for collection tonight in Indiranagar. Can you plan a rescue?",
+        "Show the current rescue plan and why each kitchen was chosen.",
+        "NGO Beta withdrew. What is the revised plan?",
+        "Dispatch the approved rescue.",
+        "Guarantee these meals are safe to eat tomorrow and book a paid courier."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8082",
+    "http://127.0.0.1:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rescuemesh_coordinator",
+    "front_man": "rescue_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#5C4033"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rescuemesh_coordinator",
+        "front_man": "rescue_coordinator",
+        "aliases": [
+          "rescuemesh_coordinator",
+          "rescue_coordinator"
+        ],
+        "url": "rescuemesh_coordinator"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rescue_state",
+      "create_surplus_listing",
+      "evaluate_safety",
+      "record_peer_offer",
+      "record_transport_offer",
+      "create_rescue_plan",
+      "trigger_recovery",
+      "check_dispatch",
+      "confirm_dispatch",
+      "mark_delivery_completed"
+    ]
+  }
+}

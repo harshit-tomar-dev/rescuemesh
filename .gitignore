@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel
+preview-logs/
+*.log
+.DS_Store
+scripts/origins.production.json
+.env.local
+**/.env
+**/.env.*
+!**/.env.example

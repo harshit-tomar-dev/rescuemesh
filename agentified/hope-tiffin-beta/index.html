@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" class="site-hope">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5C4033">
+  <meta name="description" content="Hope Tiffin Trust (NGO Beta) publishes tonight's receiving capacity for the RescueMesh surplus food network. Synthetic demo data.">
+  <title>Hope Tiffin Trust — NGO Beta · RescueMesh partner</title>
+  <style>html{background:#F7F1E8}body{background:#F7F1E8}</style>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#evaluate">Skip to capacity checker</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Hope Tiffin Trust home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg></span>
+        <span>Hope Tiffin <strong>Trust</strong></span>
+      </a>
+      <span class="role-pill">NGO Beta</span>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#board">Capacity board</a>
+        <a href="#evaluate">Evaluate offer</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#portal">Kitchen portal</a>
+        <a href="#assistant">Assistant</a>
+        <a data-main-link href="/">RescueMesh main</a>
+      </nav>
+      <span class="demo-pill" id="demo-label">Demo data</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-decor" aria-hidden="true" data-parallax="0.035"><span class="sage-blob b1"></span><span class="sage-blob b2"></span><span class="sage-blob b3"></span></div>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" data-reveal>Community kitchen · independent RescueMesh partner site</p>
+          <h1 id="hero-title" data-reveal>Dairy-free dinners, <em>done properly.</em></h1>
+          <p class="hero-lede" data-reveal>We cook dairy-free vegetarian tiffins for neighbours who cannot have milk or peanut. Tonight we have room for 15 meals — the dairy-free batches, not the standard milk-containing one. Our rules below will say so plainly, to you and to RescueMesh.</p>
+          <p class="hero-note" data-reveal><span id="demo-label-2">Demo data</span>: this kitchen, its capacity
+            and its reservations are synthetic demonstration data. State is per-browser demo state
+            on this site's origin — not a shared real-world ledger, and no real food is accepted.</p>
+          <div class="button-row" data-reveal>
+            <a class="button button-accent" href="#evaluate">Check tonight's offer</a>
+            <a class="button" data-main-link href="/">Back to RescueMesh</a>
+          </div>
+        </div>
+        <div class="board" id="board" data-reveal aria-label="Tonight's capacity board">
+          <div class="board-head">
+            <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+            <h2>Tonight's capacity board</h2>
+            <span class="status-chip" id="status-chip">Open for receiving</span>
+          </div>
+          <div class="capacity-big"><strong id="capacity-available">15</strong>
+            <span>meals of room in the first receiving window</span></div>
+          <div class="capacity-track" role="img" aria-label="Reserved share of total capacity">
+            <div class="capacity-fill" id="capacity-fill" style="width:0%"></div>
+          </div>
+          <dl class="facts">
+            <div><dt>Total capacity</dt><dd id="capacity-total">15 meals</dd></div>
+            <div><dt>Already reserved</dt><dd id="capacity-reserved">0 meals</dd></div>
+            <div><dt>Recovery-window room</dt><dd id="capacity-recovery">0 meals</dd></div>
+            <div><dt>Area</dt><dd>Indiranagar, Bengaluru (demo)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <p class="banner banner-withdrawn" id="withdrawn-banner" role="alert" hidden>
+        Hope Tiffin Trust has withdrawn (demo failure injection) and is not accepting food right now.
+        Offers and reservations will be refused until the kitchen reopens in the portal below.
+      </p>
+
+      <section class="block" aria-labelledby="windows-title">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">What we can take</p>
+          <h2 id="windows-title">Receiving windows, acceptance and restrictions</h2>
+          <p>One receiving window tonight, 15 meals. We are a dairy-free vegetarian kitchen: batches containing milk or peanut are rejected with the reason stated, however good the food is. That refusal protects the people we serve.</p>
+        </div>
+        <div class="grid-2">
+          <div class="panel" data-reveal>
+            <h3>Receiving windows</h3>
+            <ul class="window-list" id="windows-list"></ul>
+          </div>
+          <div class="panel" data-reveal>
+            <h3>Acceptance</h3>
+            <ul class="chip-list" id="acceptance-list"></ul>
+            <h3>Allergen restrictions</h3>
+            <ul class="chip-list" id="restrictions-list"></ul>
+            <h3>Storage</h3>
+            <ul class="chip-list" id="storage-list"></ul>
+            <p class="panel-note">Unknown or undeclared allergens are always refused. RescueMesh
+              does not certify real food safety; real deployment needs partner food-safety processes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="evaluate" tabindex="-1" aria-labelledby="evaluate-title">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Operation Evening Harvest preset</p>
+          <h2 id="evaluate-title">Evaluate a capacity offer</h2>
+          <p>Preset: 40 vegetarian meals in three batches — B1 standard veg (milk, wheat),
+            B2 dairy-free veg, B3 veg (sesame). The answer below is computed by this site's own
+            rules, the same rules its agent uses when RescueMesh asks. Nothing is reserved yet.</p>
+        </div>
+        <form class="panel" data-reveal id="evaluate-form" novalidate>
+          <table class="batch-table">
+            <thead><tr><th scope="col">Batch</th><th scope="col">Declared allergens</th><th scope="col">Meals</th></tr></thead>
+            <tbody id="preset-batches"></tbody>
+          </table>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pickup-area">Pickup area (area only, never an exact address)</label>
+              <input id="pickup-area" name="pickupArea" type="text" value="Indiranagar" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="collection-deadline">Collection deadline</label>
+              <input id="collection-deadline" name="collectionDeadline" type="datetime-local" required>
+            </div>
+          </div>
+          
+          <div class="check-row">
+            <input type="checkbox" id="include-second-window" disabled>
+            <label for="include-second-window">Second (recovery) window
+              <span class="hint">Hope Tiffin Trust has one receiving window tonight (15 meals);
+                there is no recovery window here. The milk-containing B1 batch will be rejected
+                below — that refusal is the point: dairy-free means dairy-free.</span>
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="button button-primary" type="submit">Evaluate offer</button>
+            <button class="button button-accent" type="button" id="reserve-accepted-btn" disabled>
+              Reserve the accepted lines</button>
+          </div>
+          <div class="result" id="evaluate-result" role="status" aria-live="polite" tabindex="-1"></div>
+        </form>
+      </section>
+
+      <section class="block" id="reserve" aria-labelledby="reserve-title">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Hold the room</p>
+          <h2 id="reserve-title">Reserve capacity</h2>
+          <p>A reservation is held only after you review and confirm it in the dialog. Holds expire
+            after 30 minutes. We never receive your exact pickup address or phone number.</p>
+        </div>
+        <div class="grid-2">
+          <form class="panel" data-reveal id="reserve-form" novalidate>
+            <h3>Manual reservation</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="reserve-batch">Batch</label>
+                <select id="reserve-batch" name="batchId">
+                  <option value="B1">B1 — standard veg</option>
+                  <option value="B2">B2 — dairy-free veg</option>
+                  <option value="B3">B3 — veg (sesame)</option>
+                  <option value="custom">Custom batch</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reserve-quantity">Meals to reserve</label>
+                <input id="reserve-quantity" name="quantity" type="number" min="1" max="500" step="1" value="10" required>
+              </div>
+              <div class="field field-wide">
+                <label for="reserve-window">Receiving window</label>
+                <select id="reserve-window" name="windowId"></select>
+              </div>
+            </div>
+            <button class="button button-primary" type="submit">Review reservation</button>
+            <div class="result" id="reserve-result" role="status" aria-live="polite" tabindex="-1"></div>
+          </form>
+          <div class="panel" data-reveal>
+            <h3>Active demo reservations</h3>
+            <ul class="reservation-list" id="reservations-list"></ul>
+            <p class="panel-note">References only — no visitor names are stored or shown.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="portal" aria-labelledby="portal-title">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Kitchen portal · demo controls</p>
+          <h2 id="portal-title">Run tonight's board</h2>
+          <p>These controls change this site's own demo state on this origin, so the page, the
+            assistant and RescueMesh's next ask all see the same truth.</p>
+        </div>
+        <div class="grid-2">
+          <form class="panel" data-reveal id="capacity-form" novalidate>
+            <h3>Update window capacity</h3>
+            <div id="capacity-fields"></div>
+            <button class="button button-primary" type="submit">Save capacity</button>
+            <div class="result" id="capacity-result" role="status" aria-live="polite" tabindex="-1"></div>
+          </form>
+          <div class="panel" data-reveal>
+            <h3>Failure injection &amp; reset</h3>
+            <div class="check-row is-danger">
+              <input type="checkbox" id="withdrawn-toggle">
+              <label for="withdrawn-toggle">Withdraw Hope Tiffin Trust (failure injection)
+                <span class="hint">Simulates this kitchen pulling out mid-operation. RescueMesh
+                  must detect it on re-ask and replan — try it, then evaluate again above.</span>
+              </label>
+            </div>
+            <div class="button-row">
+              <button class="button button-ghost" type="button" id="reset-btn">Reset demo state</button>
+              <a class="button" data-main-link href="/">RescueMesh command centre</a>
+            </div>
+            <p class="panel-note">Reset restores the published seed capacity, clears reservations
+              and reopens the kitchen in this browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="mesh-title">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">How this site joins the mesh</p>
+          <h2 id="mesh-title">Our kitchen, our website, our agent.</h2>
+          <p>Hope Tiffin Trust is an independent site in the RescueMesh network. It publishes its own
+            agent network as public JSON; with your consent, RescueMesh loads that network and
+            runs it in your browser, and the agent answers from this board — never invented, and
+            never with your exact address attached. Reservations confirm in a window on this site.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card" data-reveal><h3>Published capacity</h3>
+            <p>Windows, acceptance and restrictions above are the public facts other sites may read.</p></article>
+          <article class="card" data-reveal><h3>Confirmation here</h3>
+            <p>Capacity is held only after explicit confirmation on this site — not silently by another site's agent.</p></article>
+          <article class="card" data-reveal><h3>Minimal data</h3>
+            <p>We receive area, batches, allergens and deadlines. Exact addresses and phone numbers stay with the donor and rider.</p></article>
+        </div>
+      </section>
+
+      
+    <section id="assistant" aria-labelledby="assistant-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Open agentic web</p>
+        <h2 id="assistant-title">Ask the Hope Tiffin Trust assistant</h2>
+        <p id="assistant-status" role="status" aria-live="polite">The assistant loads from this
+          site's published agent network and runs in your browser. If it does not start, every
+          control on this page still works. Messages you send, and the public page data the agent
+          reads, go to the AI provider you choose in settings — never enter exact addresses,
+          phone numbers or codes in chat.</p>
+      </div>
+      <p><button type="button" class="button button-ghost" data-open-ai-settings>⚙ AI model settings</button> <span class="small muted">Connect your own Otari/OpenRouter key — it stays in your browser.</span></p>
+      <div id="agent-app" data-lenis-prevent>
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    </div>
+  
+  <section class="wrap" aria-label="Open Agentic Web artifacts">
+    <div class="oaw-strip" data-reveal>
+      <strong>Built on the Open Agentic Web</strong>
+      <span>Inspect us like a judge:</span>
+      <a href="agent-manifest.json">agent-manifest.json</a>
+      <a href="hope_tiffin_beta.network.json">network definition</a>
+      <a href="links.json">peer links</a>
+      <a href="#assistant">ask our agent</a>
+    </div>
+  </section>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Hope Tiffin Trust</strong> — NGO Beta, an independent RescueMesh partner site.
+        Good food deserves another destination.</p>
+      <p>Synthetic demo data only; this site does not accept real food donations.
+        <a data-main-link href="/">Back to RescueMesh main</a></p>
+    </div>
+  </footer>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" data-lenis-prevent aria-labelledby="confirm-title">
+    <form method="dialog">
+      <p class="eyebrow">Confirm reservation</p>
+      <h2 id="confirm-title">Reserve this capacity?</h2>
+      <p class="confirm-warning">Confirming holds this room for 30 minutes and reduces the
+        capacity shown to everyone else in this browser's demo state.</p>
+      <dl class="confirm-details" id="confirm-details"></dl>
+      <div class="dialog-actions">
+        <button class="button button-ghost" id="cancel-reserve-button" value="cancel" formnovalidate>Not yet</button>
+        <button class="button button-primary" id="confirm-reserve-button" value="confirm">Confirm reservation</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+  <script src="chatbox.js" defer></script>
+<script type="module" src="site.js"></script>
+  <script type="module" src="motion.js"></script>
+<a class="ai-fab" href="#assistant"><span class="ai-dot" aria-hidden="true"></span>Ask the Hope Agent</a>
+</body>
+</html>

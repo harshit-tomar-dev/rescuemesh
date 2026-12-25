@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "hope_tiffin_beta"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

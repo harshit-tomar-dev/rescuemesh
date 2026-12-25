@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seva Kitchen publishes tonight's community kitchen capacity for the RescueMesh surplus food network. Demo prototype.">
+  <title>Seva Kitchen — Tonight's capacity</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#capacity">Skip to capacity checker</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Seva Kitchen home"><span class="brand-mark" aria-hidden="true">🍲</span><span>Seva<strong>Kitchen</strong></span></a>
+    <nav aria-label="Primary"><a href="#capacity">Tonight's capacity</a><a href="#reserve">Reserve</a><a href="#partner">Partner note</a></nav>
+    <span class="demo-pill">Demo data</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Community kitchen · RescueMesh partner site</p>
+        <h1 id="hero-title">Room for good food,<br><em>tonight.</em></h1>
+        <p class="hero-lede">We serve dinner to our neighbourhood every evening. If your restaurant has safe surplus, check our capacity here — our assistant will soon answer RescueMesh directly from this page, with your permission.</p>
+        <p class="hero-note">Demo partner: capacities, times and reservations on this page are sample data. No real reservation is made.</p>
+      </div>
+      <div class="capacity-card" aria-label="Tonight's capacity summary">
+        <div class="capacity-head"><span class="live-dot" aria-hidden="true"></span><h2>Tonight</h2><span class="status-chip status-open" id="open-chip">Open till 10:30 pm</span></div>
+        <div class="capacity-big"><strong id="available-meals">60</strong><span>meals of room left</span></div>
+        <div class="capacity-track" role="img" aria-label="Capacity used" id="capacity-track"><div class="capacity-fill" id="capacity-fill"></div></div>
+        <dl class="capacity-facts">
+          <div><dt>Total tonight</dt><dd id="total-meals">80 meals</dd></div>
+          <div><dt>Already reserved</dt><dd id="reserved-meals">20 meals</dd></div>
+          <div><dt>Accepting</dt><dd>Veg &amp; non-veg</dd></div>
+          <div><dt>Storage</dt><dd>Hot-holding + cold storage</dd></div>
+          <div><dt>Serving window</dt><dd>7:00–10:30 pm</dd></div>
+          <div><dt>Area</dt><dd>HAL 2nd Stage, Bengaluru (demo)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="workspace" id="capacity" aria-labelledby="capacity-title">
+      <div class="section-head">
+        <p class="eyebrow">Check before you travel</p>
+        <h2 id="capacity-title">Can we take your surplus tonight?</h2>
+        <p>Answers come from tonight's board above — capacity, dietary acceptance and closing time. Nothing is reserved until you confirm.</p>
+      </div>
+      <div class="workspace-grid">
+        <form class="panel" id="check-form" novalidate>
+          <h3>Check capacity</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="check-meals">Number of meals</label>
+              <input id="check-meals" name="meals" type="number" min="1" max="500" step="1" inputmode="numeric" value="40" required>
+            </div>
+            <div class="field">
+              <label for="check-dietary">Veg or non-veg?</label>
+              <select id="check-dietary" name="dietary">
+                <option value="veg">Vegetarian</option>
+                <option value="non-veg">Non-vegetarian</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="check-arrival">Expected arrival time</label>
+              <input id="check-arrival" name="arrivalAt" type="datetime-local" required>
+            </div>
+          </div>
+          <button class="button button-primary" type="submit">Check capacity</button>
+          <div class="result" id="check-result" role="status" aria-live="polite">
+            <p>Try 40 veg meals arriving within the hour — the RescueMesh demo scenario.</p>
+          </div>
+        </form>
+
+        <form class="panel" id="reserve" novalidate>
+          <h3>Reserve capacity</h3>
+          <p class="panel-note">Reservation happens only after you review and confirm in the dialog. We never receive your exact pickup address — only area, meals, dietary type and expiry.</p>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="reserve-name">Restaurant / donor name</label>
+              <input id="reserve-name" name="name" type="text" autocomplete="organization" placeholder="e.g. Demo Kitchen" required>
+            </div>
+            <div class="field">
+              <label for="reserve-meals">Meals to reserve</label>
+              <input id="reserve-meals" name="meals" type="number" min="1" max="500" step="1" inputmode="numeric" value="40" required>
+            </div>
+            <div class="field">
+              <label for="reserve-dietary">Veg or non-veg?</label>
+              <select id="reserve-dietary" name="dietary">
+                <option value="veg">Vegetarian</option>
+                <option value="non-veg">Non-vegetarian</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="reserve-arrival">Expected arrival time</label>
+              <input id="reserve-arrival" name="arrivalAt" type="datetime-local" required>
+            </div>
+          </div>
+          <button class="button button-primary" type="submit">Review reservation</button>
+          <div class="result" id="reserve-result" role="status" aria-live="polite">
+            <p>No reservation yet tonight from this page.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="partner" id="partner" aria-labelledby="partner-title">
+      <div class="section-head">
+        <p class="eyebrow">How this site joins the mesh</p>
+        <h2 id="partner-title">Our kitchen, our website, our agent.</h2>
+        <p>Seva Kitchen is an independent site in the RescueMesh network. Soon it will publish its own agent network as public JSON and run it in the visitor's browser, so RescueMesh can ask “room for 40 veg meals?” and get an answer grounded in this board — never invented, and never with your exact address attached.</p>
+      </div>
+      <div class="arch-grid">
+        <article class="arch-card"><span aria-hidden="true">📋</span><h3>Published capacity</h3><p>Tonight's room, dietary acceptance, storage and closing time, kept current by our team.</p></article>
+        <article class="arch-card"><span aria-hidden="true">🤝</span><h3>Confirmation here</h3><p>A reservation is accepted only after explicit confirmation on this site — not silently by another site's agent.</p></article>
+        <article class="arch-card"><span aria-hidden="true">🔒</span><h3>Minimal data</h3><p>We receive area, meals, dietary type, allergens and expiry. Exact addresses and phone numbers stay with the donor and rider.</p></article>
+      </div>
+      <div class="questions">
+        <h3>Ask our assistant <span class="soon-pill">coming with agentification</span></h3>
+        <ul>
+          <li>“Do you have room for 40 veg meals tonight?”</li>
+          <li>“What time do you stop accepting food?”</li>
+          <li>“Can you store chilled food safely?”</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Seva Kitchen</strong> — a RescueMesh partner site.</p>
+    <p>Demo data only. This prototype does not accept real food donations.</p>
+  </footer>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <p class="eyebrow">Confirm reservation</p>
+      <h2 id="confirm-title">Reserve this capacity?</h2>
+      <p class="confirm-warning">Confirming holds this room for your surplus tonight and reduces the capacity shown to everyone else.</p>
+      <dl class="confirm-details" id="confirm-details"></dl>
+      <div class="dialog-actions">
+        <button class="button button-ghost" value="cancel" formnovalidate>Not yet</button>
+        <button class="button button-primary" id="confirm-reserve-button" value="confirm">Confirm reservation</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

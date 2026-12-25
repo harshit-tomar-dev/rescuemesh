@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5C4033">
+<title>Restaurant portal — RescueMesh</title>
+<meta name="description" content="List surplus food batches with safety declarations. Exact address and phone stay on this page only. Synthetic demo data.">
+<style>html{background:#F7F1E8}body{background:#F7F1E8}</style>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="motion.js"></script>
+<script src="chatbox.js" defer></script>
+<script type="module" src="site.js"></script>
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="command.html">
+<link rel="prefetch" href="network.html">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="RescueMesh home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#D9A05B" stroke-width="2.5"/><circle cx="17" cy="10" r="3.4" fill="#F7F1E8"/><circle cx="9" cy="22" r="3.4" fill="#EFE3D3"/><circle cx="25" cy="22" r="3.4" fill="#EFE3D3"/><path d="M17 13.5 10.5 19M17 13.5l6.5 5.5M12.5 22h9" stroke="#F7F1E8" stroke-width="1.8"/></svg>
+      <span>RescueMesh<small>Restaurant portal</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="restaurant.html" aria-current="page">Restaurant portal</a>
+      <a href="command.html">Command centre</a>
+      <a href="network.html">Network explorer</a>
+      <a href="command.html#assistant">Assistant</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section class="block">
+    <p class="eyebrow">Restaurant portal</p>
+    <h1>List tonight's surplus.</h1>
+    <p class="lede" style="font-size:1.15rem;max-width:44em">Declare each batch honestly —
+    allergens, packaging, storage, and two different deadlines. The safety gate is
+    deterministic: unknown allergens, unsealed packaging, unsafe storage or a passed
+    verified safe-use deadline refuse the listing, with exact reasons, and block matching.</p>
+    <p><span class="demo-badge" data-demo-label>Synthetic demo data</span></p>
+    <p class="controls">
+      <button class="btn accent" id="preset-evening" type="button">Load Evening Harvest preset (40 meals, 3 batches)</button>
+      <button class="btn danger" id="expired-preset-restaurant" type="button">Try the expired / unsafe preset</button>
+      <a class="btn secondary" href="command.html">Go to command centre</a>
+    </p>
+    <div id="listing-result" aria-live="polite" tabindex="-1"></div>
+    <p class="small muted" id="catalog-note"></p>
+  </section>
+
+  <section class="block" aria-labelledby="batch-form-heading">
+    <h2 id="batch-form-heading">Batch details</h2>
+    <form id="batch-form" novalidate>
+      <fieldset>
+        <legend>Food</legend>
+        <div class="form-grid">
+          <div><label for="f-batch-id">Batch ID (optional)</label>
+            <input id="f-batch-id" name="batchId" placeholder="B1" autocomplete="off"></div>
+          <div><label for="f-food-name">Food name</label>
+            <input id="f-food-name" name="foodName" placeholder="Standard vegetarian thali" required></div>
+          <div><label for="f-quantity">Quantity (meals)</label>
+            <input id="f-quantity" name="quantityMeals" type="number" min="1" max="10000" value="25" required></div>
+          <div><label for="f-category">Category</label>
+            <select id="f-category" name="category">
+              <option value="cooked-meals">Cooked meals</option>
+              <option value="bakery">Bakery</option>
+              <option value="produce">Produce</option>
+              <option value="packaged">Packaged</option>
+              <option value="beverages">Beverages</option>
+            </select></div>
+          <div><label for="f-area">Pickup area (public, shared with peers)</label>
+            <input id="f-area" name="pickupArea" value="Indiranagar">
+            <p class="hint">Area only. The exact address below never leaves this page.</p></div>
+        </div>
+        <label class="check"><input type="checkbox" id="f-vegetarian" checked> Vegetarian</label>
+        <label class="check"><input type="checkbox" id="f-vegan"> Vegan</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Allergen declaration</legend>
+        <p class="small muted">Tick everything present. “Unknown” always refuses the batch —
+        a kitchen cannot accept what nobody can declare.</p>
+        <div class="form-grid">
+          <label class="check"><input type="checkbox" name="allergen" value="milk"> Milk</label>
+          <label class="check"><input type="checkbox" name="allergen" value="wheat"> Wheat / gluten</label>
+          <label class="check"><input type="checkbox" name="allergen" value="sesame"> Sesame</label>
+          <label class="check"><input type="checkbox" name="allergen" value="peanut"> Peanut</label>
+          <label class="check"><input type="checkbox" name="allergen" value="egg"> Egg</label>
+          <label class="check"><input type="checkbox" name="allergen" value="soy"> Soy</label>
+          <label class="check"><input type="checkbox" name="allergen" value="unknown"> Unknown / undeclared</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Safety declaration</legend>
+        <div class="form-grid">
+          <div><label for="f-prepared">Prepared at</label>
+            <input id="f-prepared" name="preparedAt" type="datetime-local"></div>
+          <div><label for="f-collection">Collection deadline (latest pickup)</label>
+            <input id="f-collection" name="collectionDeadline" type="datetime-local">
+            <p class="hint">An operations deadline — not a safety claim.</p></div>
+          <div><label for="f-safeuse">Verified safe-use deadline</label>
+            <input id="f-safeuse" name="verifiedSafeUseDeadline" type="datetime-local">
+            <p class="hint">Until when safety is verified, on the basis you declare.
+            Safety is never inferred from a countdown alone.</p></div>
+          <div><label for="f-storage">Storage required / held</label>
+            <select id="f-storage" name="storageRequired">
+              <option value="hot-holding">Hot-held</option>
+              <option value="chilled">Chilled</option>
+              <option value="frozen">Frozen</option>
+              <option value="ambient">Ambient (shelf-stable)</option>
+              <option value="room-temperature">Room temperature (cooked)</option>
+              <option value="unknown">Unknown</option>
+            </select></div>
+        </div>
+        <label class="check"><input type="checkbox" id="f-sealed" checked>
+          Packaging is sealed and intact</label>
+      </fieldset>
+
+      <p class="controls">
+        <button class="btn" id="create-listing" type="button">Create listing with this batch</button>
+        <button class="btn secondary" id="add-batch" type="button">Add batch to current listing</button>
+        <a class="btn secondary" href="command.html#assistant">Ask the assistant instead</a>
+      </p>
+    </form>
+  </section>
+
+  <section class="block" aria-labelledby="private-heading">
+    <h2 id="private-heading">Private pickup details — this page only</h2>
+    <div class="notice"><strong>These fields are never agent tools.</strong> The assistant
+    cannot read them, peer requests never contain them, and they appear in no audit trail,
+    plan or offer. They are stored only in this origin's local storage and shown back to
+    you on the command centre after dispatch.</div>
+    <!-- method="post" + no name attributes + the submit handler in app.js
+         (preventDefault): pressing Enter can never put these private values
+         in the URL, browser history, or a request. -->
+    <form id="private-form" method="post" novalidate>
+      <div class="form-grid">
+        <div><label for="f-exact-address">Exact pickup address (private)</label>
+          <input id="f-exact-address" autocomplete="street-address"
+            placeholder="Only you see this"></div>
+        <div><label for="f-phone">Contact phone (private)</label>
+          <input id="f-phone" type="tel" autocomplete="tel" aria-describedby="private-result"
+            placeholder="Only you see this"></div>
+      </div>
+      <p class="controls"><button class="btn secondary" id="save-private" type="button">Save private details on this page</button></p>
+      <div id="private-result" aria-live="polite" tabindex="-1"></div>
+    </form>
+  </section>
+
+  <section class="block" aria-labelledby="inventory-heading">
+    <h2 id="inventory-heading">Current inventory</h2>
+    <div id="inventory"><p class="muted">Loading…</p></div>
+    <h3 style="margin-top:1.6rem">Safety verdicts</h3>
+    <div id="safety-list"></div>
+    <p class="controls"><a class="btn" href="command.html">Continue in the command centre</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div><h3>RescueMesh</h3>
+      <p>Good food deserves another destination.</p>
+      <p class="small"><span data-demo-label>Synthetic demo data</span>. RescueMesh does not
+      certify real food safety.</p></div>
+    <nav aria-label="Footer"><h3>Pages</h3>
+      <ul><li><a href="index.html">Home</a></li>
+      <li><a href="command.html">Command centre</a></li>
+      <li><a href="command.html#assistant">Assistant</a></li>
+      <li><a href="network.html">Network explorer</a></li></ul></nav>
+    <div><h3>Public agent artifacts</h3>
+      <ul><li><a href="agent-manifest.json">agent-manifest.json</a></li>
+      <li><a href="rescuemesh_coordinator.network.json">rescuemesh_coordinator.network.json</a></li>
+      <li><a href="links.json">links.json</a></li></ul></div>
+  </div>
+</footer>
+<p id="announcer" class="small" role="status" aria-live="polite" style="position:absolute;left:-999px"></p>
+<a class="ai-fab" href="command.html#assistant"><span class="ai-dot" aria-hidden="true"></span>Ask the Rescue Agent</a>
+</body>
+</html>

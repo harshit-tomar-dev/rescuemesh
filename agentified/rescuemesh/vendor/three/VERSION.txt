@@ -1,0 +1,1 @@
+three 0.188.0 (MIT) — vendored unmodified from the official npm tarball three-0.188.0.tgz, build/three.module.js + build/three.core.js.

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "swiftseva_riders",
+      "front_man": "swiftseva_dispatcher",
+      "aliases": [
+        "swiftseva_riders",
+        "swiftseva_dispatcher"
+      ],
+      "url": "swiftseva_riders"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

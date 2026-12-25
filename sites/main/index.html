@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RescueMesh connects safe surplus food from restaurants to nearby community kitchens and volunteer riders before it expires. Demo prototype.">
+  <title>RescueMesh — Good food shouldn't wait.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#rescue">Skip to rescue form</a>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="RescueMesh home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><circle cx="12" cy="34" r="6"/><circle cx="36" cy="14" r="6"/><circle cx="38" cy="36" r="5"/><path d="M17 30 L31 18 M18 36 L33 36 M36 20 L37 31" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+      <span>Rescue<strong>Mesh</strong></span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#rescue">Post surplus</a>
+      <a href="#match-board">Match board</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <span class="demo-pill">Demo data</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Surplus food rescue network</p>
+        <h1 id="hero-title">Good food<br><em>shouldn't wait.</em></h1>
+        <p class="hero-lede">A restaurant posts safe surplus. RescueMesh checks it, finds a nearby community kitchen with room tonight, and lines up a volunteer rider — before the food's safe window closes.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="preset-demo" type="button">Try the demo: 40 veg meals</button>
+          <button class="button button-ghost" id="preset-expired" type="button">See an expired listing refused</button>
+        </div>
+        <p class="hero-note">Prototype with clearly labelled demo partners and data. No real food is dispatched from this page.</p>
+        <ul class="hero-stats" aria-label="How RescueMesh works at a glance">
+          <li><strong>3</strong><span>independent websites</span></li>
+          <li><strong>1</strong><span>safety gate, no shortcuts</span></li>
+          <li><strong>0</strong><span>exact addresses shared early</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-card" aria-label="Tonight on the demo network">
+        <div class="hero-card-head">
+          <span class="live-dot" aria-hidden="true"></span>
+          <h2>Tonight on the network</h2>
+          <span class="demo-pill demo-pill-small">Demo</span>
+        </div>
+        <div class="network-row">
+          <span class="network-icon icon-kitchen" aria-hidden="true">🍲</span>
+          <div><strong>Seva Kitchen</strong><span>Community kitchen · 60 meals of room</span></div>
+          <span class="status-chip status-open">Open till 10:30 pm</span>
+        </div>
+        <div class="network-row">
+          <span class="network-icon icon-rider" aria-hidden="true">🛵</span>
+          <div><strong>SwiftSeva Riders</strong><span>Volunteer riders · insulated boxes</span></div>
+          <span class="status-chip status-open">3 riders on</span>
+        </div>
+        <div class="network-row">
+          <span class="network-icon icon-shield" aria-hidden="true">🛡️</span>
+          <div><strong>Safety gate</strong><span>Expiry, allergens, sealing, temperature</span></div>
+          <span class="status-chip status-guard">Always on</span>
+        </div>
+        <p class="hero-card-foot">Each partner runs its own website. Soon, their agents will call each other from your browser — with your permission, and without your exact address.</p>
+      </div>
+    </section>
+
+    <section class="workspace" id="rescue" aria-labelledby="rescue-title">
+      <div class="section-head">
+        <p class="eyebrow">Step 1 · Post surplus</p>
+        <h2 id="rescue-title">What food needs rescuing?</h2>
+        <p>Tell us what it is and how long it stays safe. The safety gate runs instantly, in plain code — an AI can explain the result, but it can never overrule it.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <form class="panel listing-form" id="listing-form" novalidate>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="dish">Dish</label>
+              <input id="dish" name="dish" type="text" autocomplete="off" placeholder="e.g. Dal tadka, jeera rice &amp; sabzi" required>
+            </div>
+            <div class="field">
+              <label for="meals">Number of meals</label>
+              <input id="meals" name="meals" type="number" min="1" max="500" step="1" inputmode="numeric" placeholder="40" required>
+            </div>
+            <div class="field">
+              <label for="dietary">Veg or non-veg?</label>
+              <select id="dietary" name="dietary" required>
+                <option value="veg">Vegetarian</option>
+                <option value="non-veg">Non-vegetarian</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cooked-at">Cooked at</label>
+              <input id="cooked-at" name="cookedAt" type="datetime-local" required>
+            </div>
+            <div class="field">
+              <label for="safe-until">Safe until</label>
+              <input id="safe-until" name="safeUntil" type="datetime-local" required>
+            </div>
+            <div class="field">
+              <label for="pickup-area">Pickup area <span class="label-note">(shared with partners)</span></label>
+              <input id="pickup-area" name="pickupArea" type="text" autocomplete="off" placeholder="e.g. Indiranagar, Bengaluru" required>
+            </div>
+            <div class="field">
+              <label for="temperature">How is it being held?</label>
+              <select id="temperature" name="temperature" required>
+                <option value="hot">Hot-held (60°C or above)</option>
+                <option value="chilled">Chilled (5°C or below)</option>
+                <option value="room">At room temperature</option>
+                <option value="unknown">Not sure</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="allergens">
+            <legend>Allergens in this dish</legend>
+            <p class="field-hint" id="allergen-hint">Tick everything present. If you genuinely don't know, tick “Unknown” — we will refuse the listing rather than guess.</p>
+            <div class="chip-grid" aria-describedby="allergen-hint">
+              <label class="chip"><input type="checkbox" name="allergens" value="none"> None of these</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="milk"> Milk</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="egg"> Egg</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="peanut"> Peanut</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="tree-nuts"> Tree nuts</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="soy"> Soy</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="wheat"> Wheat / gluten</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="fish"> Fish</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="shellfish"> Shellfish</label>
+              <label class="chip"><input type="checkbox" name="allergens" value="sesame"> Sesame</label>
+              <label class="chip chip-danger"><input type="checkbox" name="allergens" value="unknown"> Unknown</label>
+            </div>
+          </fieldset>
+
+          <label class="check-row" for="sealed">
+            <input id="sealed" name="sealed" type="checkbox">
+            <span><strong>Packaging is sealed</strong><small>Food is in closed, food-safe containers ready for transport.</small></span>
+          </label>
+
+          <fieldset class="private-box">
+            <legend>🔒 Private — never shown to partner sites</legend>
+            <p class="field-hint">Only the assigned rider sees these, and only after you confirm dispatch.</p>
+            <div class="form-grid">
+              <div class="field field-wide">
+                <label for="exact-address">Exact pickup address</label>
+                <input id="exact-address" name="exactAddress" type="text" autocomplete="street-address" placeholder="Shop name, street, landmark" required>
+              </div>
+              <div class="field">
+                <label for="phone">Pickup phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 …" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Check safety &amp; create listing</button>
+            <button class="button button-ghost" id="plan-button" type="button" disabled>Find best match</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="panel safety-panel" aria-labelledby="safety-title">
+          <div class="panel-head">
+            <h3 id="safety-title">Safety gate</h3>
+            <span class="status-chip" id="safety-chip">Waiting for a listing</span>
+          </div>
+          <div class="countdown" id="countdown" hidden>
+            <span class="countdown-label">Safe window remaining</span>
+            <strong class="countdown-value" id="countdown-value">--:--:--</strong>
+            <span class="countdown-sub" id="countdown-sub"></span>
+          </div>
+          <ul class="safety-list" id="safety-list">
+            <li class="safety-item is-waiting"><span aria-hidden="true">○</span> Not past its safe-until time</li>
+            <li class="safety-item is-waiting"><span aria-hidden="true">○</span> Allergens declared</li>
+            <li class="safety-item is-waiting"><span aria-hidden="true">○</span> Packaging sealed</li>
+            <li class="safety-item is-waiting"><span aria-hidden="true">○</span> Held at a safe temperature</li>
+          </ul>
+          <div class="safety-result" id="safety-result" role="status" aria-live="polite">
+            <p>Post a listing and the gate will check expiry, allergens, sealing and temperature — instantly, with exact reasons.</p>
+          </div>
+          <div class="rider-reveal" id="rider-reveal">
+            <h4>🔒 What the rider sees</h4>
+            <p id="rider-reveal-text">Pickup area only. Your exact address and phone stay hidden until you confirm dispatch.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="match-section" id="match-board" aria-labelledby="match-title">
+      <div class="section-head">
+        <p class="eyebrow">Step 2 · Match</p>
+        <h2 id="match-title">Tonight's match board</h2>
+        <p>Scores are computed in plain JavaScript from capacity, dietary fit, distance, closing time and expiry margin. Every score shows its reasons — nothing is invented.</p>
+      </div>
+
+      <div class="match-grid">
+        <div class="panel">
+          <div class="panel-head"><h3>Community kitchens</h3><span class="demo-pill demo-pill-small">Demo data</span></div>
+          <div id="ngo-board" class="board">
+            <p class="board-empty">Create a safe listing, then choose “Find best match”.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Volunteer riders</h3><span class="demo-pill demo-pill-small">Demo data</span></div>
+          <div id="rider-board" class="board">
+            <p class="board-empty">Riders from SwiftSeva Riders will be scored here.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel route-panel" aria-labelledby="route-title">
+        <div class="panel-head">
+          <h3 id="route-title">Rescue route</h3>
+          <span class="status-chip" id="route-chip">No route yet</span>
+        </div>
+        <svg class="route-svg" id="route-svg" viewBox="0 0 720 240" role="img" aria-label="Animated route map from pickup area to the matched community kitchen">
+          <defs>
+            <linearGradient id="route-gradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e4572e"/><stop offset="100%" stop-color="#2e7d5b"/>
+            </linearGradient>
+          </defs>
+          <path class="route-road" d="M70 180 C 220 60, 360 210, 500 90 S 630 70, 650 70"/>
+          <path class="route-line" id="route-line" d="M70 180 C 220 60, 360 210, 500 90 S 630 70, 650 70"/>
+          <circle class="route-point point-pickup" cx="70" cy="180" r="12"/>
+          <circle class="route-point point-kitchen" cx="650" cy="70" r="12"/>
+          <text x="70" y="218" text-anchor="middle" class="route-label" id="route-from">Pickup area</text>
+          <text x="650" y="42" text-anchor="middle" class="route-label" id="route-to">Community kitchen</text>
+          <g id="route-rider" hidden>
+            <circle r="15" class="route-rider-bg"/>
+            <text text-anchor="middle" dy="5" class="route-rider-icon">🛵</text>
+            <animateMotion id="route-motion" dur="5s" repeatCount="indefinite" path="M70 180 C 220 60, 360 210, 500 90 S 630 70, 650 70"/>
+          </g>
+        </svg>
+        <div class="route-summary" id="route-summary" role="status" aria-live="polite">
+          <p>When a match is found, the route, rider ETA and arrival margin will appear here.</p>
+        </div>
+        <div class="dispatch-row">
+          <button class="button button-primary button-large" id="dispatch-button" type="button" disabled>Review &amp; dispatch rescue</button>
+          <p class="dispatch-note">Dispatch is final. You'll confirm the meals, destination, rider and pickup window first.</p>
+        </div>
+      </div>
+
+      <div class="panel timeline-panel" aria-labelledby="timeline-title">
+        <div class="panel-head"><h3 id="timeline-title">Rescue timeline</h3><span class="status-chip" id="timeline-chip">Not started</span></div>
+        <ol class="timeline" id="timeline">
+          <li class="timeline-item is-pending"><span class="timeline-dot" aria-hidden="true"></span><div><strong>Listing posted</strong><small>Safety gate checks the food</small></div></li>
+          <li class="timeline-item is-pending"><span class="timeline-dot" aria-hidden="true"></span><div><strong>Kitchen &amp; rider matched</strong><small>Capacity, dietary fit and ETA scored openly</small></div></li>
+          <li class="timeline-item is-pending"><span class="timeline-dot" aria-hidden="true"></span><div><strong>You confirm dispatch</strong><small>Only then is the exact address shared</small></div></li>
+          <li class="timeline-item is-pending"><span class="timeline-dot" aria-hidden="true"></span><div><strong>Rider dispatched</strong><small>Pickup code issued for handover</small></div></li>
+        </ol>
+        <div class="pickup-code" id="pickup-code" hidden>
+          <span>Pickup code</span><strong id="pickup-code-value"></strong>
+          <small>Show this to the rider at handover. Demo code — no real dispatch happens here.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="section-head">
+        <p class="eyebrow">The open agentic web</p>
+        <h2 id="how-title">Three websites. No central platform.</h2>
+        <p>RescueMesh, Seva Kitchen and SwiftSeva Riders are independent websites. Each will publish its own agent network as a public JSON file, run it in your browser, and let the others call it — only with your consent.</p>
+      </div>
+      <div class="arch-grid">
+        <article class="arch-card">
+          <span class="arch-icon" aria-hidden="true">🍛</span>
+          <h3>RescueMesh</h3>
+          <p>The restaurant's site. Its coordinator agent posts the listing, runs the safety gate, and plans the match using this page's own actions.</p>
+          <p class="arch-meta">You are here · demo data</p>
+        </article>
+        <article class="arch-card">
+          <span class="arch-icon" aria-hidden="true">🍲</span>
+          <h3>Seva Kitchen</h3>
+          <p>The NGO's site. Its assistant answers “do you have room for 40 veg meals tonight?” from its own capacity board, and reserves only after confirmation there.</p>
+          <p class="arch-meta">Partner site · demo data</p>
+        </article>
+        <article class="arch-card">
+          <span class="arch-icon" aria-hidden="true">🛵</span>
+          <h3>SwiftSeva Riders</h3>
+          <p>The transport site. Its dispatcher proposes a rider with an insulated box and a real ETA, and assigns only after confirmation.</p>
+          <p class="arch-meta">Partner site · demo data</p>
+        </article>
+      </div>
+      <div class="privacy-band">
+        <div>
+          <h3>🔒 Privacy by design</h3>
+          <p>Partner sites receive only the pickup <strong>area</strong>, meal count, dietary type, allergens and expiry. Your exact address and phone are private context — they are revealed to the assigned rider only after you confirm dispatch. Your LLM key, when you add one, stays in your browser and goes only to the provider you choose.</p>
+        </div>
+        <div>
+          <h3>Ask the assistant <span class="soon-pill">coming with agentification</span></h3>
+          <ul class="sample-questions">
+            <li>“We have 40 veg meals, cooked at 7, safe till 9:30. Can anyone take them?”</li>
+            <li>“Why was this listing refused?”</li>
+            <li>“Which kitchen has room tonight, and how fast can a rider get there?”</li>
+            <li>“What will the rider see before I confirm?”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>RescueMesh</strong> — Good food shouldn't wait.</p>
+    <p>Open Agentic Web Challenge prototype. All partner names, capacities, riders and routes on this page are demo data.</p>
+  </footer>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" id="confirm-form">
+      <p class="eyebrow">Final step</p>
+      <h2 id="confirm-title">Confirm dispatch?</h2>
+      <p class="confirm-warning">This is final. Confirming shares your exact pickup address and phone with the assigned rider.</p>
+      <dl class="confirm-details" id="confirm-details"></dl>
+      <div class="dialog-actions">
+        <button class="button button-ghost" value="cancel" formnovalidate>Not yet</button>
+        <button class="button button-primary" id="confirm-dispatch-button" value="confirm">Confirm dispatch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

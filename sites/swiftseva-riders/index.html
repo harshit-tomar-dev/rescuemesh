@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SwiftSeva Riders publishes tonight's volunteer riders for the RescueMesh surplus food network. Demo prototype.">
+  <title>SwiftSeva Riders — Tonight's riders</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#riders">Skip to rider checker</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="SwiftSeva Riders home"><span class="brand-mark" aria-hidden="true">🛵</span><span>SwiftSeva<strong>Riders</strong></span></a>
+    <nav aria-label="Primary"><a href="#riders">Tonight's riders</a><a href="#assign">Assign</a><a href="#partner">Partner note</a></nav>
+    <span class="demo-pill">Demo data</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Volunteer transport · RescueMesh partner site</p>
+        <h1 id="hero-title">Safe food moves<br><em>at rider speed.</em></h1>
+        <p class="hero-lede">Our volunteers carry sealed surplus meals from restaurants to community kitchens in insulated boxes. Check who's riding tonight — our dispatcher will soon answer RescueMesh directly from this page, with your permission.</p>
+        <p class="hero-note">Demo partner: riders, ETAs and assignments on this page are sample data. No real rider is dispatched.</p>
+      </div>
+      <div class="riders-card" aria-label="Tonight's riders summary">
+        <div class="riders-head"><span class="live-dot" aria-hidden="true"></span><h2>Riding tonight</h2><span class="status-chip" id="riders-chip">3 riders on</span></div>
+        <div id="rider-summary"></div>
+        <p class="riders-foot">Exact pickup addresses are shared with the assigned rider only after dispatch is confirmed on RescueMesh.</p>
+      </div>
+    </section>
+
+    <section class="workspace" id="riders" aria-labelledby="riders-title">
+      <div class="section-head">
+        <p class="eyebrow">Check before you pack</p>
+        <h2 id="riders-title">Who can carry your surplus tonight?</h2>
+        <p>Answers come from tonight's roster — carrying capacity, insulated box and ETA. A rider is assigned only after you confirm.</p>
+      </div>
+      <div class="workspace-grid">
+        <form class="panel" id="check-form" novalidate>
+          <h3>Check riders</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="check-meals">Number of meals</label>
+              <input id="check-meals" name="meals" type="number" min="1" max="500" step="1" inputmode="numeric" value="40" required>
+            </div>
+            <div class="field">
+              <label for="check-area">Pickup area</label>
+              <select id="check-area" name="pickupArea">
+                <option>Indiranagar, Bengaluru</option>
+                <option>Koramangala, Bengaluru</option>
+                <option>HSR Layout, Bengaluru</option>
+                <option>Whitefield, Bengaluru</option>
+              </select>
+            </div>
+          </div>
+          <label class="check-row" for="check-insulated">
+            <input id="check-insulated" name="needsInsulated" type="checkbox" checked>
+            <span><strong>Needs an insulated box</strong><small>Required for hot-held or chilled food.</small></span>
+          </label>
+          <button class="button button-primary" type="submit">Check riders</button>
+          <div class="result" id="check-result" role="status" aria-live="polite">
+            <p>Try 40 meals with an insulated box — the RescueMesh demo scenario.</p>
+          </div>
+        </form>
+
+        <form class="panel" id="assign" novalidate>
+          <h3>Assign a rider</h3>
+          <p class="panel-note">Assignment happens only after you review and confirm in the dialog. The rider receives the pickup <em>area</em> now; the exact address comes later, after dispatch is confirmed on RescueMesh.</p>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="assign-rider">Rider</label>
+              <select id="assign-rider" name="riderId"></select>
+            </div>
+            <div class="field">
+              <label for="assign-meals">Meals to carry</label>
+              <input id="assign-meals" name="meals" type="number" min="1" max="500" step="1" inputmode="numeric" value="40" required>
+            </div>
+            <div class="field">
+              <label for="assign-area">Pickup area</label>
+              <select id="assign-area" name="pickupArea">
+                <option>Indiranagar, Bengaluru</option>
+                <option>Koramangala, Bengaluru</option>
+                <option>HSR Layout, Bengaluru</option>
+                <option>Whitefield, Bengaluru</option>
+              </select>
+            </div>
+          </div>
+          <label class="check-row" for="assign-insulated">
+            <input id="assign-insulated" name="needsInsulated" type="checkbox" checked>
+            <span><strong>Needs an insulated box</strong><small>Required for hot-held or chilled food.</small></span>
+          </label>
+          <button class="button button-primary" type="submit">Review assignment</button>
+          <div class="result" id="assign-result" role="status" aria-live="polite">
+            <p>No rider assigned yet tonight from this page.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="partner" id="partner" aria-labelledby="partner-title">
+      <div class="section-head">
+        <p class="eyebrow">How this site joins the mesh</p>
+        <h2 id="partner-title">Our riders, our website, our agent.</h2>
+        <p>SwiftSeva Riders is an independent site in the RescueMesh network. Soon it will publish its own agent network as public JSON and run it in the visitor's browser, so RescueMesh can ask “who can carry 40 hot meals?” and get an answer grounded in this roster — never invented.</p>
+      </div>
+      <div class="arch-grid">
+        <article class="arch-card"><span aria-hidden="true">🧭</span><h3>Published roster</h3><p>Tonight's riders, vehicles, carrying capacity, insulated boxes and ETAs, kept current by our coordinators.</p></article>
+        <article class="arch-card"><span aria-hidden="true">🤝</span><h3>Confirmation here</h3><p>A rider is assigned only after explicit confirmation — not silently by another site's agent.</p></article>
+        <article class="arch-card"><span aria-hidden="true">🔒</span><h3>Address last</h3><p>Riders see the pickup area while planning. The exact address and phone arrive only after the donor confirms dispatch.</p></article>
+      </div>
+      <div class="questions">
+        <h3>Ask our dispatcher <span class="soon-pill">coming with agentification</span></h3>
+        <ul>
+          <li>“Who can carry 40 hot meals from Indiranagar tonight?”</li>
+          <li>“How fast can a rider with an insulated box reach us?”</li>
+          <li>“What will the rider see before dispatch is confirmed?”</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SwiftSeva Riders</strong> — a RescueMesh partner site.</p>
+    <p>Demo data only. This prototype does not dispatch real riders.</p>
+  </footer>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <p class="eyebrow">Confirm assignment</p>
+      <h2 id="confirm-title">Assign this rider?</h2>
+      <p class="confirm-warning">Confirming takes this rider off tonight's available roster for this rescue.</p>
+      <dl class="confirm-details" id="confirm-details"></dl>
+      <div class="dialog-actions">
+        <button class="button button-ghost" value="cancel" formnovalidate>Not yet</button>
+        <button class="button button-primary" id="confirm-assign-button" value="confirm">Confirm assignment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

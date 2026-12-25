@@ -1,0 +1,1 @@
+lenis 1.3.32 (MIT) — vendored from the official npm tarball lenis-1.3.32.tgz, dist/lenis.mjs; only the sourceMappingURL comment was removed (map not vendored).

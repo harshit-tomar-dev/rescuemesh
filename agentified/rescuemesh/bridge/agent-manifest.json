@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "rescuemesh_coordinator"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

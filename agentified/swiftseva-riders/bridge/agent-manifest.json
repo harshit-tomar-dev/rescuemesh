@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "swiftseva_riders"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

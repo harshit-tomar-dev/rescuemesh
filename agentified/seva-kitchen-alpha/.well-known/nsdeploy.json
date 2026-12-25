@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "seva_kitchen_alpha",
+      "front_man": "seva_kitchen_assistant",
+      "aliases": [
+        "seva_kitchen_alpha",
+        "seva_kitchen_assistant"
+      ],
+      "url": "seva_kitchen_alpha"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

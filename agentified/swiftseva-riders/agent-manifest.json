@@ -1,0 +1,83 @@
+{
+  "brand": "SwiftSeva Riders Assistant",
+  "networks": [
+    {
+      "name": "swiftseva_riders",
+      "front_man": "swiftseva_dispatcher",
+      "hocon": "./swiftseva_riders.network.json",
+      "description": "Check SwiftSeva's demo volunteer rider availability, evaluate transport offers, and assign a rider only after human confirmation.",
+      "tags": [
+        "agentified-website",
+        "food-rescue",
+        "synthetic-demo-data"
+      ],
+      "sample_queries": [
+        "Which riders are available tonight, and what can they carry?",
+        "Can a rider move 40 vegetarian meals in an insulated box from Indiranagar?",
+        "Assign the best available rider for 40 meals.",
+        "Why is the bicycle rider not suitable for 40 meals?",
+        "Track the rider's live GPS and book a paid courier."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; this site answers partner calls through its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "swiftseva_riders",
+    "front_man": "swiftseva_dispatcher",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#5C4033"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "swiftseva_riders",
+        "front_man": "swiftseva_dispatcher",
+        "aliases": [
+          "swiftseva_riders",
+          "swiftseva_dispatcher"
+        ],
+        "url": "swiftseva_riders"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_transport_state",
+      "evaluate_transport_offer",
+      "update_availability",
+      "check_assignment",
+      "assign_rider",
+      "request_transport_assignment"
+    ]
+  }
+}

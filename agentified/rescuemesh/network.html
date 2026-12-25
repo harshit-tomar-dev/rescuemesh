@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5C4033">
+<title>Network explorer — RescueMesh</title>
+<meta name="description" content="Inspect each peer site's public agent manifest, network, front agent and raw artifacts. Discovery fetches only; agent contact needs consent in the assistant.">
+<style>html{background:#F7F1E8}body{background:#F7F1E8}</style>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="motion.js"></script>
+<script src="chatbox.js" defer></script>
+<script type="module" src="site.js"></script>
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="restaurant.html">
+<link rel="prefetch" href="command.html">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="RescueMesh home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#D9A05B" stroke-width="2.5"/><circle cx="17" cy="10" r="3.4" fill="#F7F1E8"/><circle cx="9" cy="22" r="3.4" fill="#EFE3D3"/><circle cx="25" cy="22" r="3.4" fill="#EFE3D3"/><path d="M17 13.5 10.5 19M17 13.5l6.5 5.5M12.5 22h9" stroke="#F7F1E8" stroke-width="1.8"/></svg>
+      <span>RescueMesh<small>Network explorer</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="restaurant.html">Restaurant portal</a>
+      <a href="command.html">Command centre</a>
+      <a href="network.html" aria-current="page">Network explorer</a>
+      <a href="command.html#assistant">Assistant</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section class="block">
+    <p class="eyebrow">Network explorer</p>
+    <h1>Four sites, published in the open.</h1>
+    <p style="font-size:1.12rem;max-width:46em">This page fetches each peer's public
+    <code>agent-manifest.json</code> (and its network file) straight from that peer's origin
+    and shows what it actually publishes — agents, website tools, front agent, peer URLs and raw artifact
+    links. A failure is shown as a failure.</p>
+    <div class="notice"><strong>Discovery is not contact.</strong> Fetching a public
+    manifest runs no agent and needs no consent card. Asking a peer agent happens in the
+    <a href="command.html#assistant">assistant</a>: you approve a consent card first, then
+    that peer's network runs in your browser on your chosen LLM provider.</div>
+    <p><span class="demo-badge" data-demo-label>Synthetic demo data</span></p>
+    <p class="controls">
+      <button class="btn" id="retry-explorer" type="button">Re-fetch all manifests</button>
+      <a class="btn secondary" href="command.html#assistant">Ask the coordinator</a>
+      <a class="btn secondary" href="command.html">Back to command centre</a>
+    </p>
+    <div id="explorer" aria-live="polite">
+      <p class="muted">Fetching public manifests from each peer origin…</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="reading-heading">
+    <h2 id="reading-heading">How to read this</h2>
+    <div class="grid cols3">
+      <article class="card"><h3>Manifest</h3>
+        <p><code>agent-manifest.json</code> indexes a site's networks, its router metadata
+        and its closed peer policy. It is data, not code, and it is public.</p></article>
+      <article class="card"><h3>Network file</h3>
+        <p><code>&lt;network&gt;.network.json</code> is the resolved agent network:
+        front agent, specialists, tools and instructions — including peer network URLs.
+        Instructions being public is part of the design.</p></article>
+      <article class="card"><h3>Consent &amp; keys</h3>
+        <p>Your API key is sent only to the provider you choose, never to peers. Peers
+        receive only the request text shown on the consent card — area and batch facts,
+        never address, phone or codes.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Open Agentic Web artifacts">
+    <div class="oaw-strip" data-reveal>
+      <strong>Built on the Open Agentic Web</strong>
+      <span>Inspect us like a judge:</span>
+      <a href="agent-manifest.json">agent-manifest.json</a>
+      <a href="rescuemesh_coordinator.network.json">network definition</a>
+      <a href="links.json">peer links</a>
+      <a href="network.html">network explorer</a>
+      <a href="command.html">60-second demo</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div><h3>RescueMesh</h3>
+      <p>Good food deserves another destination.</p>
+      <p class="small"><span data-demo-label>Synthetic demo data</span>.</p></div>
+    <nav aria-label="Footer"><h3>Pages</h3>
+      <ul><li><a href="index.html">Home</a></li>
+      <li><a href="restaurant.html">Restaurant portal</a></li>
+      <li><a href="command.html">Command centre</a></li>
+      <li><a href="command.html#assistant">Assistant</a></li></ul></nav>
+    <div><h3>Public agent artifacts</h3>
+      <ul><li><a href="agent-manifest.json">agent-manifest.json</a></li>
+      <li><a href="rescuemesh_coordinator.network.json">rescuemesh_coordinator.network.json</a></li>
+      <li><a href="links.json">links.json</a></li></ul></div>
+  </div>
+</footer>
+<p id="announcer" class="small" role="status" aria-live="polite" style="position:absolute;left:-999px"></p>
+<a class="ai-fab" href="command.html#assistant"><span class="ai-dot" aria-hidden="true"></span>Ask the Rescue Agent</a>
+</body>
+</html>

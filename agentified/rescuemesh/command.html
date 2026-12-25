@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5C4033">
+<title>Rescue Command Centre — RescueMesh</title>
+<meta name="description" content="Flagship command centre: offers, allocation, map, approval queue, audit trail, Rescue Recovery drills and the agent playground. Synthetic demo data.">
+<style>html{background:#F7F1E8}body{background:#F7F1E8}</style>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="motion.js"></script>
+<script src="chatbox.js" defer></script>
+<script type="module" src="site.js"></script>
+<script type="module" src="ledger.js"></script>
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="restaurant.html">
+<link rel="prefetch" href="network.html">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="RescueMesh home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#D9A05B" stroke-width="2.5"/><circle cx="17" cy="10" r="3.4" fill="#F7F1E8"/><circle cx="9" cy="22" r="3.4" fill="#EFE3D3"/><circle cx="25" cy="22" r="3.4" fill="#EFE3D3"/><path d="M17 13.5 10.5 19M17 13.5l6.5 5.5M12.5 22h9" stroke="#F7F1E8" stroke-width="1.8"/></svg>
+      <span>RescueMesh<small>Command centre</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="restaurant.html">Restaurant portal</a>
+      <a href="command.html" aria-current="page">Command centre</a>
+      <a href="network.html">Network explorer</a>
+      <a href="#assistant">Assistant</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section class="block">
+    <p class="eyebrow">Rescue Command Centre</p>
+    <h1>Operation Evening Harvest</h1>
+    <p><span class="demo-badge" data-demo-label>Synthetic demo data</span>
+    <span class="small muted">No real donation, delivery or GPS tracking. Peer networks run
+    in your browser after consent; the no-key path below is a labelled deterministic simulation.</span></p>
+
+    <div class="status-banner" role="status">
+      <span class="status-word" id="op-status">Loading…</span>
+      <span class="muted" id="op-version"></span>
+    </div>
+    <div id="recovery-banner"></div>
+    <div id="command-result" aria-live="polite"></div>
+    <div id="private-reveal"></div>
+
+    <div class="qty-row">
+      <article class="card"><p class="metric" id="qty-total">0</p><p>meals listed</p></article>
+      <article class="card"><p class="metric" id="qty-allocated">0</p><p>meals allocated in current plan</p></article>
+      <article class="card"><p class="metric" id="qty-unmet">0</p><p>meals unmet</p></article>
+      <article class="card">
+        <p class="small muted" style="margin:0">Collect by <span id="countdown-collection-deadline">—</span></p>
+        <p class="countdown" data-countdown-for="collection">—</p>
+        <p class="small muted" style="margin:0">Verified safe-use until <span id="countdown-safeuse-deadline">—</span></p>
+        <p class="countdown" data-countdown-for="safeuse">—</p>
+        <p class="controls"><button class="btn secondary" id="pause-countdown" type="button">Pause countdown</button></p>
+        <p class="small muted">Two different deadlines. Safety is never inferred from a countdown alone.</p>
+      </article>
+    </div>
+  </section>
+
+    <section class="block ledger" id="meal-ledger" aria-live="polite" aria-label="Meal ledger"></section>
+<section class="block approval-block" aria-labelledby="approval-heading">
+    <h2 id="approval-heading">Approval queue</h2>
+    <article class="card">
+      <div id="approval-summary"></div>
+      <div id="partial-plan-notice" aria-live="polite"></div>
+      <fieldset>
+        <legend>Commitment references (from peer confirmation windows)</legend>
+        <div class="form-grid">
+          <div><label for="res-ngo">Kitchen</label><select id="res-ngo"></select></div>
+          <div><label for="res-ref">Reservation reference</label>
+            <input id="res-ref" placeholder="e.g. RES-…" autocomplete="off"></div>
+          <div><label for="assign-ref">Transport assignment reference</label>
+            <input id="assign-ref" placeholder="e.g. ASN-…" autocomplete="off"></div>
+        </div>
+        <p class="controls">
+          <button class="btn secondary" id="record-reservation" type="button">Record reservation reference</button>
+          <button class="btn secondary" id="record-assignment" type="button">Record assignment reference</button>
+        </p>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="ack-unmet">
+        I explicitly acknowledge any unmet meals in this partial plan — approving
+        dispatches only the allocated portion, and unmet meals will not be delivered by it</label>
+      <label class="check"><input type="checkbox" id="demo-override">
+        Demo override: dispatch this simulation without peer reservation references (labelled in audit)</label>
+      <p class="controls">
+        <button class="btn secondary" id="check-dispatch" type="button">Check dispatch readiness</button>
+        <button class="btn accent" id="open-dispatch-dialog" type="button">Review &amp; confirm dispatch…</button>
+        <button class="btn secondary" id="reject-plan" type="button">Reject plan (dispatch nothing)</button>
+        <button class="btn" id="mark-completed" type="button">Mark delivery completed (demo)</button>
+      </p>
+      <div id="dispatch-check" aria-live="polite"></div>
+    </article>
+  </section>
+
+  <section class="block allocation-block" aria-labelledby="allocation-heading">
+    <h2 id="allocation-heading">Allocation &amp; compatibility</h2>
+    <div class="grid cols2">
+      <article class="card">
+        <h3>Plan</h3>
+        <div id="allocation-list"></div>
+        <div id="unmet-list"></div>
+        <div id="plan-diff"></div>
+      </article>
+      <article class="card">
+        <h3>Compatibility scores &amp; rejections</h3>
+        <div id="score-list"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block offers-block" aria-labelledby="offers-heading">
+    <h2 id="offers-heading">Offers</h2>
+    <div id="offer-list"></div>
+    <div id="transport-card" style="margin-top:1rem"></div>
+  </section>
+
+  <section class="block" aria-labelledby="batches-heading">
+    <h2 id="batches-heading">Surplus batches &amp; safety gate</h2>
+    <div id="batch-list"><p class="muted">Loading…</p></div>
+    <div id="safety-list" style="margin-top:1rem"></div>
+    <p class="controls"><a class="btn secondary" href="restaurant.html">Edit listing in restaurant portal</a></p>
+  </section>
+
+  <section class="block map-block" aria-labelledby="map-heading">
+    <h2 id="map-heading">Route map</h2>
+    <div class="map-box" id="route-map"><p class="muted">Map loading…</p></div>
+    <p class="small muted">Demo/public-area coordinates only. A calculated route (OSRM) is
+    geometry, not live GPS; animated progress after dispatch is simulated. Offline, legs
+    fall back to labelled estimates and the operation is unaffected.</p>
+  </section>
+
+    <details class="controls">
+  <summary>Demo and failure controls</summary>
+<section class="block" aria-labelledby="controls-heading">
+    <h2 id="controls-heading">Demo &amp; failure controls</h2>
+    <p>Everything here works without an API key. Simulated controls are labelled and change
+    only this page; the peer-site buttons change real state on that peer's own origin, which
+    the assistant then discovers by re-asking.</p>
+    <div class="grid cols2">
+      <article class="card">
+        <h3>Run the operation (simulation, labelled)</h3>
+        <p class="controls">
+          <button class="btn accent" id="start-demo" type="button">Start demo: Evening Harvest</button>
+          <button class="btn" id="simulate-offers" type="button">Simulate offers</button>
+          <button class="btn" id="create-plan" type="button">Create rescue plan</button>
+          <button class="btn" id="recalculate" type="button">Recalculate allocation</button>
+          <button class="btn secondary" id="reset-operation" type="button">Reset operation</button>
+          <button class="btn danger" id="expired-preset" type="button">Expired / unsafe preset</button>
+        </p>
+        <label class="check"><input type="checkbox" id="toggle-second-window">
+          Simulated: include Alpha's second receiving window</label>
+        <label class="check"><input type="checkbox" id="toggle-beta-withdrawn">
+          Simulated: NGO Beta withdrawn</label>
+        <label class="check"><input type="checkbox" id="toggle-volunteer-unavailable">
+          Simulated: primary volunteer unavailable</label>
+        <p class="small muted">Deterministic demo simulation — no peer agents are called by
+        these controls. Add a key in AI model settings below for live cross-site agent calls.</p>
+      </article>
+      <article class="card">
+        <h3>Rescue Recovery drills</h3>
+        <p class="controls">
+          <button class="btn danger" id="trigger-beta-sim" type="button">Trigger Beta withdrawal (simulated)</button>
+          <button class="btn danger" id="trigger-volunteer-sim" type="button">Trigger volunteer unavailable (simulated)</button>
+        </p>
+        <p>Or inject the failure for real on the peer's own origin, then re-ask through the
+        assistant — the peer's published state is what changes:</p>
+        <p class="controls">
+          <a class="btn secondary" id="open-beta" href="http://[::1]:8082/" target="_blank" rel="noopener noreferrer">Open NGO Beta site to withdraw there</a>
+          <a class="btn secondary" id="open-riders" href="http://127.0.0.1:8083/" target="_blank" rel="noopener noreferrer">Open SwiftSeva site to mark unavailable there</a>
+          <a class="btn secondary" id="open-alpha" href="http://localhost:8081/" target="_blank" rel="noopener noreferrer">Open NGO Alpha site</a>
+        </p>
+        <p class="small muted">Recovery never dispatches. It invalidates the affected offer,
+        recomputes unmet meals, blocks the old plan, and waits for a new plan plus your approval.</p>
+      </article>
+    </div>
+  </section>
+
+    </details>
+<section class="block audit-block" aria-labelledby="audit-heading">
+    <h2 id="audit-heading">Audit trail</h2>
+    <p class="small muted">Append-only, newest first. Contains no exact address, phone or
+    pickup code — ever.</p>
+    <article class="card"><ol class="audit-feed" id="audit-list"></ol></article>
+  </section>
+
+  <section class="block" aria-labelledby="discovery-heading">
+    <h2 id="discovery-heading">Peer discovery</h2>
+    <div id="peer-discovery"><p class="muted">Checking public manifests…</p></div>
+    <p class="controls">
+      <button class="btn secondary" id="retry-discovery" type="button">Retry peer discovery</button>
+      <a class="btn secondary" href="network.html">Open network explorer</a>
+    </p>
+  </section>
+
+  <section class="block" aria-labelledby="playground-heading">
+    <p class="eyebrow">Agent playground</p>
+    <h2 id="playground-heading">Ask the coordinator, watch the mesh answer</h2>
+    <p>Bring your own key in <strong>⚙ AI model settings</strong> inside the assistant.
+    Your key stays in this browser and goes only to the provider you choose. When the
+    coordinator contacts a peer, a consent card shows the site and request first, and that
+    peer's network then runs in your browser — not on a server. Writes that cannot be
+    undone always ask you first; ordinary page-state writes run immediately and are visible
+    in the audit trail above.</p>
+    <p class="controls">
+      <button class="btn secondary" type="button" data-copy="I have 40 vegetarian meals in three batches for collection tonight in Indiranagar — can you plan a rescue?">Copy: plan a rescue</button>
+      <button class="btn secondary" type="button" data-copy="Show the current rescue plan and why each kitchen was chosen.">Copy: explain the plan</button>
+      <button class="btn secondary" type="button" data-copy="NGO Beta withdrew — what is the revised plan?">Copy: Beta withdrew</button>
+      <button class="btn secondary" type="button" data-copy="Dispatch the approved rescue.">Copy: dispatch</button>
+      <a class="btn secondary" href="network.html">Inspect raw network JSON</a>
+    </p>
+  </section>
+
+  <section class="block wrap" aria-labelledby="ai-heading">
+    <div class="ai-assist" data-reveal>
+      <p class="eyebrow">AI assistance</p>
+      <h2 id="ai-heading">Ask the Rescue Agent — with or without an API key</h2>
+      <p>RescueMesh has a real AI assistant built on the official Open Agentic Web
+      runtime. Here is exactly how the key part works — no surprises:</p>
+      <div class="grid cols2">
+        <article class="card"><h3>No key? Everything still works</h3>
+          <p>The full demo — Evening Harvest, matching, Rescue Recovery, dispatch
+          approval — runs as a <strong>labelled deterministic simulation</strong> with
+          no AI and no key. Safety and allocation are always deterministic code,
+          never a model's guess.</p></article>
+        <article class="card"><h3>Live AI? Bring your own key (BYOK)</h3>
+          <p>To chat with the agent, <strong>you</strong> supply an API key from
+          <strong>Mozilla Otari</strong> (the hackathon partner — recommended) or
+          <strong>OpenRouter</strong>. You paste it only into the assistant's
+          <strong>⚙ AI model settings</strong> in your own browser. It is never sent
+          to RescueMesh (there is no RescueMesh server), never published in our
+          agent files, and never shared with peer sites. You pay your provider
+          directly for your own usage.</p></article>
+      </div>
+      <h3>Switch on live AI in 3 steps</h3>
+      <ol>
+        <li>Get a key from Mozilla Otari (or OpenRouter).</li>
+        <li>Open the assistant and tap <strong>⚙ AI model settings</strong>; paste the key there — it stays in your browser.</li>
+        <li>Ask. The agent discovers the peer kitchens and riders, asks your consent before contacting each peer site, and still needs your explicit approval before any dispatch.</li>
+      </ol>
+      <p class="small muted">Tap a prompt to copy it, then paste it into the assistant:</p>
+      <div class="prompt-chips">
+        <button class="prompt-chip" type="button" data-prompt="Rescue 40 vegetarian meals from the restaurant: 25 standard with milk and wheat, 10 dairy-free, 5 with sesame. Which kitchens can take them, and why?">“Rescue 40 veg meals — who can take them, and why?”</button>
+        <button class="prompt-chip" type="button" data-prompt="What happens if Hope Tiffin Trust withdraws after accepting 15 meals? Walk me through Rescue Recovery.">“What if Hope withdraws?”</button>
+        <button class="prompt-chip" type="button" data-prompt="Explain why the milk-containing batch cannot go to Hope Tiffin Trust, and what would make a batch unsafe to allocate at all.">“Why was the milk batch rejected?”</button>
+      </div>
+      <p><a class="btn accent" href="#assistant">Open the Rescue Agent</a> <button type="button" class="btn secondary" data-open-ai-settings>⚙ AI model settings</button>
+      <a class="btn secondary" href="#main">Try the 60-second demo</a></p>
+    </div>
+  </section>
+
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask RescueMesh</h2>
+    <p>The coordinator can list surplus, check safety, ask NGO Alpha, NGO Beta and
+    SwiftSeva Riders for offers (with your consent), build and explain a plan, run Rescue
+    Recovery, and — only after your confirmation — dispatch.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you
+    choose in the settings below. You confirm anything that cannot be undone before it
+    happens. Exact address and phone are never read by the assistant.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays,
+    the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Open Agentic Web artifacts">
+    <div class="oaw-strip" data-reveal>
+      <strong>Built on the Open Agentic Web</strong>
+      <span>Inspect us like a judge:</span>
+      <a href="agent-manifest.json">agent-manifest.json</a>
+      <a href="rescuemesh_coordinator.network.json">network definition</a>
+      <a href="links.json">peer links</a>
+      <a href="network.html">network explorer</a>
+      <a href="command.html">60-second demo</a>
+    </div>
+  </section>
+</main>
+
+<dialog data-lenis-prevent id="dispatch-dialog" aria-labelledby="dispatch-dialog-heading">
+  <h2 id="dispatch-dialog-heading">Confirm dispatch?</h2>
+  <div id="dispatch-dialog-summary"></div>
+  <div id="dispatch-dialog-error" tabindex="-1"></div>
+  <p class="controls">
+    <button class="btn accent" id="confirm-dispatch" type="button">Confirm dispatch (irreversible)</button>
+    <button class="btn secondary" id="cancel-dispatch" type="button">Cancel</button>
+  </p>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div><h3>RescueMesh</h3>
+      <p>Good food deserves another destination.</p>
+      <p class="small"><span data-demo-label>Synthetic demo data</span>. Peer networks run in
+      the visitor's browser after consent.</p></div>
+    <nav aria-label="Footer"><h3>Pages</h3>
+      <ul><li><a href="index.html">Home</a></li>
+      <li><a href="restaurant.html">Restaurant portal</a></li>
+      <li><a href="#assistant">Assistant</a></li>
+      <li><a href="network.html">Network explorer</a></li></ul></nav>
+    <div><h3>Public agent artifacts</h3>
+      <ul><li><a href="agent-manifest.json">agent-manifest.json</a></li>
+      <li><a href="rescuemesh_coordinator.network.json">rescuemesh_coordinator.network.json</a></li>
+      <li><a href="links.json">links.json</a></li></ul></div>
+  </div>
+</footer>
+<p id="announcer" class="small" role="status" aria-live="polite" style="position:absolute;left:-999px"></p>
+<a class="ai-fab" href="#assistant"><span class="ai-dot" aria-hidden="true"></span>Ask the Rescue Agent</a>
+</body>
+</html>

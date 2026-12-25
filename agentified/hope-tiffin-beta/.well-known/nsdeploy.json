@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hope_tiffin_beta",
+      "front_man": "hope_tiffin_assistant",
+      "aliases": [
+        "hope_tiffin_beta",
+        "hope_tiffin_assistant"
+      ],
+      "url": "hope_tiffin_beta"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
