@@ -236,7 +236,7 @@
         const data = await r.json().catch(() => ({}));
         typing.remove();
         if (!r.ok) throw new Error(data.error || "Hosted AI unavailable.");
-        addMsg("ai", data.reply); history.push({ role: "assistant", content: data.reply });
+        addMsg("ai", data.reply); history.push({ role: "assistant", content: data.reply }); window.rmTrack && window.rmTrack("hosted_chat_used");
         if (data.suggestTicket) { ticketForm.hidden = false;
           addMsg("ai", "I opened the ticket form below — submit it and you'll get a ticket number."); }
       } catch (err) { typing.remove();
@@ -256,7 +256,7 @@
         const data = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error((data.errors || [data.error || "Ticket failed."]).join(" "));
         status.textContent = `✅ Ticket ${data.ticketNumber} created (status ${data.status}). Keep this number for follow-up.`;
-        ticketForm.reset();
+        window.rmTrack && window.rmTrack("ticket_created"); ticketForm.reset();
       } catch (err) { status.textContent = "⚠️ " + err.message; }
     });
   }

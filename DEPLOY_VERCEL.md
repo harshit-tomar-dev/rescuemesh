@@ -93,3 +93,16 @@ Do not claim conformance/live AI until these actually pass.
 - Rollback: Vercel project → Deployments → previous deployment → Promote to Production. Or `git revert` + push.
 - Key rotation (every 3–6 months or if leaked): create new capped Otari key → update `OTARI_API_KEY` in Vercel → redeploy main → delete old key in Otari. No code change.
 - Watch Otari Activity + balance weekly; keep spend cap on.
+
+## 8. Analytics & Speed Insights (see your visitors)
+Scripts are already added to all 7 pages (`analytics.js` queues + `/_vercel/insights/script.js` + `/_vercel/speed-insights/script.js`, deferred, same-origin, no cookies/personal data). They only exist on Vercel — locally they 404 harmlessly and no data is collected from localhost/preview check copies.
+
+**Enable in EACH of the 4 Vercel projects** (data is per project, so main + Seva + Hope + SwiftSeva separately):
+1. Vercel dashboard → project → **Analytics** tab → **Enable** (Web Analytics)
+2. Same project → **Speed Insights** tab → **Enable**
+3. Redeploy (push any commit or Deployments → Redeploy), then visit the live site yourself once.
+
+**Where to see it**
+- **Analytics tab:** visitors, pageviews, top pages, referrers, countries, devices/browsers/OS. Data appears after deployment + real visits (usually within minutes; Speed Insights can take longer / needs more visits).
+- **Speed Insights tab:** real-visitor performance score + Core Web Vitals (LCP/INP/CLS etc.), mobile vs desktop.
+- Custom events wired (name only, no personal data/message/ticket content): `demo_run`, `recovery_triggered`, `recovery_recalculated`, `ai_settings_opened`, `hosted_chat_used`, `ticket_created`. Note honestly: Vercel custom events may require a Pro plan to view; pageviews/visitors work on the free Hobby tier within its monthly event limits, and detailed breakdowns/retention are limited on free tier — check current limits in the dashboard.

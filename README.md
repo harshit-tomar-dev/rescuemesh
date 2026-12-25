@@ -146,3 +146,6 @@ Visitors can chat with hosted RescueMesh AI (no key needed) and create support t
 
 ## Deploy on Vercel
 See `DEPLOY_VERCEL.md` — four projects, env vars, origins stamping, live checklist. Not deployed yet.
+
+## Analytics
+Vercel Web Analytics + Speed Insights scripts are on all pages (deferred, same-origin, no cookies). Enable **Analytics** and **Speed Insights** in each of the four Vercel project dashboards after deployment; visitors/pageviews/countries/devices/referrers and performance scores then appear in those tabs. See `DEPLOY_VERCEL.md` section 8.
