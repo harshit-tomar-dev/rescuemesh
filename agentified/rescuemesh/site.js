@@ -169,7 +169,7 @@ export class AssistantMount {
     if (!title) {
       return;
     }
-    card.setAttribute("role", "group");
+    card.setAttribute("role", "dialog");
     card.setAttribute("aria-label", title.textContent);
     // A visitor typing in the page's own form keeps focus, and their keystrokes.
     const active = document.activeElement;
@@ -179,7 +179,10 @@ export class AssistantMount {
     // tabIndex -1 lets the title take focus. Enter cannot activate a title, so a stray
     // Enter answers nothing.
     title.tabIndex = -1;
-    title.focus();
+    title.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      if (card.isConnected) card.scrollIntoView({ block: "center", behavior: "instant" });
+    });
   }
 
   /**
