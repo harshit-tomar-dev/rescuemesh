@@ -30,7 +30,7 @@
     </div>
     <div class="chatbox-body" data-lenis-prevent>
       <p class="chatbox-note">${isMain
-        ? "<strong>RescueMesh AI is online</strong> — ask anything, no API key or sign-in needed. Synthetic demo data only; safety decisions are deterministic code."
+        ? "<strong>Ask RescueMesh AI</strong> — ask anything, no API key or sign-in needed. Synthetic demo data only; safety decisions are deterministic code."
         : "Instant <strong>Guide</strong> answers here. For realtime AI chat, use <strong>RescueMesh AI</strong> on the main site — no API key needed."}</p>
       <div class="chatbox-hosted"></div>
       <div class="prompt-chips chatbox-chips" role="group" aria-label="Quick prompts"></div>
@@ -44,6 +44,19 @@
       </details>
     </div>`;
   document.body.append(panel);
+  panel.id = "rescue-chat";
+  fab.setAttribute("aria-controls", panel.id);
+  const dock = document.createElement("div");
+  dock.className = "assistant-dock";
+  const settings = document.createElement("button");
+  settings.type = "button";
+  settings.setAttribute("aria-controls", "agent-app");
+  settings.setAttribute("aria-label", "Open advanced agent settings");
+  settings.title = "Advanced agent settings";
+  settings.textContent = "?";
+  settings.addEventListener("click", () => openSettings(settings));
+  fab.before(dock);
+  dock.append(settings, fab);
   const chips = panel.querySelector(".chatbox-chips");
   const guide = panel.querySelector(".chatbox-guide");
   const mountSlot = panel.querySelector(".chatbox-mount");

@@ -318,7 +318,7 @@ if (typeof window !== "undefined") {
     void AssistantMount.start();
   };
   const section = document.querySelector("#assistant, #agent-app");
-  if (!section || window.location.hash === "#assistant"
+  if (/\/(index\.html)?$/.test(location.pathname) || !section || window.location.hash === "#assistant"
       || typeof IntersectionObserver === "undefined") {
     bootOnce();
   } else {

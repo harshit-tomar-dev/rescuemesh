@@ -610,3 +610,8 @@ table{display:block;max-width:100%;overflow-x:auto}
 
 /* Keep fact highlights inside their card and the closed drawer on screen. */
 .facts>div{margin-inline:0;min-width:0;overflow-wrap:anywhere}
+
+.assistant-dock{position:fixed;display:flex;align-items:center;gap:.5rem;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:90;max-width:calc(100vw - 2rem)}
+.assistant-dock>button{flex:none;width:44px;height:44px;padding:0;cursor:pointer;border:1px solid #987d6c;border-radius:50%;background:#fffaf2;color:#432e24;font-size:1.4rem}
+html .assistant-dock .ai-fab{position:static;animation:none;transform:none;max-width:100%;white-space:normal}
+html.chatbox-open .assistant-dock{visibility:hidden}
