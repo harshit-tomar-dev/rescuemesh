@@ -20,7 +20,7 @@
         },
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https: http://127.0.0.1:8080 http://localhost:8081 http://[::1]:8082 http://127.0.0.1:8083; frame-src 'self' https: http://127.0.0.1:8080 http://localhost:8081 http://[::1]:8082 http://127.0.0.1:8083; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https: https://rescuemesh-coordinator.vercel.app https://seva-kitchen-alpha.vercel.app https://hope-tiffin-beta.vercel.app https://swiftseva-riders.vercel.app; frame-src 'self' https: https://rescuemesh-coordinator.vercel.app https://seva-kitchen-alpha.vercel.app https://hope-tiffin-beta.vercel.app https://swiftseva-riders.vercel.app; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },

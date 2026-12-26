@@ -26,9 +26,9 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081",
-    "http://[::1]:8082",
-    "http://127.0.0.1:8083"
+    "https://seva-kitchen-alpha.vercel.app",
+    "https://hope-tiffin-beta.vercel.app",
+    "https://swiftseva-riders.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",

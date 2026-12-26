@@ -19,9 +19,9 @@
         "version": 1
     },
     "link_labels": {
-        "http://localhost:8081/seva_kitchen_alpha": "Seva Kitchen (NGO Alpha)",
-        "http://[::1]:8082/hope_tiffin_beta": "Hope Tiffin Trust (NGO Beta)",
-        "http://127.0.0.1:8083/swiftseva_riders": "SwiftSeva Riders (volunteer transport)"
+        "https://seva-kitchen-alpha.vercel.app/seva_kitchen_alpha": "Seva Kitchen (NGO Alpha)",
+        "https://hope-tiffin-beta.vercel.app/hope_tiffin_beta": "Hope Tiffin Trust (NGO Beta)",
+        "https://swiftseva-riders.vercel.app/swiftseva_riders": "SwiftSeva Riders (volunteer transport)"
     },
     "commondefs": {
         "replacement_strings": {
@@ -90,7 +90,7 @@ How to work:
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["website_get_rescue_state", "website_create_surplus_listing", "website_evaluate_safety", "website_record_peer_offer", "website_record_transport_offer", "website_create_rescue_plan", "website_trigger_recovery", "dispatch_guardian", "http://localhost:8081/seva_kitchen_alpha", "http://[::1]:8082/hope_tiffin_beta", "http://127.0.0.1:8083/swiftseva_riders"]
+            "tools": ["website_get_rescue_state", "website_create_surplus_listing", "website_evaluate_safety", "website_record_peer_offer", "website_record_transport_offer", "website_create_rescue_plan", "website_trigger_recovery", "dispatch_guardian", "https://seva-kitchen-alpha.vercel.app/seva_kitchen_alpha", "https://hope-tiffin-beta.vercel.app/hope_tiffin_beta", "https://swiftseva-riders.vercel.app/swiftseva_riders"]
         },
         {
             "name": "dispatch_guardian",

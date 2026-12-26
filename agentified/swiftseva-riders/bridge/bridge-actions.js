@@ -7,8 +7,8 @@ import { store } from '../js/store.js';
 import { definition as assignDefinition, start as assignStart } from './assign-window.js';
 
 // PACKAGING: local origins, replaced with production HTTPS origins before hosting.
-const MAIN_ORIGIN = 'http://127.0.0.1:8080';
-const PAGE_LINK = 'http://127.0.0.1:8083/';
+const MAIN_ORIGIN = 'https://rescuemesh-coordinator.vercel.app';
+const PAGE_LINK = 'https://swiftseva-riders.vercel.app/';
 
 function safe(fn) {
   return async (args, context) => {

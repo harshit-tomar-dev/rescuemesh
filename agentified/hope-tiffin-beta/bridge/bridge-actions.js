@@ -6,8 +6,8 @@ import { store } from '../js/store.js';
 import { definition as reserveDefinition, start as reserveStart } from './reserve-window.js';
 
 // PACKAGING: local origins, replaced with production HTTPS origins before hosting.
-const MAIN_ORIGIN = 'http://127.0.0.1:8080';
-const PAGE_LINK = 'http://[::1]:8082/';
+const MAIN_ORIGIN = 'https://rescuemesh-coordinator.vercel.app';
+const PAGE_LINK = 'https://hope-tiffin-beta.vercel.app/';
 
 const ALLERGENS = ['milk', 'wheat', 'gluten', 'peanut', 'tree-nuts', 'egg', 'soy',
   'sesame', 'mustard', 'celery', 'fish', 'shellfish', 'unknown'];

@@ -6,7 +6,7 @@ import { BATCH_CATALOG, DEMO_LABEL, PEERS } from './js/demo-data.js';
 
 // PACKAGING: local peer origins. The packaging script replaces these with the
 // production HTTPS origins (and rebuilds generated files) before hosting.
-const MAIN_ORIGIN = 'http://127.0.0.1:8080';
+const MAIN_ORIGIN = 'https://rescuemesh-coordinator.vercel.app';
 function peerOrigin(key, fallback) {
   const ids = { main: 'rescuemesh-main', alpha: 'seva-kitchen-alpha',
     beta: 'hope-tiffin-beta', riders: 'swiftseva-riders' };
@@ -19,9 +19,9 @@ function peerOrigin(key, fallback) {
 }
 const PEER_LINKS = {
   main: MAIN_ORIGIN,
-  alpha: peerOrigin('alpha', 'http://localhost:8081'),
-  beta: peerOrigin('beta', 'http://[::1]:8082'),
-  riders: peerOrigin('riders', 'http://127.0.0.1:8083'),
+  alpha: peerOrigin('alpha', 'https://seva-kitchen-alpha.vercel.app'),
+  beta: peerOrigin('beta', 'https://hope-tiffin-beta.vercel.app'),
+  riders: peerOrigin('riders', 'https://swiftseva-riders.vercel.app'),
 };
 const SITE_KEY = 'alpha';
 const HAS_RECOVERY_WINDOW = true;

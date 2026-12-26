@@ -6,7 +6,7 @@ import { store } from '../js/store.js';
 
 // PACKAGING: exact caller origin only, never '*'. Replaced with the
 // production RescueMesh HTTPS origin before hosting.
-const MAIN_ORIGIN = 'http://127.0.0.1:8080';
+const MAIN_ORIGIN = 'https://rescuemesh-coordinator.vercel.app';
 
 export function definition() {
   return {

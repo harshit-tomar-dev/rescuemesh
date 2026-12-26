@@ -5,7 +5,7 @@ Independent volunteer transport site: rider roster, availability, transport offe
 All organisations, capacities, riders and codes are **synthetic demo data**.
 No real food, reservation or delivery happens here.
 
-- Network: `swiftseva_riders` — network URL locally: `http://127.0.0.1:8083/swiftseva_riders`
+- Network: `swiftseva_riders` — network URL locally: `https://swiftseva-riders.vercel.app/swiftseva_riders`
 - Assistant: open the site, add your own LLM key in **AI model settings**
   (BYOK; key stays in your browser and goes only to your chosen provider).
   Your messages and page data the assistant reads go to that provider.

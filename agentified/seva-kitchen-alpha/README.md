@@ -5,7 +5,7 @@ Independent NGO kitchen site: receiving capacity, windows, per-batch offer evalu
 All organisations, capacities, riders and codes are **synthetic demo data**.
 No real food, reservation or delivery happens here.
 
-- Network: `seva_kitchen_alpha` — network URL locally: `http://localhost:8081/seva_kitchen_alpha`
+- Network: `seva_kitchen_alpha` — network URL locally: `https://seva-kitchen-alpha.vercel.app/seva_kitchen_alpha`
 - Assistant: open the site, add your own LLM key in **AI model settings**
   (BYOK; key stays in your browser and goes only to your chosen provider).
   Your messages and page data the assistant reads go to that provider.

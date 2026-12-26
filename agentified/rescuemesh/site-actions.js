@@ -7,9 +7,9 @@ const ALLERGENS = ["milk", "wheat", "gluten", "peanut", "tree-nuts", "egg", "soy
   "sesame", "mustard", "celery", "fish", "shellfish", "unknown"];
 const BATCH_IDS = ["B1", "B2", "B3", "custom"];
 const PEER_URLS = [
-  "http://localhost:8081/seva_kitchen_alpha",
-  "http://[::1]:8082/hope_tiffin_beta",
-  "http://127.0.0.1:8083/swiftseva_riders",
+  "https://seva-kitchen-alpha.vercel.app/seva_kitchen_alpha",
+  "https://hope-tiffin-beta.vercel.app/hope_tiffin_beta",
+  "https://swiftseva-riders.vercel.app/swiftseva_riders",
 ];
 const offerLines = {
   type: "array", minItems: 0, maxItems: 10,

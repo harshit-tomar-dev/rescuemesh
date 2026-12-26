@@ -5,9 +5,9 @@ import { eveningHarvestBatches, DEMO_LABEL } from "../js/demo-data.js";
 
 class BridgeActions {
   static CALLERS = [
-    "http://localhost:8081",
-    "http://[::1]:8082",
-    "http://127.0.0.1:8083",
+    "https://seva-kitchen-alpha.vercel.app",
+    "https://hope-tiffin-beta.vercel.app",
+    "https://swiftseva-riders.vercel.app",
   ];
 
   static registerActions(actions) {

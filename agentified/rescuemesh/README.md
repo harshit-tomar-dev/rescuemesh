@@ -5,7 +5,7 @@ Restaurant intake, Rescue Command Centre, deterministic allocation, Rescue Recov
 All organisations, capacities, riders and codes are **synthetic demo data**.
 No real food, reservation or delivery happens here.
 
-- Network: `rescuemesh_coordinator` — network URL locally: `http://127.0.0.1:8080/rescuemesh_coordinator`
+- Network: `rescuemesh_coordinator` — network URL locally: `https://rescuemesh-coordinator.vercel.app/rescuemesh_coordinator`
 - Assistant: open the site, add your own LLM key in **AI model settings**
   (BYOK; key stays in your browser and goes only to your chosen provider).
   Your messages and page data the assistant reads go to that provider.

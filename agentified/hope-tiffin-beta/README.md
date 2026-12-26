@@ -5,7 +5,7 @@ Independent dairy-free NGO kitchen site: capacity 15, refuses milk/peanut, per-b
 All organisations, capacities, riders and codes are **synthetic demo data**.
 No real food, reservation or delivery happens here.
 
-- Network: `hope_tiffin_beta` — network URL locally: `http://[::1]:8082/hope_tiffin_beta`
+- Network: `hope_tiffin_beta` — network URL locally: `https://hope-tiffin-beta.vercel.app/hope_tiffin_beta`
 - Assistant: open the site, add your own LLM key in **AI model settings**
   (BYOK; key stays in your browser and goes only to your chosen provider).
   Your messages and page data the assistant reads go to that provider.
