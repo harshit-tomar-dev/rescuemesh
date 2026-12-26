@@ -8,7 +8,7 @@
   const agentName = fab.textContent.trim().replace(/^Ask the\s+/i, "").replace(/\s+Agent$/i, "") || "Rescue";
   const isMain = !document.querySelector(".primary-nav");
   const HELP = [
-    ["Run the Evening Harvest demo", "Use the demo button below (or ask the live agent with your key). It allocates 40 synthetic meals: 25 to Seva Kitchen, 15 to Hope Tiffin, then needs your approval before dispatch."],
+    ["Run the Evening Harvest demo", "Use the demo button below (or ask RescueMesh AI above — no key needed). It allocates 40 synthetic meals: 25 to Seva Kitchen, 15 to Hope Tiffin, then needs your approval before dispatch."],
     ["What if Hope withdraws?", "Rescue Recovery invalidates Hope's offer, shows 15 unmet meals, re-asks Seva's recovery window, replans 40/40 and asks for fresh approval. It never silently dispatches the old plan."],
     ["Why was the milk batch rejected?", "Hope Tiffin is dairy-free. Batch B1 declares milk, so deterministic allergen rules reject it there; B2 (dairy-free) and B3 are accepted. Safety is code, not AI opinion."],
     ["Do I need an API key?", "No. RescueMesh AI is hosted and works automatically — just ask. A bring-your-own-key Open Agentic Web agent is available under Advanced for judges who want peer-site agent calls with their own provider."],
@@ -29,12 +29,19 @@
       </div>
     </div>
     <div class="chatbox-body" data-lenis-prevent>
-      <p class="chatbox-note">Specialised in RescueMesh. <strong>Guide</strong> answers are instant help
-      content (not AI). <strong>Live AI</strong> chat below runs the official agent in your
-      browser with your own Otari/OpenRouter key — synthetic demo data only.</p>
+      <p class="chatbox-note">${isMain
+        ? "<strong>RescueMesh AI is online</strong> — ask anything, no API key or sign-in needed. Synthetic demo data only; safety decisions are deterministic code."
+        : "Instant <strong>Guide</strong> answers here. For realtime AI chat, use <strong>RescueMesh AI</strong> on the main site — no API key needed."}</p>
+      <div class="chatbox-hosted"></div>
       <div class="prompt-chips chatbox-chips" role="group" aria-label="Quick prompts"></div>
       <div class="chatbox-guide" aria-live="polite"></div>
-      <div class="chatbox-mount"></div>
+      <details class="chatbox-advanced">
+        <summary>Advanced: Open Agentic Web agent (bring your own key)</summary>
+        <p class="small muted">For judges/developers: the official runtime agent can call peer
+        sites with your own provider key and your consent. Everyday questions above need no key.</p>
+        <button type="button" class="chatbox-gear prompt-chip" aria-label="Open advanced AI model settings"><span aria-hidden="true">⚙</span> AI model settings</button>
+        <div class="chatbox-mount"></div>
+      </details>
     </div>`;
   document.body.append(panel);
   const chips = panel.querySelector(".chatbox-chips");
@@ -180,11 +187,55 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+
+  /* Hosted RescueMesh AI (main site only): server-side key via /api/chat,
+     visitors need no key. Official BYOK agent below remains for conformance. */
+  if (isMain) {
+    const box = panel.querySelector(".chatbox-hosted");
+    box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
+      <span class="chatbox-tag">Hosted · no key needed</span></div>
+      <p class="small muted">Ask real-time questions about RescueMesh.
+      Demo data is synthetic; safety decisions are deterministic code.</p>
+      <div class="hosted-log" aria-live="polite"></div>
+      <form class="hosted-form"><label class="sr-only" for="hosted-input">Message RescueMesh AI</label>
+      <textarea id="hosted-input" rows="2" maxlength="2000" placeholder="Ask about the demo, safety, or peer sites…"></textarea>
+      <button type="submit" class="btn accent">Send</button></form>`;
+    const log = box.querySelector(".hosted-log"), form = box.querySelector(".hosted-form");
+    const input = box.querySelector("#hosted-input"), history = [];
+    const addMsg = (who, text) => { const d = document.createElement("div");
+      d.className = "hosted-msg " + who; d.textContent = text; log.append(d);
+      d.scrollIntoView({ block: "nearest" }); return d; };
+    addMsg("ai", "Hi! I'm RescueMesh AI. Ask me how the rescue network, demo, or safety checks work.");
+    sendHosted = (text) => { input.value = text; form.requestSubmit(); };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); const text = input.value.trim(); if (!text) return;
+      input.value = ""; addMsg("user", text); history.push({ role: "user", content: text });
+      const typing = addMsg("ai typing", "RescueMesh AI is typing…");
+      try {
+        const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ messages: history.slice(-12) }) });
+        const data = await r.json().catch(() => ({}));
+        typing.remove();
+        if (!r.ok) throw new Error(data.error || "Hosted AI unavailable.");
+        statusPill.textContent = "RescueMesh AI · Online · no key needed";
+        addMsg("ai", data.reply);
+        history.push({ role: "assistant", content: data.reply });
+        window.rmTrack && window.rmTrack("hosted_chat_used");
+      } catch {
+        typing.remove();
+        const m = addMsg("ai", "Sorry — RescueMesh AI could not answer just now. Please retry or use a quick prompt below.");
+        const retry = document.createElement("button"); retry.type = "button";
+        retry.className = "prompt-chip"; retry.textContent = "↻ Retry";
+        retry.addEventListener("click", () => sendHosted(text)); m.append(document.createElement("br"), retry);
+        statusPill.textContent = "RescueMesh AI · reconnecting…";
+      }
+    });
+  }
   if (!isMain) {
     const box = panel.querySelector(".chatbox-hosted");
     box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
       <span class="chatbox-tag">Hosted · no key needed</span></div>
-      <p class="small muted">Realtime AI chat and support tickets run on the main RescueMesh site.</p>
+      <p class="small muted">Realtime AI chat runs on the main RescueMesh site.</p>
       <p><a class="btn accent" href="https://rescuemesh-coordinator.vercel.app/#assistant">Open RescueMesh AI</a></p>`;
   }
   if (!document.querySelector("#agent-app")) hostMount();

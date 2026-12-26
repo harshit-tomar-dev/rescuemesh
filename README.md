@@ -140,9 +140,9 @@ browser; never paste it in
 chat or code). Without a key, the labelled deterministic demo and Guide still work.
 
 
-## Hosted RescueMesh AI + tickets
+## Hosted RescueMesh AI
 
-Visitors can chat with hosted RescueMesh AI (no key needed) and create support tickets (RM-YYYYMMDD-XXXX) from the chat panel on the main site. The owner's Otari key is read only from the server env `OTARI_API_KEY` on Vercel — never embedded. See [docs/HOSTED_ASSISTANT.md](docs/HOSTED_ASSISTANT.md) for revocation, env vars, Google Sheets automation and Excel export. Official BYOK agent mode is demoted to collapsed Advanced in the panel for conformance; hosted AI is the default, no visitor key or connect prompt.
+Visitors can chat with hosted RescueMesh AI (no key needed) from the chat panel on the main site. The owner's Otari key is read only from the server env `OTARI_API_KEY` on Vercel — never embedded. See [docs/HOSTED_ASSISTANT.md](docs/HOSTED_ASSISTANT.md) for revocation, env vars, and rate limiting. Official BYOK agent mode is demoted to collapsed Advanced in the panel for conformance; hosted AI is the default, no visitor key or connect prompt.
 
 ## Deploy on Vercel
 Main site live at https://rescuemesh-coordinator.vercel.app (hosted AI verified). See `DEPLOY_VERCEL.md` — peer projects, env vars, origins stamping, live checklist. Push to GitHub main to auto-deploy updates; env vars unchanged.

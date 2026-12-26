@@ -9,6 +9,5 @@ export default async function handler(req, res) {
   if (errors) return sendJson(res, 400, { error: errors[0] });
   const result = await callOtari(messages);
   if (!result.ok) return sendJson(res, result.status, { error: result.error });
-  const suggestTicket = result.reply.includes("[[CREATE_TICKET]]");
-  return sendJson(res, 200, { reply: result.reply.replaceAll("[[CREATE_TICKET]]", "").trim(), suggestTicket });
+  return sendJson(res, 200, { reply: result.reply.trim() });
 }

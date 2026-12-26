@@ -8,7 +8,7 @@
   const agentName = fab.textContent.trim().replace(/^Ask the\s+/i, "").replace(/\s+Agent$/i, "") || "Rescue";
   const isMain = !document.querySelector(".primary-nav");
   const HELP = [
-    ["Run the Evening Harvest demo", "Use the demo button below (or ask the live agent with your key). It allocates 40 synthetic meals: 25 to Seva Kitchen, 15 to Hope Tiffin, then needs your approval before dispatch."],
+    ["Run the Evening Harvest demo", "Use the demo button below (or ask RescueMesh AI above — no key needed). It allocates 40 synthetic meals: 25 to Seva Kitchen, 15 to Hope Tiffin, then needs your approval before dispatch."],
     ["What if Hope withdraws?", "Rescue Recovery invalidates Hope's offer, shows 15 unmet meals, re-asks Seva's recovery window, replans 40/40 and asks for fresh approval. It never silently dispatches the old plan."],
     ["Why was the milk batch rejected?", "Hope Tiffin is dairy-free. Batch B1 declares milk, so deterministic allergen rules reject it there; B2 (dairy-free) and B3 are accepted. Safety is code, not AI opinion."],
     ["Do I need an API key?", "No. RescueMesh AI is hosted and works automatically — just ask. A bring-your-own-key Open Agentic Web agent is available under Advanced for judges who want peer-site agent calls with their own provider."],
@@ -31,7 +31,7 @@
     <div class="chatbox-body" data-lenis-prevent>
       <p class="chatbox-note">${isMain
         ? "<strong>RescueMesh AI is online</strong> — ask anything, no API key or sign-in needed. Synthetic demo data only; safety decisions are deterministic code."
-        : "Instant <strong>Guide</strong> answers here. For realtime AI chat and tickets, use <strong>RescueMesh AI</strong> on the main site — no API key needed."}</p>
+        : "Instant <strong>Guide</strong> answers here. For realtime AI chat, use <strong>RescueMesh AI</strong> on the main site — no API key needed."}</p>
       <div class="chatbox-hosted"></div>
       <div class="prompt-chips chatbox-chips" role="group" aria-label="Quick prompts"></div>
       <div class="chatbox-guide" aria-live="polite"></div>
@@ -194,35 +194,18 @@
     const box = panel.querySelector(".chatbox-hosted");
     box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
       <span class="chatbox-tag">Hosted · no key needed</span></div>
-      <p class="small muted">Ask real-time questions about RescueMesh, or create a support ticket.
+      <p class="small muted">Ask real-time questions about RescueMesh.
       Demo data is synthetic; safety decisions are deterministic code.</p>
       <div class="hosted-log" aria-live="polite"></div>
       <form class="hosted-form"><label class="sr-only" for="hosted-input">Message RescueMesh AI</label>
-      <textarea id="hosted-input" rows="2" maxlength="2000" placeholder="Ask about the demo, safety, peer sites, tickets…"></textarea>
-      <button type="submit" class="btn accent">Send</button></form>
-      <button type="button" class="prompt-chip hosted-ticket-btn">🎫 Create ticket</button>
-      <form class="hosted-ticket" hidden>
-        <label>Name (optional)<input name="name" maxlength="80" autocomplete="name"></label>
-        <label>Contact email/phone (optional)<input name="contact" maxlength="120" autocomplete="email"></label>
-        <label>Category<select name="category"><option>General question</option><option>Demo help</option>
-        <option>Food listing</option><option>NGO / capacity</option><option>Transport</option>
-        <option>Technical issue</option><option>Partnership</option><option>Other</option></select></label>
-        <label>Priority<select name="priority"><option>Low</option><option selected>Normal</option>
-        <option>High</option><option>Urgent</option></select></label>
-        <label>Subject<input name="subject" maxlength="140" required></label>
-        <label>Message<textarea name="message" rows="3" maxlength="3000" required></textarea></label>
-        <button type="submit" class="btn accent">Submit ticket</button>
-        <p class="hosted-ticket-status" role="status"></p></form>`;
+      <textarea id="hosted-input" rows="2" maxlength="2000" placeholder="Ask about the demo, safety, or peer sites…"></textarea>
+      <button type="submit" class="btn accent">Send</button></form>`;
     const log = box.querySelector(".hosted-log"), form = box.querySelector(".hosted-form");
     const input = box.querySelector("#hosted-input"), history = [];
     const addMsg = (who, text) => { const d = document.createElement("div");
       d.className = "hosted-msg " + who; d.textContent = text; log.append(d);
       d.scrollIntoView({ block: "nearest" }); return d; };
-    addMsg("ai", "Hi! I'm RescueMesh AI. Ask me how the rescue network, demo, safety checks or tickets work.");
-    const ticketForm = box.querySelector(".hosted-ticket");
-    box.querySelector(".hosted-ticket-btn").addEventListener("click", () => {
-      ticketForm.hidden = !ticketForm.hidden;
-      if (!ticketForm.hidden) ticketForm.querySelector("[name=subject]").focus(); });
+    addMsg("ai", "Hi! I'm RescueMesh AI. Ask me how the rescue network, demo, or safety checks work.");
     sendHosted = (text) => { input.value = text; form.requestSubmit(); };
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); const text = input.value.trim(); if (!text) return;
@@ -234,38 +217,25 @@
         const data = await r.json().catch(() => ({}));
         typing.remove();
         if (!r.ok) throw new Error(data.error || "Hosted AI unavailable.");
-        statusPill.textContent = "RescueMesh AI · Online · no key needed"; addMsg("ai", data.reply); history.push({ role: "assistant", content: data.reply }); window.rmTrack && window.rmTrack("hosted_chat_used");
-        if (data.suggestTicket) { ticketForm.hidden = false;
-          addMsg("ai", "I opened the ticket form below — submit it and you'll get a ticket number."); }
-      } catch (err) { typing.remove();
-        const m = addMsg("ai", "Sorry — RescueMesh AI could not answer just now. Please retry, use a quick prompt, or create a ticket below.");
+        statusPill.textContent = "RescueMesh AI · Online · no key needed";
+        addMsg("ai", data.reply);
+        history.push({ role: "assistant", content: data.reply });
+        window.rmTrack && window.rmTrack("hosted_chat_used");
+      } catch {
+        typing.remove();
+        const m = addMsg("ai", "Sorry — RescueMesh AI could not answer just now. Please retry or use a quick prompt below.");
         const retry = document.createElement("button"); retry.type = "button";
         retry.className = "prompt-chip"; retry.textContent = "↻ Retry";
         retry.addEventListener("click", () => sendHosted(text)); m.append(document.createElement("br"), retry);
-        statusPill.textContent = "RescueMesh AI · reconnecting…"; }
-    });
-    ticketForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const status = box.querySelector(".hosted-ticket-status");
-      const fd = Object.fromEntries(new FormData(ticketForm));
-      fd.idempotencyKey = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
-      fd.aiSummary = history.slice(-4).map((m) => m.role + ": " + m.content).join(" | ").slice(0, 500);
-      status.textContent = "Submitting…";
-      try {
-        const r = await fetch("/api/tickets", { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify(fd) });
-        const data = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error((data.errors || [data.error || "Ticket failed."]).join(" "));
-        status.textContent = `✅ Ticket ${data.ticketNumber} created (status ${data.status}). Keep this number for follow-up.`;
-        window.rmTrack && window.rmTrack("ticket_created"); ticketForm.reset();
-      } catch (err) { status.textContent = "⚠️ " + err.message; }
+        statusPill.textContent = "RescueMesh AI · reconnecting…";
+      }
     });
   }
   if (!isMain) {
     const box = panel.querySelector(".chatbox-hosted");
     box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
       <span class="chatbox-tag">Hosted · no key needed</span></div>
-      <p class="small muted">Realtime AI chat and support tickets run on the main RescueMesh site.</p>
+      <p class="small muted">Realtime AI chat runs on the main RescueMesh site.</p>
       <p><a class="btn accent" href="https://rescuemesh-coordinator.vercel.app/#assistant">Open RescueMesh AI</a></p>`;
   }
   if (!document.querySelector("#agent-app")) hostMount();

@@ -13,7 +13,10 @@ export function peerArtifacts(peer) {
   let origin = '', networkName = '';
   try {
     const u = new URL(peer.networkUrl);
-    origin = u.origin;
+    const isSelf = (peer.id === 'rescuemesh-main' || peer.networkName === 'rescuemesh_coordinator')
+      && typeof globalThis.location?.origin === 'string'
+      && /^https?:\/\//.test(globalThis.location.origin);
+    origin = isSelf ? globalThis.location.origin : u.origin;
     networkName = u.pathname.split('/').filter(Boolean).pop() || '';
   } catch { /* malformed peer URL: links below stay empty and status says so */ }
   return {
@@ -144,7 +147,7 @@ function peerCard(result) {
     <h3>${esc(peer.name || peer.id || 'Peer')}</h3>
     <p>${status}<br><span class="small muted">Checked ${esc(new Date(result.checkedAt).toLocaleTimeString())} · discovery fetch only, not an agent call</span></p>
     ${detail}
-    <p><strong>Network URL:</strong><br><code>${esc(peer.networkUrl || '')}</code></p>
+    <p><strong>Network URL:</strong><br><code>${esc((result.origin && result.networkName ? `${result.origin}/${result.networkName}` : peer.networkUrl) || '')}</code></p>
     <p class="controls">
       ${peer.pageUrl ? `<a class="btn secondary" href="${esc(peer.pageUrl)}" target="_blank" rel="noopener noreferrer">Open site</a>` : ''}
     </p>

@@ -161,12 +161,6 @@
     "api/chat.js": {
       "maxDuration": 60
     },
-    "api/tickets.js": {
-      "maxDuration": 30
-    },
-    "api/tickets/export.js": {
-      "maxDuration": 30
-    },
     "api/health.js": {
       "maxDuration": 10
     }

@@ -64,7 +64,7 @@ label.check{font-weight:500;display:flex;gap:.5rem;align-items:flex-start}
 label.check input{margin-top:.25rem;width:auto}
 input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;
   background:#fff;font:inherit;color:var(--charcoal)}
-fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin:1rem 0;background:var(--paper)}
+fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin:1rem 0;background:var(--paper);min-width:0;max-width:100%}
 legend{font-weight:700;color:var(--forest);padding:0 .4rem}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 1.1rem}
 .hint{font-size:.85rem;color:var(--muted);margin-top:.2rem}
@@ -336,10 +336,10 @@ html.lenis-on{scroll-behavior:auto}
 .nav-indicator.is-animated{transition:transform 560ms var(--ease-spring),
   width var(--dur-med) var(--ease-out),opacity var(--dur-fast) linear}
 .nav-indicator.is-on{opacity:1}
-html.nav-ready .site-header.pill-nav .main-nav a.is-indicated{color:#fff}
+html.nav-ready .site-header.pill-nav .main-nav a.is-indicated{color:#fff;background:transparent}
 html.nav-ready .site-header.pill-nav .main-nav a[aria-current="page"]:not(.is-indicated){background:transparent}
-/* No-JS fallback keeps a visible active state */
-.site-header.pill-nav .main-nav a[aria-current="page"]{background:var(--sage)}
+/* No-JS fallback keeps a visible high-contrast active state */
+.site-header.pill-nav .main-nav a[aria-current="page"]{background:var(--forest);color:#fff}
 .site-header.pill-nav a:focus-visible,.nav-toggle:focus-visible{
   outline:3px solid var(--orange-ink);outline-offset:2px}
 
@@ -374,7 +374,7 @@ html.motion [data-reveal]:not(.is-in){opacity:0;transform:translateY(26px)}
 [data-parallax]{transform:translate3d(0,var(--py,0px),0);will-change:transform;transition:none}
 
 /* ---------------- Homepage hero ---------------- */
-.home-hero{position:relative;isolation:isolate}
+.home-hero{position:relative;isolation:isolate;overflow:hidden}
 .hero-copy{position:relative;z-index:3}
 .hero-blob{position:absolute;z-index:0;pointer-events:none;
   width:min(640px,90vw);aspect-ratio:1;right:-6%;top:-14%;
@@ -407,14 +407,15 @@ html.hero-3d .hero-ledger{background:rgba(255,255,255,.82)}
 .hero-ledger .cells i{transition:transform var(--dur-med) var(--ease-spring)}
 .hero-ledger:hover .cells i{transform:translateY(-2px)}
 .float-chip{position:absolute;z-index:3;pointer-events:none;
-  padding:.42rem .8rem;border-radius:999px;font-weight:700;font-size:.85rem;
-  color:var(--forest-deep);background:rgba(255,253,248,.82);
+  padding:.36rem .72rem;border-radius:999px;font-weight:700;font-size:.8rem;
+  color:var(--forest-deep);background:rgba(255,253,248,.92);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  white-space:nowrap;
   animation:chip-float 6s var(--ease-soft) infinite alternate}
-.float-chip.c1{top:-18px;left:-14px}
-.float-chip.c2{top:38%;right:-22px;animation-delay:-2s}
-.float-chip.c3{bottom:-16px;left:12%;animation-delay:-4s}
+.float-chip.c1{top:-22px;left:8px}
+.float-chip.c2{bottom:-22px;left:8px;animation-delay:-2s}
+.float-chip.c3{bottom:-22px;right:8px;animation-delay:-4s}
 @keyframes chip-float{from{transform:translate3d(0,0,0) rotate(-1deg)}
   to{transform:translate3d(0,-11px,0) rotate(1.2deg)}}
 .hero-note{position:relative;z-index:3}
@@ -484,7 +485,7 @@ html.hero-3d .hero-ledger{background:rgba(255,255,255,.82)}
     background:var(--glass-bg-solid);border:1px solid var(--glass-border);
     border-radius:22px;box-shadow:var(--glass-shadow);
     -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
-    opacity:0;visibility:hidden;transform:translate3d(18px,-8px,0) scale(.98);
+    opacity:0;visibility:hidden;transform:translate3d(0,-8px,0) scale(.98);
     transform-origin:100% 0;
     transition:opacity var(--dur-med) var(--ease-out),
       transform var(--dur-med) var(--ease-spring),visibility 0s linear var(--dur-med)}
@@ -494,8 +495,8 @@ html.hero-3d .hero-ledger{background:rgba(255,255,255,.82)}
   .nav-indicator{display:none}
   html.js .site-header.pill-nav .main-nav a[aria-current="page"],
   html.js .site-header.pill-nav .main-nav a.is-indicated{background:var(--forest);color:#fff}
-  .float-chip.c2{right:2px}
-  .float-chip.c1{left:2px}
+  .journey-step.is-active{transform:none}
+  .float-chip{display:none}
 }
 @media (max-width:520px){
   .site-header.pill-nav .brand{font-size:1.12rem}
@@ -863,18 +864,7 @@ html.chatbox-open .ai-fab{opacity:0;pointer-events:none}
 .chatbox-head{flex-wrap:wrap}
 @media (max-width:560px){.chatbox-gear{padding:.55rem .7rem;font-size:.85rem}}
 
-/* Hosted RescueMesh AI + tickets */
-.chatbox-hosted{border:1px solid #DCC7AC;background:#FFFDF8;border-radius:14px;padding:.9rem;margin:.8rem 0}
-.hosted-head{display:flex;gap:.6rem;align-items:center;justify-content:space-between}
-.hosted-log{display:flex;flex-direction:column;gap:.5rem;max-height:320px;overflow-y:auto;margin:.6rem 0}
-.hosted-msg{padding:.55rem .75rem;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.hosted-msg.user{background:#5C4033;color:#FFFDF8;align-self:flex-end;max-width:88%}
-.hosted-msg.ai{background:#EFE3D3;color:#2E211A;align-self:flex-start;max-width:92%}
-.hosted-msg.typing{opacity:.75;font-style:italic}
-.hosted-form{display:flex;gap:.5rem}.hosted-form textarea{flex:1;min-height:44px}
-.hosted-ticket{display:flex;flex-direction:column;gap:.55rem;margin-top:.7rem}
-.hosted-ticket[hidden]{display:none}.hosted-ticket label{display:flex;flex-direction:column;gap:.25rem;font-weight:600}
-.hosted-ticket input,.hosted-ticket select,.hosted-ticket textarea,.hosted-form textarea{font:inherit;padding:.55rem;border:1px solid #DCC7AC;border-radius:10px;background:#fff;color:#2E211A}
+/* Hosted RescueMesh AI */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---- Phase 7: hosted-AI-first + layout/text alignment fixes ---- */
@@ -885,7 +875,11 @@ h1,h2,h3,p,li,a,button{overflow-wrap:break-word}
 .grid>* ,.cols2>* ,.card{min-width:0}
 .card p,.card li{line-height:1.55}
 .controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.controls .btn,.controls button{white-space:normal;text-align:center}
+details.controls{display:block;width:100%}
+.controls .btn,.controls button{white-space:normal;text-align:center;max-width:100%}
+.site-header.pill-nav .wrap{min-width:0}
+.card code{display:inline-block;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+@media (max-width:1080px){.float-chip{display:none}}
 .prompt-chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .prompt-chip{white-space:normal;text-align:left;line-height:1.35;height:auto}
 footer a{overflow-wrap:anywhere}
@@ -904,11 +898,7 @@ table{display:block;max-width:100%;overflow-x:auto}
 .hosted-msg.ai{background:#EFE3D3;color:#2E211A;align-self:flex-start;max-width:92%}
 .hosted-msg.typing{opacity:.75;font-style:italic}
 .hosted-form{display:flex;gap:.5rem;align-items:flex-end}
-.hosted-form textarea{flex:1;min-width:0;min-height:44px;resize:vertical}
-.hosted-ticket{display:flex;flex-direction:column;gap:.55rem;margin-top:.7rem}
-.hosted-ticket[hidden]{display:none}
-.hosted-ticket label{display:flex;flex-direction:column;gap:.25rem;font-weight:600}
-.hosted-ticket input,.hosted-ticket select,.hosted-ticket textarea,.hosted-form textarea{font:inherit;padding:.55rem;border:1px solid #DCC7AC;border-radius:10px;background:#fff;color:#2E211A;width:100%}
+.hosted-form textarea{flex:1;min-width:0;min-height:44px;resize:vertical;font:inherit;padding:.55rem;border:1px solid #DCC7AC;border-radius:10px;background:#fff;color:#2E211A;width:100%}
 .ai-fab{bottom:max(1rem,env(safe-area-inset-bottom));right:max(1rem,env(safe-area-inset-right));max-width:calc(100vw - 2rem)}
 @media (max-width:700px){
   .grid.cols2,.cols2{grid-template-columns:1fr!important}
@@ -919,4 +909,5 @@ table{display:block;max-width:100%;overflow-x:auto}
   .hosted-form{flex-direction:column;align-items:stretch}
   .hosted-form .btn{width:100%}
   .controls .btn,.controls button{flex:1 1 auto}
+  .journey-step.is-active{transform:none}
 }

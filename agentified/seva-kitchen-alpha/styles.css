@@ -586,6 +586,8 @@ table{display:block;max-width:100%;overflow-x:auto}
 .chatbox-advanced,.advanced-note{margin-top:1rem;border:1px solid #DCC7AC;border-radius:12px;padding:.7rem .9rem;background:#FFFDF8}
 .chatbox-advanced summary,.advanced-note summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .chatbox-hosted{border:1px solid #DCC7AC;background:#FFFDF8;border-radius:14px;padding:.9rem;margin:.8rem 0}
+.chatbox-hosted .btn.accent{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.6rem 1.15rem;border-radius:6px;background:var(--orange-ink,#96512E);color:#fff;font-weight:700;text-decoration:none;border:0}
+.chatbox-hosted .btn.accent:hover{background:#7E4526;color:#fff}
 .hosted-head{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .hosted-log{display:flex;flex-direction:column;gap:.5rem;max-height:320px;overflow-y:auto;margin:.6rem 0}
 .hosted-msg{padding:.55rem .75rem;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
@@ -593,11 +595,7 @@ table{display:block;max-width:100%;overflow-x:auto}
 .hosted-msg.ai{background:#EFE3D3;color:#2E211A;align-self:flex-start;max-width:92%}
 .hosted-msg.typing{opacity:.75;font-style:italic}
 .hosted-form{display:flex;gap:.5rem;align-items:flex-end}
-.hosted-form textarea{flex:1;min-width:0;min-height:44px;resize:vertical}
-.hosted-ticket{display:flex;flex-direction:column;gap:.55rem;margin-top:.7rem}
-.hosted-ticket[hidden]{display:none}
-.hosted-ticket label{display:flex;flex-direction:column;gap:.25rem;font-weight:600}
-.hosted-ticket input,.hosted-ticket select,.hosted-ticket textarea,.hosted-form textarea{font:inherit;padding:.55rem;border:1px solid #DCC7AC;border-radius:10px;background:#fff;color:#2E211A;width:100%}
+.hosted-form textarea{flex:1;min-width:0;min-height:44px;resize:vertical;font:inherit;padding:.55rem;border:1px solid #DCC7AC;border-radius:10px;background:#fff;color:#2E211A;width:100%}
 .ai-fab{bottom:max(1rem,env(safe-area-inset-bottom));right:max(1rem,env(safe-area-inset-right));max-width:calc(100vw - 2rem)}
 @media (max-width:700px){
   .grid.cols2,.cols2{grid-template-columns:1fr!important}
