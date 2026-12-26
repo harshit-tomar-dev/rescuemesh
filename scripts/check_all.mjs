@@ -8,14 +8,14 @@
 //   node scripts/check_all.mjs --build-only
 import { spawn, spawnSync } from "node:child_process";
 import path from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const skillDir = process.env.AGENTIFY_SKILL_DIR
   || path.resolve(root, "../agentic-web/skills/agentify-website");
 const SITES = [
-  ["rescuemesh", "rescuemesh_coordinator", "127.0.0.1", 8080, "http://127.0.0.1:8080"],
+  ["rescuemesh", "rescuemesh_coordinator", "127.0.0.1", 18080, "http://127.0.0.1:18080"],
   ["seva-kitchen-alpha", "seva_kitchen_alpha", "127.0.0.1", 8081, "http://localhost:8081"],
   ["hope-tiffin-beta", "hope_tiffin_beta", "::1", 8082, "http://[::1]:8082"],
   ["swiftseva-riders", "swiftseva_riders", "127.0.0.1", 8083, "http://127.0.0.1:8083"],
@@ -67,7 +67,8 @@ if (process.argv.includes("--partner")) {
     { cwd: root, stdio: ["ignore", "pipe", "pipe"] }));
   try {
     await new Promise((r) => setTimeout(r, 2500));
-    const mainOrigin = SITES[0][4];
+    if (servers.some(server => server.exitCode !== null)) throw new Error("Partner test server failed to start. Check port availability.");
+    const mainOrigin = JSON.parse(readFileSync(existsSync(productionOrigins) ? productionOrigins : path.join(root, "scripts/origins.local.json"), "utf8")).rescuemesh;
     for (const [, network, , , origin] of SITES.slice(1)) {
       run(`check_partner main->${network}`, "node",
         [path.join(skillDir, "scripts/check_partner.mjs"),
@@ -77,7 +78,7 @@ if (process.argv.includes("--partner")) {
     }
     run("check_partner callee rescuemesh_coordinator", "node",
       [path.join(skillDir, "scripts/check_partner.mjs"),
-       `${mainOrigin}/rescuemesh_coordinator`]);
+       `${SITES[0][4]}/rescuemesh_coordinator`]);
   } finally {
     for (const s of servers) s.kill("SIGTERM");
   }
