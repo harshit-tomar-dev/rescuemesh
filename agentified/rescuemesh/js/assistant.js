@@ -23,6 +23,20 @@ export function answer(question, s, check) {
     'Review the allocation and transport checks. A person must approve dispatch.';
   if (/pickup code|password|api key|secret/.test(q))
     return 'Keep private codes out of chat. Hosted chat needs no visitor key. For the browser agent, use the settings gear and enter provider credentials only in the official settings.';
+  if (/architecture|stack|built|technolog|protocol|runtime|manifest|source code/.test(q))
+    return 'Four independently deployed websites publish agent manifests and network JSON. Their JavaScript networks run in the visitor’s browser. The coordinator uses deterministic checks for allocation. Hosted chat uses a separate server endpoint and cannot dispatch or call partners.';
+  if (/vercel|deploy|hosting/.test(q))
+    return 'The GitHub repository harshit-tomar-dev/rescuemesh feeds four Vercel projects. Each serves its own agentified folder. Only the coordinator needs hosted chat settings. See DEPLOY_VERCEL.md for deployment and verification.';
+  if (/privacy|personal data|what.*shared|private|track/.test(q))
+    return 'Use synthetic details only. Local answers read this browser’s state. Open-ended questions can send your message, recent hosted exchanges and aggregate counts to the provider. The assistant does not need a pickup code or address. There is no live GPS feed.';
+  if (/real (food|donation|deliver|rescue)|is (this|it) real|impact|purpose|problem|benefit/.test(q))
+    return 'RescueMesh is a working simulation for restaurant coordinators, kitchens and volunteer riders. It tests how to recover when an offer disappears. All meals and organizations here are synthetic. There are no verified deliveries or measured real-world impact figures.';
+  if (/restaurant|create.*listing|list.*(food|meal|surplus)|donate|add.*batch/.test(q))
+    return 'Open Restaurant portal and choose the Evening Harvest preset, or enter synthetic batches with quantities, ingredients, allergens, collection and safe-use deadlines. Review safety information before creating the listing. Open Command Centre for offers.';
+  if (/\b(hi|hello|hey|help)\b|what can you/.test(q) && q.length < 35)
+    return 'I can explain RescueMesh, check your meal counts and deadlines, or tell you why dispatch is blocked. Try “Current status” or “How do I list food?”';
+  if (/who is|which kitchen|capacity|seva|hope tiffin|ngo/.test(q) && !/withdraw|recover|allocat|how many|milk|unmet|dairy|status/.test(q))
+    return 'Seva Kitchen has 25 places in the first window and 15 in a recovery window. Hope Tiffin accepts up to 15 dairy-free meals. SwiftSeva offers transport. These are demo capacities. Ask for current status to see actual placement in this simulation.';
   if (/withdraw|pulls? out|cancel|recover|what changed/.test(q)) {
     if (recovering) return next + ' ' + a.unmet + ' meals currently lack a kitchen.';
     if (s.recovery && s.plan) return 'Plan v' + a.version + ' now places ' + a.placed + ' of ' + a.total + ' meals. ' + next;
@@ -48,7 +62,7 @@ export function answer(question, s, check) {
     if (recovering) return next;
     return s.plan?.transport?.volunteerName ? 'The plan lists ' + s.plan.transport.volunteerName + ' for simulated transport. ' + next : 'No rider is listed in the current plan.';
   }
-  if (/status|current|how many|where.*meal|summary|unmet|allocat|who gets|what next|my plan|left over/.test(q)) {
+  if (/status|current plan|how many|where.*meal|summary|unmet|allocat|who gets|what next|my plan|left over/.test(q)) {
     if (!s.plan) return a.total ? a.total + ' meals listed. No allocation yet. Check safety, collect offers and create a plan.' : idle;
     return a.placed + ' of ' + a.total + ' meals placed · ' + a.unmet + ' unmet\nSeva Kitchen ' + a.seva + ' · Hope Tiffin ' + a.hope + '\n' + next;
   }

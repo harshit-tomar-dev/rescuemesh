@@ -265,7 +265,7 @@ if (isMain) {
         }
       } catch {
         waiting.remove();
-        const error = reply('Hosted AI unavailable', 'Try a project question below or retry this message.');
+        const error = reply('Hosted AI unavailable', 'I can still check your plan, explain kitchen capacity or walk you through recovery. Try “Current status” below.');
         const retry = document.createElement('button');
         retry.type = 'button'; retry.className = 'prompt-chip'; retry.textContent = 'Retry';
         retry.onclick = () => { if (!send.disabled) { retry.remove(); ask(text); } };
