@@ -347,7 +347,7 @@ if (typeof window !== "undefined") {
     io.observe(section);
     // Intent signals boot earlier than scroll visibility.
     document.addEventListener("click", (e) => {
-      if (e.target.closest?.('a[href$="#assistant"], .ai-fab, .prompt-chip')) bootOnce();
+      if (e.target.closest?.('a[href$="#assistant"], .ai-fab, .prompt-chip, #prepare-question, .assistant-dock button')) bootOnce();
     }, { capture: true });
     section.addEventListener("focusin", bootOnce, { once: true });
     window.addEventListener("hashchange", () => {

@@ -960,3 +960,8 @@ html.motion .board{animation:none}
 #recovery-guide.needs-recovery #drill-count{background:#f9e3cc;color:#843814}
 #drill-count{font-size:clamp(.9rem,2vw,1rem)}
 body{padding-bottom:5rem}
+.peer-trial{max-width:54rem;margin:1rem 0;padding:.5rem 1.1rem;border:1px solid #c8b9a5;border-radius:16px;background:#fffcf6}
+.peer-trial summary{cursor:pointer;padding:.8rem 0;font-weight:800;color:#244b39}
+.peer-trial label{display:block;margin-top:.5rem;font-weight:700}
+.peer-trial select{max-width:100%;width:100%;min-height:46px;font:inherit;background:white;color:#432d24}
+.peer-trial blockquote{margin:1rem 0;padding:1rem;border-left:4px solid #406655;background:#e9f0e6;color:#203d31}

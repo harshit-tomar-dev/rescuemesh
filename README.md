@@ -13,6 +13,21 @@ All organisations, capacities, riders, routes and codes are **synthetic demo
 data**, labelled everywhere. No real food is donated or delivered, no GPS is
 tracked, and food safety is never certified by this software.
 
+## Try the public project
+
+1. Open the [Command Centre](https://rescuemesh-coordinator.vercel.app/command.html) in a fresh tab. Choose **Plan 40 meals**. Simulate Hope withdrawing. Verify that coverage falls to 25, then recalculate and compare the two plans. Reject the new plan to leave dispatch untouched. This path uses simulated offers and requires no key.
+2. Open **Ask the Rescue Agent** and ask for the current status. The local project guide reads the browser's state, including unmet meals, kitchen allocations and dispatch blockers. It cannot change the plan.
+3. Open [Network Explorer](https://rescuemesh-coordinator.vercel.app/network.html). Expand **Try a partner question**. Select a kitchen or rider question and open the draft. Review or edit it before pressing Send. Loading the draft does not send a model request.
+4. To actually request a partner answer, configure a supported model in the advanced browser agent settings. Before approving contact, check the partner's origin and the request. Choose **Decline** or press Escape to refuse. Choose **Allow** for a single request. **Always allow** can skip subsequent prompts for the same partner until reload. Never put credentials in the message field.
+
+### Boundaries
+
+The [official specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) and its linked-site examples inform the browser consent flow. Public manifest discovery, a simulated rescue and a real model-mediated partner request are separate operations.
+
+Hosted answers for open-ended questions use a separate Vercel function with a server-side Otari credential. This path can receive submitted chat messages and aggregate plan counts. It requires working provider access and available credits. Never include sensitive details. The local guide and demo remain available if hosted requests fail.
+
+Use the [deployment guide](DEPLOY_VERCEL.md) for the four production projects, provider configuration, analytics and verification. A scripted checker result does not verify real model acceptance.
+
 ## Architecture
 
 | Site | Folder | Network | Local origin |
@@ -114,38 +129,3 @@ cocoa `#5C4033`, terracotta accent. Lenis smooth scroll is tuned floaty
 (lerp 0.085) with slow-floating hero elements and blur-rise reveals;
 reduced-motion gets a fully static page.
 
-**Do you need an API key?** No — the complete demo (matching, Rescue
-Recovery, dispatch approval) works with no key as a labelled deterministic
-simulation. For live AI chat, bring your own key: **Mozilla Otari**
-(hackathon partner, recommended) or **OpenRouter**, pasted only into the
-assistant's **⚙ AI model settings** in your browser. It is never sent to
-RescueMesh (no server), never committed or published, and never shared
-with peer sites; agents ask consent before contacting peers and a human
-approves dispatch. Standout, within the rules: four independent agentic
-sites, deterministic safety/allocation the model cannot override,
-consent + peer-origin confirmation windows, Rescue Recovery failure
-drill, inspectable manifest/network/links strip on the main index, command
-centre and network-explorer pages and on each peer home page (the
-restaurant portal has no strip; its footer links the artifacts). Not yet
-deployed; no conformance PASS is claimed until the official checker
-passes on the public URLs.
-## AI chatbox
-
-Tap **Ask the Rescue Agent** (or the peer equivalent) on any page: a slide-over
-panel opens with quick prompts, labelled Guide help, and the live official-runtime
-assistant. Live AI needs your own Mozilla Otari or OpenRouter key pasted only into
-the labelled **⚙ AI model settings** button at the top of the panel — it opens the
-official runtime settings (Connect with Otari, or paste your key; stays in your
-browser; never paste it in
-chat or code). Without a key, the labelled deterministic demo and Guide still work.
-
-
-## Hosted RescueMesh AI
-
-Visitors can chat with hosted RescueMesh AI (no key needed) from the chat panel on the main site. The owner's Otari key is read only from the server env `OTARI_API_KEY` on Vercel — never embedded. See [docs/HOSTED_ASSISTANT.md](docs/HOSTED_ASSISTANT.md) for revocation, env vars, and rate limiting. Official BYOK agent mode is demoted to collapsed Advanced in the panel for conformance; hosted AI is the default, no visitor key or connect prompt.
-
-## Deploy on Vercel
-Main site live at https://rescuemesh-coordinator.vercel.app (hosted AI verified). See `DEPLOY_VERCEL.md` — peer projects, env vars, origins stamping, live checklist. Push to GitHub main to auto-deploy updates; env vars unchanged.
-
-## Analytics
-Vercel Web Analytics + Speed Insights scripts are on all pages (deferred, same-origin, no cookies). Enable **Analytics** and **Speed Insights** in each of the four Vercel project dashboards after deployment; visitors/pageviews/countries/devices/referrers and performance scores then appear in those tabs. See `DEPLOY_VERCEL.md` section 8.

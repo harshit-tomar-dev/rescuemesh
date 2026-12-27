@@ -140,7 +140,14 @@
     document.documentElement.classList.add("chatbox-open");
     (panel.querySelector("#hosted-input") || panel.querySelector(".chatbox-close")).focus({ preventScroll: true });
   }
+  function declinePending() {
+    const pending = panel.querySelector('.ns-consent [data-d="decline"]');
+    if (!pending) return false;
+    pending.click();
+    return true;
+  }
   function close() {
+    declinePending();
     clearInterval(settingsTimer); gearBtn.removeAttribute("aria-busy");
     panel.classList.remove("is-open");
     fab.setAttribute("aria-expanded", "false");
@@ -160,6 +167,7 @@
   document.addEventListener("keydown", (e) => {
     if (panel.hidden) return;
     if (e.key === "Escape") {
+      if (declinePending()) { e.preventDefault(); return; }
       const details = panel.querySelector(".ns-settings[open]");
       if (details && details.contains(document.activeElement)) {
         e.preventDefault(); details.open = false; gearBtn.focus({ preventScroll: true }); return;
@@ -282,6 +290,40 @@ if (isMain) {
       <p><a class="btn accent" href="https://rescuemesh-coordinator.vercel.app/#assistant">Open RescueMesh AI</a></p>`;
   }
   if (!document.querySelector("#agent-app")) hostMount();
+  const question = document.getElementById('peer-question');
+  if (question) {
+    const preview = document.getElementById('question-preview');
+    const prepare = document.getElementById('prepare-question');
+    const feedback = document.getElementById('draft-status');
+    question.onchange = () => { preview.textContent = question.value; feedback.textContent = ''; };
+    question.onchange();
+    prepare.onclick = async () => {
+      prepare.disabled = true;
+      feedback.textContent = 'Loading the browser agent…';
+      open(prepare);
+      panel.querySelector('.chatbox-advanced').open = true;
+      // Let lazy runtime initialization finish. Never send a request on the visitor's behalf.
+      for (let tries = 0; tries < 80 && !panel.hidden; tries++) {
+        const input = panel.querySelector('#ns-input');
+        if (input) {
+          if (!input.value.trim()) {
+            input.value = question.value;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            feedback.textContent = 'Draft ready. Nothing has been sent.';
+          } else {
+            feedback.textContent = 'Kept your existing draft. Clear it before choosing a new question.';
+          }
+          input.scrollIntoView({ block: 'center', behavior: 'instant' });
+          input.focus({ preventScroll: true });
+          prepare.disabled = false;
+          return;
+        }
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      feedback.textContent = 'Draft not loaded. Check your connection and try again.';
+      prepare.disabled = false;
+    };
+  }
   if (location.hash === "#assistant") open(fab);
   if (location.hash === "#ai-settings") openSettings(fab);
 })();

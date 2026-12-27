@@ -42,18 +42,24 @@
   <section class="block">
     <p class="eyebrow">Network explorer</p>
     <h1>Four sites, published in the open.</h1>
-    <p style="font-size:1.12rem;max-width:46em">This page fetches each peer's public
-    <code>agent-manifest.json</code> (and its network file) straight from that peer's origin
-    and shows what it actually publishes — agents, website tools, front agent, peer URLs and raw artifact
-    links. A failure is shown as a failure.</p>
-    <div class="notice"><strong>Discovery is not contact.</strong> Fetching a public
-    manifest runs no agent and needs no consent card. Asking a peer agent happens in the
-    <a href="command.html#assistant">assistant</a>: you approve a consent card first, then
-    that peer's network runs in your browser on your chosen LLM provider.</div>
+    <p>These cards read public manifests. Asking a partner is a separate step. Its network runs in your browser with your chosen model.</p>
+    <details class="peer-trial">
+      <summary>Try a partner question</summary>
+      <label for="peer-question">Choose a read-only example</label>
+      <select id="peer-question">
+        <option value="Ask hope_tiffin_beta if its dairy-free kitchen accepts milk. Report the answer without making a reservation or changing anything.">Hope Tiffin · Check a milk batch</option>
+        <option value="Ask Seva Kitchen through seva_kitchen_alpha about its two collection windows and capacity. Report the answer without reserving meals.">Seva Kitchen · Compare collection windows</option>
+        <option value="Ask SwiftSeva Riders through swiftseva_riders what insulated transport options could carry 40 meals. Do not assign a rider or change anything.">SwiftSeva · Check transport for 40 meals</option>
+      </select>
+      <blockquote id="question-preview" aria-live="polite"></blockquote>
+      <p>Opening a draft sends nothing. The browser agent needs a configured model. Check the text before sending. Review the partner origin on the consent card and choose Allow for one request or Decline. An existing permission may skip the card until reload.</p>
+      <button type="button" class="btn" id="prepare-question">Open draft in browser agent</button>
+      <p role="status" id="draft-status"></p>
+    </details>
     <p><span class="demo-badge" data-demo-label>Synthetic demo data</span></p>
     <p class="controls">
       <button class="btn" id="retry-explorer" type="button">Re-fetch all manifests</button>
-      <a class="btn secondary" href="command.html#assistant">Ask the coordinator</a>
+      <a class="btn secondary" href="command.html#assistant">Open project guide</a>
       <a class="btn secondary" href="command.html">Back to command centre</a>
     </p>
     <div id="explorer" aria-live="polite">
