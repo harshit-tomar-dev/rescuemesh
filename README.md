@@ -15,6 +15,8 @@ tracked, and food safety is never certified by this software.
 
 ## Try the public project
 
+Start at [RescueMesh](https://rescuemesh-coordinator.vercel.app/). Choose **Kitchens & riders** to evaluate offers or transport without leaving the coordinator. Selecting a team opens its dashboard from its own origin. The dashboard shares only its layout height with the outer page. Simulated plans remain separate from partner records.
+
 1. Open the [Command Centre](https://rescuemesh-coordinator.vercel.app/command.html) in a fresh tab. Choose **Plan 40 meals**. Simulate Hope withdrawing. Verify that coverage falls to 25, then recalculate and compare the two plans. Reject the new plan to leave dispatch untouched. This path uses simulated offers and requires no key.
 2. Open **Ask the Rescue Agent** and ask for the current status. The local project guide reads the browser's state, including unmet meals, kitchen allocations and dispatch blockers. It cannot change the plan.
 3. Open [Network Explorer](https://rescuemesh-coordinator.vercel.app/network.html). Expand **Try a partner question**. Select a kitchen or rider question and open the draft. Review or edit it before pressing Send. Loading the draft does not send a model request.
