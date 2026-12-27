@@ -1091,6 +1091,11 @@ function updateCountdowns() {
   if (v) v.textContent = fmtTime(earliest('verifiedSafeUseDeadline'));
 }
 
+function dashboardUrl(peer) {
+  const section = {seva_kitchen_alpha:'alpha',hope_tiffin_beta:'beta',swiftseva_riders:'riders'}[peer.networkName];
+  return section ? 'partners.html#' + section : 'command.html';
+}
+
 function renderPeerCards() {
   const el = $('peer-cards');
   if (el) {
@@ -1101,15 +1106,15 @@ function renderPeerCards() {
         <code>${esc(p.networkName || '')}</code>. Synthetic demo data.</p>
       <p><code>${esc(p.networkUrl || '')}</code></p>
       <p class="controls">
-        <a class="btn secondary" href="${esc(p.pageUrl || '#')}" target="_blank" rel="noopener noreferrer">Open site</a>
+        <a class="btn secondary" href="${dashboardUrl(p)}">Open dashboard</a>
         <a class="btn secondary" href="network.html">Inspect manifest</a>
       </p></article>`).join('');
   }
   const beta = peerByRole(/beta|hope/i), riders = peerByRole(/rider|swift|transport|volunteer/i),
     alpha = peerByRole(/alpha|seva/i);
-  if ($('open-beta') && beta) $('open-beta').href = beta.pageUrl;
-  if ($('open-riders') && riders) $('open-riders').href = riders.pageUrl;
-  if ($('open-alpha') && alpha) $('open-alpha').href = alpha.pageUrl;
+  if ($('open-beta') && beta) $('open-beta').href = dashboardUrl(beta);
+  if ($('open-riders') && riders) $('open-riders').href = dashboardUrl(riders);
+  if ($('open-alpha') && alpha) $('open-alpha').href = dashboardUrl(alpha);
 }
 
 function renderBatches() {
