@@ -39,7 +39,7 @@ const DEFAULT_MODEL = "google/gemini-3.1-flash-lite";
 
 function provider(env) {
   if (env.RESCUEMESH_PROVIDER === "otari") return {
-    provider: "Otari", model: env.OTARI_MODEL || "openai/gpt-oss-120b",
+    provider: "Otari", model: env.OTARI_MODEL?.trim() || "openai/gpt-oss-120b",
     endpoint: "https://api.otari.ai/api/v1/chat/completions"
   };
   if (env.GEMINI_API_KEY) return {
@@ -105,17 +105,22 @@ export function shapeChat(body = {}) {
 }
 export async function callGateway(messages, req, env = process.env, fetchFn = fetch) {
   const target = provider(env);
-  const token = target.provider === "Otari" ? env.OTARI_API_KEY : env.GEMINI_API_KEY || gatewayAuth(req, env);
+  const token = target.provider === "Otari" ? env.OTARI_API_KEY?.trim() : env.GEMINI_API_KEY || gatewayAuth(req, env);
   if (!token) return { ok: false, status: 503, error: "Hosted AI is unavailable. The local project guide is available." };
   try {
     const r = await fetchFn(target.endpoint, {
       method: "POST", redirect: "error",
       headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-      body: JSON.stringify({ model: target.model, messages, max_tokens: 450, temperature: 0.4 }),
+      body: JSON.stringify({ model: target.model, messages, max_tokens: 650 }),
       signal: AbortSignal.timeout(30000),
     });
     if (!r.ok) {
       // Keep credentials, prompts and provider response bodies out of deployment logs.
+      if (r.status === 400 && target.provider === "Otari") {
+        const problem = (await r.text()).toLowerCase();
+        const tags = ["api key","invalid","model","not found","not available","not supported","not allowed","missing","organization","credit","billing","quota","budget","authentication","token","balance","insufficient","max_tokens","request","provider","permission","region","authorization","expired","disabled","limit","reasoning","access","payment","no active","no eligible","policy","scope","deactivated","workspace","unauthorized","required","format","malformed","blocked"];
+        console.warn("Otari request categories", tags.filter(tag => problem.includes(tag)).join(","));
+      }
       if (r.status === 403) {
         const error = await r.json().catch(() => ({}));
         const message = String(error?.error?.message || "");
