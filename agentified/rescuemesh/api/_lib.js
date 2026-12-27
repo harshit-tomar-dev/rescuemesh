@@ -38,6 +38,10 @@ export function cors(req, res, env = process.env) {
 const DEFAULT_MODEL = "google/gemini-3.1-flash-lite";
 
 function provider(env) {
+  if (env.RESCUEMESH_PROVIDER === "otari") return {
+    provider: "Otari", model: env.OTARI_MODEL || "openai/gpt-oss-120b",
+    endpoint: "https://api.otari.ai/api/v1/chat/completions"
+  };
   if (env.GEMINI_API_KEY) return {
     provider: "Google Gemini", model: "gemini-3.1-flash-lite",
     endpoint: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
@@ -59,6 +63,7 @@ export function healthStatus(env = process.env, req = {}) {
     ok: true,
     service: "rescuemesh-hosted-assistant",
     configured: {
+      otariCredential: Boolean(env.OTARI_API_KEY),
       geminiCredential: Boolean(env.GEMINI_API_KEY),
       gatewayCredential: Boolean(gatewayAuth(req, env)),
       allowedOrigin: Boolean(env.ALLOWED_ORIGIN),
@@ -100,7 +105,7 @@ export function shapeChat(body = {}) {
 }
 export async function callGateway(messages, req, env = process.env, fetchFn = fetch) {
   const target = provider(env);
-  const token = env.GEMINI_API_KEY || gatewayAuth(req, env);
+  const token = target.provider === "Otari" ? env.OTARI_API_KEY : env.GEMINI_API_KEY || gatewayAuth(req, env);
   if (!token) return { ok: false, status: 503, error: "Hosted AI is unavailable. The local project guide is available." };
   try {
     const r = await fetchFn(target.endpoint, {

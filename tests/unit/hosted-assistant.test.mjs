@@ -100,3 +100,16 @@ test("device assistant requires an installed model and releases it", async () =>
   assert.equal(await deviceAnswer("hi", App.page.getState(), [], mock), "device reply");
   assert.ok(released);
 });
+
+test("Otari is opt-in and isolated from other model credentials", async () => {
+  const env = { RESCUEMESH_PROVIDER: "otari", GEMINI_API_KEY: "other", AI_GATEWAY_API_KEY: "gateway" };
+  assert.equal((await callGateway([], {}, env)).status, 503);
+  env.OTARI_API_KEY = "test-only";
+  assert.equal(healthStatus(env).provider, "Otari");
+  const r = await callGateway([], {}, env, async (url, opts) => {
+    assert.equal(url, "https://api.otari.ai/api/v1/chat/completions");
+    assert.equal(opts.headers.authorization, "Bearer test-only");
+    return {ok:true,json:async()=>({choices:[{message:{content:"ok"}}]})};
+  });
+  assert.equal(r.reply, "ok");
+});
