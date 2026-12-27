@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { callOtari, healthStatus, rateLimit, shapeChat } from "../../agentified/rescuemesh/api/_lib.js";
+import { callGateway, healthStatus, rateLimit, shapeChat } from "../../agentified/rescuemesh/api/_lib.js";
 
 test("chat shaping caps + system prompt", () => {
   const { messages } = shapeChat({ messages: [{ role: "user", content: "hi" }] });
@@ -9,18 +9,18 @@ test("chat shaping caps + system prompt", () => {
   assert.ok(shapeChat({ messages: [] }).errors);
 });
 
-test("callOtari mocked, no key leakage", async () => {
-  const noKey = await callOtari([], {});
+test("callGateway mocked, no key leakage", async () => {
+  const noKey = await callGateway([], {}, {});
   assert.equal(noKey.status, 503);
   let seenAuth = "";
-  const ok = await callOtari([{ role: "user", content: "hi" }], { OTARI_API_KEY: "test-only" },
+  const ok = await callGateway([{ role: "user", content: "hi" }], {}, { AI_GATEWAY_API_KEY: "test-only" },
     async (url, opts) => {
       seenAuth = opts.headers.authorization;
       return { ok: true, json: async () => ({ choices: [{ message: { content: "Hello" } }] }) };
     });
   assert.equal(ok.reply, "Hello");
   assert.equal(seenAuth, "Bearer test-only");
-  const bad = await callOtari([], { OTARI_API_KEY: "test-only" }, async () => ({ ok: false, status: 401 }));
+  const bad = await callGateway([], {}, { AI_GATEWAY_API_KEY: "test-only" }, async () => ({ ok: false, status: 401 }));
   assert.ok(!bad.error.includes("test-only"));
 });
 
@@ -30,16 +30,16 @@ test("rate limit", () => {
 });
 
 test("health reports booleans only, no secrets", () => {
-  const h = healthStatus({ OTARI_API_KEY: "secret-value", ALLOWED_ORIGIN: "https://example.invalid" });
-  assert.equal(h.configured.otariKey, true);
+  const h = healthStatus({ AI_GATEWAY_API_KEY: "secret-value", ALLOWED_ORIGIN: "https://example.invalid" });
+  assert.equal(h.configured.gatewayCredential, true);
   assert.equal(h.configured.allowedOrigin, true);
-  assert.equal(h.configured.otariModel, false);
+  assert.equal(h.provider, "Vercel AI Gateway");
   assert.ok(!JSON.stringify(h).includes("secret-value"));
 });
 
 test("provider failures log only the upstream status", async (t) => {
   const warn = t.mock.method(console, "warn", () => {});
-  const result = await callOtari([], { OTARI_API_KEY: "test-only" },
+  const result = await callGateway([], {}, { AI_GATEWAY_API_KEY: "test-only" },
     async () => ({ ok: false, status: 429, statusText: "private upstream details" }));
   assert.equal(result.status, 502);
   assert.deepEqual(warn.mock.calls[0].arguments, ["Hosted chat upstream HTTP status", 429]);
@@ -65,4 +65,16 @@ test("local assistant follows the actual rescue through withdrawal and recovery"
   assert.equal(snapshot(page.getState()).seva, 40);
   assert.match(answer("Current status", page.getState()), /40 of 40.*0 unmet/);
   assert.equal(answer("Describe the design", page.getState()), null);
+});
+
+test("Gateway uses the current Vercel identity and ignores visitor credentials", async () => {
+  const request = { headers: { authorization: "Bearer visitor", "x-vercel-oidc-token": "deployment-test" } };
+  assert.equal((await callGateway([], request, {})).status, 503);
+  const result = await callGateway([], request, { VERCEL: "1" }, async (url, opts) => {
+    assert.equal(url, "https://ai-gateway.vercel.sh/v1/chat/completions");
+    assert.equal(opts.headers.authorization, "Bearer deployment-test");
+    assert.equal(JSON.parse(opts.body).model, "google/gemini-2.5-flash-lite");
+    return { ok: true, json: async () => ({ choices: [{ message: { content: "hello" } }] }) };
+  });
+  assert.equal(result.reply, "hello");
 });

@@ -1,5 +1,5 @@
 // Shared helpers for hosted RescueMesh AI assistant.
-// SECURITY: the Otari key is read ONLY from server env OTARI_API_KEY.
+// SECURITY: The Gateway credential stays in the server function.
 // Never embed a key in code, client JS, repo, or zip. A key pasted in
 // chat is compromised: revoke it in Otari and create a new capped key.
 export const SYSTEM_PROMPT = `You are RescueMesh AI, the hosted assistant on the RescueMesh website.
@@ -35,16 +35,24 @@ export function cors(req, res, env = process.env) {
   res.setHeader("Access-Control-Allow-Headers", "content-type");
   return ok || !origin;
 }
-export function healthStatus(env = process.env) {
+const DEFAULT_MODEL = "google/gemini-2.5-flash-lite";
+
+// Vercel supplies a rotating workload identity for each function invocation.
+// Never use a visitor's Authorization header or a credential from the request body.
+export function gatewayAuth(req, env = process.env) {
+  return env.AI_GATEWAY_API_KEY || (env.VERCEL === "1" && req.headers?.["x-vercel-oidc-token"]) || env.VERCEL_OIDC_TOKEN;
+}
+
+export function healthStatus(env = process.env, req = {}) {
   return {
     ok: true,
     service: "rescuemesh-hosted-assistant",
     configured: {
-      otariKey: Boolean(env.OTARI_API_KEY),
-      otariModel: Boolean(env.OTARI_MODEL),
+      gatewayCredential: Boolean(gatewayAuth(req, env)),
       allowedOrigin: Boolean(env.ALLOWED_ORIGIN),
     },
-    model: env.OTARI_MODEL || "openai/gpt-oss-120b (default)",
+    provider: "Vercel AI Gateway",
+    model: env.RESCUEMESH_MODEL || DEFAULT_MODEL,
   };
 }
 export function sendJson(res, status, obj) {
@@ -59,7 +67,7 @@ export async function readJson(req, maxBytes = 32768) {
   return text ? JSON.parse(text) : {};
 }
 export function shapeChat(body = {}) {
-  const msgs = Array.isArray(body.messages) ? body.messages : [];
+  const msgs = Array.isArray(body?.messages) ? body.messages : [];
   const cleanMsgs = msgs.slice(-12).map((m) => ({
     role: m?.role === "assistant" ? "assistant" : "user",
     content: clean(m?.content, 2000),
@@ -78,13 +86,14 @@ export function shapeChat(body = {}) {
   const prompt = SYSTEM_PROMPT + "\nYou are read-only. Never claim to have changed state or contacted peers. The following browser-reported synthetic counts supersede example numbers. Missing values are unknown. No external live data. " + JSON.stringify(context);
   return { messages: [{ role: "system", content: prompt }, ...cleanMsgs] };
 }
-export async function callOtari(messages, env = process.env, fetchFn = fetch) {
-  if (!env.OTARI_API_KEY) return { ok: false, status: 503, error: "Hosted AI is not configured yet (server env OTARI_API_KEY missing). Use the Guide or BYOK agent mode." };
+export async function callGateway(messages, req, env = process.env, fetchFn = fetch) {
+  const token = gatewayAuth(req, env);
+  if (!token) return { ok: false, status: 503, error: "Hosted AI is unavailable. The local project guide is available." };
   try {
-    const r = await fetchFn("https://api.otari.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${env.OTARI_API_KEY}` },
-      body: JSON.stringify({ model: env.OTARI_MODEL || "openai/gpt-oss-120b", messages, max_tokens: 700, temperature: 0.4 }),
+    const r = await fetchFn("https://ai-gateway.vercel.sh/v1/chat/completions", {
+      method: "POST", redirect: "error",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify({ model: env.RESCUEMESH_MODEL || DEFAULT_MODEL, messages, max_tokens: 450, temperature: 0.4 }),
       signal: AbortSignal.timeout(30000),
     });
     if (!r.ok) {

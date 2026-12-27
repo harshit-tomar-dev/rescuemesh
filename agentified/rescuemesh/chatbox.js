@@ -196,7 +196,7 @@ if (isMain) {
       <form class="hosted-form"><label class="sr-only" for="hosted-input">Ask about RescueMesh</label>
       <textarea id="hosted-input" rows="2" maxlength="2000" placeholder="Ask about your rescue…"></textarea>
       <button type="submit" class="btn accent">Send</button></form>
-      <p class="chat-privacy">Plan answers run here. Other questions may send chat history and counts to hosted AI. Keep private details out of chat.</p>`;
+      <p class="chat-privacy">Plan answers run here. Other questions may send chat history and counts to Gemini via Vercel AI Gateway. Keep private details out of chat.</p>`;
     const log = box.querySelector('.hosted-log'), form = box.querySelector('form');
     const input = form.querySelector('textarea'), send = form.querySelector('button');
     const clear = box.querySelector('.chat-clear');
