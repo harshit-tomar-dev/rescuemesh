@@ -529,8 +529,6 @@ label.check,.toggle-row{min-height:44px;align-items:center}
 @media (max-width:560px){.ai-fab{min-height:44px;padding:.62rem .95rem}}
 
 /* ---- AI chatbox slide-over + anti-flicker (Phase 3) ---- */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 html{background:#F7F1E8}
 .chatbox-panel{position:fixed;top:0;right:0;bottom:0;z-index:120;width:min(430px,100vw);
   background:#FFFDF8;color:#2E211A;border-left:1px solid #DCC7AC;
@@ -556,7 +554,6 @@ html.chatbox-open .ai-fab{opacity:0;pointer-events:none}
 @media (max-width:560px){.chatbox-panel{width:100vw;border-left:0}}
 @media (prefers-reduced-motion:reduce){
   .chatbox-panel{transition:none}
-  ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 
 /* ---- ⚙ AI model settings gear + first-visit key strip ---- */
