@@ -72,3 +72,22 @@ export function answer(question, s, check) {
     return 'A restaurant lists batches. Two kitchens offer capacity and a rider offers transport. Open Command Centre, choose Plan 40 meals, simulate Hope withdrawing and recalculate. Review the revised allocation before deciding.';
   return null;
 }
+
+// An installed browser model runs locally. Never initiate a model download automatically.
+export async function deviceAnswer(question, state, history, model = globalThis.LanguageModel) {
+  if (!model?.availability) return null;
+  let session;
+  try {
+    if (await model.availability() !== 'available') return null;
+    session = await model.create({ initialPrompts: [{
+      role: 'system',
+      content: 'Answer only about RescueMesh, a synthetic food rescue demo. Be concise. Seva has 25 places and 15 recovery places. Hope is dairy-free and has 15 places. SwiftSeva provides transport. Browser agents need consent. Deterministic rules decide allocation. Humans approve dispatch. You are read-only. Do not claim any action, real delivery or food safety certification. Current synthetic plan: ' + JSON.stringify(snapshot(state))
+    }, ...history.slice(-4)] });
+    const answer = await session.prompt(question, { signal: AbortSignal.timeout(18000) });
+    return answer?.trim().slice(0, 4000) || null;
+  } catch {
+    return null;
+  } finally {
+    session?.destroy();
+  }
+}

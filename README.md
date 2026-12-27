@@ -24,7 +24,7 @@ tracked, and food safety is never certified by this software.
 
 The [official specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) and its linked-site examples inform the browser consent flow. Public manifest discovery, a simulated rescue and a real model-mediated partner request are separate operations.
 
-Hosted answers for open-ended questions use a separate Vercel function with a server-side Otari credential. This path can receive submitted chat messages and aggregate plan counts. It requires working provider access and available credits. Never include sensitive details. The local guide and demo remain available if hosted requests fail.
+Open-ended questions try a compatible installed browser model, then a separate Vercel function using Gemini. See [assistant setup](docs/HOSTED_ASSISTANT.md). This path can receive submitted chat messages and aggregate plan counts. It requires working provider access and available credits. Never include sensitive details. The local guide and demo remain available if hosted requests fail.
 
 Use the [deployment guide](DEPLOY_VERCEL.md) for the four production projects, provider configuration, analytics and verification. A scripted checker result does not verify real model acceptance.
 

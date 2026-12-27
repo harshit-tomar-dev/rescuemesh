@@ -1,38 +1,14 @@
-# Hosted RescueMesh AI
+# RescueMesh assistant
 
-Visitors chat with **RescueMesh AI** with no key of their own. The owner's
-Otari key lives **only** in Vercel server environment variables and is used
-by `agentified/rescuemesh/api/chat.js`. It is never sent to browsers.
-The official BYOK agent (under **Advanced** → ⚙ AI model settings) remains
-for Open Agentic Web conformance; hosted mode is additional and clearly labelled.
+Current plan questions use local project rules. For open-ended questions, the coordinator first checks for an already installed browser model via the Prompt API. It does not start a download. If unavailable, the chat uses /api/chat. Device and hosted histories stay separate and New chat clears both. The official browser agent for peer calls has its own settings and consent controls.
 
-## Key safety
-- Never paste an API key in chat, code, screenshots, or a zip.
-- If a key was ever exposed, revoke it in Otari immediately and create a new
-  key named `rescuemesh-hosted` with a small spend cap (e.g. \$5) and expiry.
+## Production configuration
 
-## Vercel setup (main project only)
-Project Settings → Environment Variables (Production + Preview):
-- `OTARI_API_KEY` = the rotated capped key (server-only; do NOT prefix `NEXT_PUBLIC_`)
-- `OTARI_MODEL` = `openai/gpt-oss-120b` (optional)
-- `ALLOWED_ORIGIN` = your production origin, e.g. `https://rescuemesh-coordinator.vercel.app` (optional; same-origin always allowed)
+Vercel project rescuemesh-coordinator, Settings > Environment Variables > Production.
 
-Redeploy after adding variables. Local static demo works without them
-(hosted chat then shows a clear "not configured" fallback).
+- To use Google directly, set GEMINI_API_KEY from a Google AI Studio project with free-tier quota. Keep billing disabled if you want to avoid charges. Redeploy the coordinator. Only the server function uses the key.
+- Without this variable, the server uses Vercel AI Gateway with a per-request deployment identity. Gateway access requires an eligible model and an eligible account. No payment method or top-up is configured by this code.
+- The default hosted model is Gemini 3.1 Flash Lite. ALLOWED_ORIGIN can be set to https://rescuemesh-coordinator.vercel.app.
+- Revoke any exposed credentials. Remove obsolete hosted Otari variables from Vercel. Never post secrets to chat or GitHub.
 
-## API
-- `POST /api/chat` `{messages:[{role,content}]}` → `{reply}`.
-  Caps: last 12 messages, 2000 chars each, 700 output tokens, 30s timeout,
-  20 messages/min/IP (in-memory best-effort; add Vercel Firewall / Upstash
-  rate limiting for serious production abuse control). CORS: same-origin,
-  `ALLOWED_ORIGIN`, or localhost only.
-- `GET /api/health` → `{ok, service, configured: {otariKey, otariModel, allowedOrigin}, model}`.
-  Booleans only — never returns secrets.
-
-## Cost, abuse & privacy
-- You pay for hosted chat usage: keep the Otari spend cap low, watch Otari
-  Activity, and rotate the key if usage spikes.
-- Rate limits are per-instance best-effort; enable Vercel Firewall bot
-  protection for public launch.
-- Assistant is instructed never to ask for secrets/addresses/payment details
-  and to label demo data synthetic.
+GET /api/health reports configuration, not successful inference. Verify a free-form prompt through POST /api/chat. Only synthetic demo data belongs in the chat. A request may include previous hosted messages and aggregate counts. The server logs provider status codes and coarse error categories without response bodies. Rate limiting is per function instance. For public deployments monitor quotas at the provider.

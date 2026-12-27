@@ -73,8 +73,30 @@ test("Gateway uses the current Vercel identity and ignores visitor credentials",
   const result = await callGateway([], request, { VERCEL: "1" }, async (url, opts) => {
     assert.equal(url, "https://ai-gateway.vercel.sh/v1/chat/completions");
     assert.equal(opts.headers.authorization, "Bearer deployment-test");
-    assert.equal(JSON.parse(opts.body).model, "google/gemini-2.5-flash-lite");
+    assert.equal(JSON.parse(opts.body).model, "google/gemini-3.1-flash-lite");
     return { ok: true, json: async () => ({ choices: [{ message: { content: "hello" } }] }) };
   });
   assert.equal(result.reply, "hello");
+});
+
+test("direct Gemini credentials are never routed through the gateway", async () => {
+  const result = await callGateway([], {}, { GEMINI_API_KEY: "direct-test", AI_GATEWAY_API_KEY: "gateway-test" }, async (url, opts) => {
+    assert.equal(new URL(url).hostname, "generativelanguage.googleapis.com");
+    assert.equal(opts.headers.authorization, "Bearer direct-test");
+    return { ok: true, json: async () => ({ choices: [{ message: { content: "direct" } }] }) };
+  });
+  assert.equal(result.reply, "direct");
+});
+
+test("device assistant requires an installed model and releases it", async () => {
+  const {deviceAnswer} = await import("../../agentified/rescuemesh/js/assistant.js");
+  const {App} = await import("../../agentified/rescuemesh/app.js");
+  let released = false;
+  const mock = {availability: async () => "downloadable", create: async () => ({
+    prompt: async () => "device reply", destroy: () => { released = true; }
+  })};
+  assert.equal(await deviceAnswer("hi", App.page.getState(), [], mock), null);
+  mock.availability = async () => "available";
+  assert.equal(await deviceAnswer("hi", App.page.getState(), [], mock), "device reply");
+  assert.ok(released);
 });

@@ -13,12 +13,11 @@ Use the four existing projects in the harshit-tomar-devs-projects team. The shar
 
 1. Open https://vercel.com/dashboard and choose the team above. Open each project and go to Settings > Build and Deployment. Verify the root directory in the table. Use Other for the framework. Keep Build, Install and Output overrides off. The site files are already built.
 2. Under Settings > Git, verify the connected repository. Under Settings > Environments > Production verify branch tracking for main. Keep preview access controls in place. Production must be accessible signed out.
-3. Revoke the previously exposed key in Otari. Create a fresh key with a small spending cap. Open rescuemesh-coordinator > Settings > Environment Variables. Select Production and save the following separately. Keep credentials out of the repo, peer projects, screenshots, prompts and chat.
+3. Revoke the previously exposed key in Otari. The hosted assistant no longer uses Otari. For direct Gemini access, create a key in a Google AI Studio project with free quota and billing disabled. Open rescuemesh-coordinator > Settings > Environment Variables. Select Production and save the following separately. Keep credentials out of the repo, peer projects, screenshots, prompts and chat.
 
 | Variable | Production value |
 |---|---|
-| OTARI_API_KEY | New capped provider secret, marked sensitive |
-| OTARI_MODEL | A model available to this account. The code defaults to openai/gpt-oss-120b. Verify availability in Otari. |
+| GEMINI_API_KEY | Optional Google AI Studio key for direct Gemini access. Leave unset to use Vercel AI Gateway with deployment identity. |
 | ALLOWED_ORIGIN | https://rescuemesh-coordinator.vercel.app |
 
 4. Check for obsolete export or webhook credentials and remove them if present. Check Analytics and Speed Insights in each dashboard. Keep free access available through the end of judging. Confirm potential plan costs before enabling paid features.

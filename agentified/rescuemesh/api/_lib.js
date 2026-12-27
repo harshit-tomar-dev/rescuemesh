@@ -35,7 +35,18 @@ export function cors(req, res, env = process.env) {
   res.setHeader("Access-Control-Allow-Headers", "content-type");
   return ok || !origin;
 }
-const DEFAULT_MODEL = "google/gemini-2.5-flash-lite";
+const DEFAULT_MODEL = "google/gemini-3.1-flash-lite";
+
+function provider(env) {
+  if (env.GEMINI_API_KEY) return {
+    provider: "Google Gemini", model: "gemini-3.1-flash-lite",
+    endpoint: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+  };
+  return {
+    provider: "Vercel AI Gateway", model: env.RESCUEMESH_MODEL || DEFAULT_MODEL,
+    endpoint: "https://ai-gateway.vercel.sh/v1/chat/completions"
+  };
+}
 
 // Vercel supplies a rotating workload identity for each function invocation.
 // Never use a visitor's Authorization header or a credential from the request body.
@@ -48,11 +59,12 @@ export function healthStatus(env = process.env, req = {}) {
     ok: true,
     service: "rescuemesh-hosted-assistant",
     configured: {
+      geminiCredential: Boolean(env.GEMINI_API_KEY),
       gatewayCredential: Boolean(gatewayAuth(req, env)),
       allowedOrigin: Boolean(env.ALLOWED_ORIGIN),
     },
-    provider: "Vercel AI Gateway",
-    model: env.RESCUEMESH_MODEL || DEFAULT_MODEL,
+    provider: provider(env).provider,
+    model: provider(env).model,
   };
 }
 export function sendJson(res, status, obj) {
@@ -87,17 +99,26 @@ export function shapeChat(body = {}) {
   return { messages: [{ role: "system", content: prompt }, ...cleanMsgs] };
 }
 export async function callGateway(messages, req, env = process.env, fetchFn = fetch) {
-  const token = gatewayAuth(req, env);
+  const target = provider(env);
+  const token = env.GEMINI_API_KEY || gatewayAuth(req, env);
   if (!token) return { ok: false, status: 503, error: "Hosted AI is unavailable. The local project guide is available." };
   try {
-    const r = await fetchFn("https://ai-gateway.vercel.sh/v1/chat/completions", {
+    const r = await fetchFn(target.endpoint, {
       method: "POST", redirect: "error",
       headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-      body: JSON.stringify({ model: env.RESCUEMESH_MODEL || DEFAULT_MODEL, messages, max_tokens: 450, temperature: 0.4 }),
+      body: JSON.stringify({ model: target.model, messages, max_tokens: 450, temperature: 0.4 }),
       signal: AbortSignal.timeout(30000),
     });
     if (!r.ok) {
       // Keep credentials, prompts and provider response bodies out of deployment logs.
+      if (r.status === 403) {
+        const error = await r.json().catch(() => ({}));
+        const message = String(error?.error?.message || "");
+        const category = /payment method|credit card/i.test(message) ? "payment method required"
+          : /free tier|free-tier/i.test(message) ? "model tier restriction"
+          : /policy|allowlist/i.test(message) ? "team restriction" : "access denied";
+        console.warn("Hosted chat access", category);
+      }
       console.warn("Hosted chat upstream HTTP status", r.status);
       return { ok: false, status: 502, error: "AI provider error. Please try again shortly." };
     }

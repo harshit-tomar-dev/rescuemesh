@@ -196,11 +196,11 @@ if (isMain) {
       <form class="hosted-form"><label class="sr-only" for="hosted-input">Ask about RescueMesh</label>
       <textarea id="hosted-input" rows="2" maxlength="2000" placeholder="Ask about your rescue…"></textarea>
       <button type="submit" class="btn accent">Send</button></form>
-      <p class="chat-privacy">Plan answers run here. Other questions may send chat history and counts to Gemini via Vercel AI Gateway. Keep private details out of chat.</p>`;
+      <p class="chat-privacy">Plan answers run here. Other questions use an installed browser model when available or send chat history and counts to Gemini. Keep private details out of chat.</p>`;
     const log = box.querySelector('.hosted-log'), form = box.querySelector('form');
     const input = form.querySelector('textarea'), send = form.querySelector('button');
     const clear = box.querySelector('.chat-clear');
-    const history = [];
+    const history = [], deviceHistory = [];
     const reply = (source, text) => {
       const d = document.createElement('div');
       d.className = 'hosted-msg ' + (source ? 'ai' : 'user');
@@ -215,7 +215,7 @@ if (isMain) {
       return d;
     };
     function reset() {
-      history.length = 0;
+      history.length = deviceHistory.length = 0;
       log.replaceChildren();
       input.value = '';
       reply('Welcome', 'What would you like to check? I can explain the current plan, a rejected batch or your next step.');
@@ -239,7 +239,7 @@ if (isMain) {
       const text = input.value.trim(); input.value = ''; ask(text);
     };
     async function ask(text) {
-      if (/\b(?:sk-|ghp_|otari[_-])[\w-]{10,}|(?:password|secret|pickup code|api key)\s*[:=]/i.test(text)) {
+      if (/\b(?:sk-|AIza|ghp_|otari[_-])[\w-]{10,}|(?:password|secret|pickup code|api key)\s*[:=]/i.test(text)) {
         reply('Privacy', 'This looks like a private credential. I did not send it. Revoke any exposed provider key.');
         return;
       }
@@ -252,8 +252,9 @@ if (isMain) {
         const local = helper.answer(text, state, () => App.page.checkDispatch({
           demoOverride: document.getElementById('demo-override')?.checked === true
         }));
-        let result = local;
-        if (!local) {
+        const device = local ? null : await helper.deviceAnswer(text, state, deviceHistory);
+        let result = local || device;
+        if (!result) {
           const response = await fetch('/api/chat', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             signal: AbortSignal.timeout(33000),
@@ -265,11 +266,12 @@ if (isMain) {
           window.rmTrack?.('hosted_chat_used');
         }
         waiting.remove();
-        reply(local ? 'Project guide · local' : 'Hosted AI', result);
-        // Keep only hosted exchanges. Local explanations can contain operational details.
+        reply(local ? 'Project guide · local' : device ? 'On-device AI' : 'Hosted AI', result);
+        // Never forward device-only conversations to a hosted model.
         if (!local) {
-          history.push({role:'user',content:text},{role:'assistant',content:result});
-          history.splice(0, Math.max(0,history.length-10));
+          const turns = device ? deviceHistory : history;
+          turns.push({role:'user',content:text},{role:'assistant',content:result});
+          turns.splice(0, Math.max(0,turns.length-10));
         }
       } catch {
         waiting.remove();
