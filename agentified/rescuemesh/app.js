@@ -1323,8 +1323,9 @@ function renderDrill() {
     ? ['New plan ready for review', 'Compare the previous plan with the new allocation. Dispatch still requires fresh human approval.', 'Review the new plan', 'approval-heading']
     : ['Two kitchens, one constraint', 'Hope cannot accept the milk batch. Seva takes it. Now simulate Hope withdrawing its offer.', 'Simulate Hope withdrawing', 'trigger-beta-sim'];
   const { allocated, unmet } = kitchenCoverage();
+  guide.classList.toggle('needs-recovery', Boolean(recovering));
   $('drill-count').hidden = idle;
-  $('drill-count').textContent = idle ? '' : allocated + ' of ' + plan.totalMeals + ' placed with kitchens | ' + unmet + ' unmet';
+  $('drill-count').textContent = idle ? '' : allocated + ' of ' + plan.totalMeals + ' placed | ' + unmet + ' unmet';
   $('drill-title').textContent = title;
   $('drill-copy').textContent = copy;
   $('drill-step').textContent = label;

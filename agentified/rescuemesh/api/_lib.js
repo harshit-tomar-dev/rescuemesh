@@ -66,7 +66,17 @@ export function shapeChat(body = {}) {
   })).filter((m) => m.content);
   if (!cleanMsgs.length || cleanMsgs[cleanMsgs.length - 1].role !== "user")
     return { errors: ["messages must end with a user message"] };
-  return { messages: [{ role: "system", content: SYSTEM_PROMPT }, ...cleanMsgs] };
+  const context = {};
+  const snapshot = body.snapshot || {};
+  for (const key of ["total", "placed", "unmet", "hope", "seva", "version"]) {
+    const n = snapshot[key];
+    if (Number.isSafeInteger(n) && n >= 0 && n <= 1000000) context[key] = n;
+  }
+  if (["idle", "listing-ready", "offers-recorded", "safety-refused", "awaiting-approval", "recovery-needed", "dispatched", "completed"].includes(snapshot.status)) {
+    context.status = snapshot.status;
+  }
+  const prompt = SYSTEM_PROMPT + "\nYou are read-only. Never claim to have changed state or contacted peers. The following browser-reported synthetic counts supersede example numbers. Missing values are unknown. No external live data. " + JSON.stringify(context);
+  return { messages: [{ role: "system", content: prompt }, ...cleanMsgs] };
 }
 export async function callOtari(messages, env = process.env, fetchFn = fetch) {
   if (!env.OTARI_API_KEY) return { ok: false, status: 503, error: "Hosted AI is not configured yet (server env OTARI_API_KEY missing). Use the Guide or BYOK agent mode." };

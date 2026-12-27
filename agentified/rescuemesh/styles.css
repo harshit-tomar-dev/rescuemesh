@@ -919,3 +919,44 @@ html.chatbox-open .assistant-dock{visibility:hidden}
 
 #recovery-guide{border-top:4px solid #96512e;margin-block:1rem}
 #drill-count{font-weight:800;color:#374c36;background:#edf2e7;padding:.65rem 1rem;border-radius:.6rem;font-variant-numeric:tabular-nums}
+
+/* Reading hierarchy and consistent controls */
+#main>section:first-of-type h1{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-size:clamp(1.95rem,4vw,3.1rem);line-height:1.12;text-wrap:balance}
+#main>section:first-of-type{padding-top:1.5rem}
+#main>section:first-of-type>.eyebrow{margin-bottom:.25rem}
+#main>section:first-of-type>p:not(.eyebrow){max-width:78ch}
+#main>section:first-of-type>p .demo-badge{display:inline-block;margin-bottom:.4rem}
+html.motion .board{animation:none}
+#recovery-guide{padding:clamp(1rem,2vw,1.65rem);border:1px solid #ded0bd;border-left:5px solid #406655;border-radius:16px;background:#fffcf6}
+#recovery-guide h2{font-size:clamp(1.55rem,3vw,2.25rem);margin:.25rem 0}
+#drill-count:not([hidden]){display:inline-block;margin:.5rem 0 0;color:#224937;background:#e4efe6}
+#drill-copy{margin:.6rem 0 1rem;max-width:70ch}
+#drill-step,.hosted-form .btn{background:#28513f;border-color:#28513f;color:white}
+#drill-step:hover,.hosted-form .btn:hover{background:#193728}
+#approval-heading,#recovery-guide,#meal-ledger{scroll-margin-top:6.5rem}
+.chatbox-panel{width:min(456px,100vw);background:#fcf8f1;color:#38281e;box-shadow:-12px 0 44px #472f1f20}
+.chatbox-panel .chatbox-head{background:#254838;color:#fff;align-items:center;padding:1rem 1.2rem;flex-wrap:nowrap}
+.chatbox-head .chatbox-status{color:#dfebde}
+.chatbox-head strong{font:600 1.27rem var(--serif)}
+.chatbox-body{padding:1rem;scroll-padding-block:1rem 5rem}
+.chatbox-panel .hosted-head{font-size:.86rem;color:#645245}
+.chat-clear{cursor:pointer;min-height:44px;border:0;background:none;color:#814227;font:inherit;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.hosted-log{max-height:clamp(180px,39dvh,440px);padding:.2rem;gap:.8rem;overscroll-behavior:contain}
+.hosted-msg{font-size:.95rem;padding:.8rem 1rem;flex:none}
+.hosted-msg.ai{background:#fff;border:1px solid #e6dbca;border-radius:4px 16px 16px 16px}
+.hosted-msg.ai strong{display:block;color:#315844;font-size:.78rem;margin-bottom:.3rem}
+.hosted-msg.user{border-radius:16px 4px 16px 16px;background:#614537}
+.hosted-form{flex-direction:row;align-items:center;background:white;border:1px solid #9f8b76;border-radius:14px;padding:.35rem}
+.hosted-form:focus-within{outline:2px solid #406655;outline-offset:2px}
+.hosted-form textarea{background:none;border:none;outline:none;resize:none;font-size:16px}
+.hosted-form .btn{width:auto;min-height:44px;padding:.65rem 1rem;border-radius:10px}
+.chat-privacy{font-size:.78rem;line-height:1.5;color:#665244;margin:.65rem .1rem .95rem}
+.chatbox-chips{display:flex;flex-wrap:wrap;gap:.38rem}
+.chatbox-chips button.prompt-chip{min-height:44px;padding:.5rem .75rem;font-size:.83rem;border:1px solid #cdbca8;border-radius:14px;background:#fffcf6;color:#563a2a;width:auto;flex:0 1 auto}
+.chatbox-chips button.prompt-chip:hover{background:#e4efe6;color:#254838}
+.chatbox-advanced summary{font-size:.86rem}
+@media(max-width:540px){.chatbox-body{padding:.65rem .85rem 2rem}.chatbox-panel .chatbox-head{padding:.85rem}.chatbox-panel .chatbox-head strong{font-size:1.1rem}}
+#recovery-guide.needs-recovery{border-left-color:#a34825}
+#recovery-guide.needs-recovery #drill-count{background:#f9e3cc;color:#843814}
+#drill-count{font-size:clamp(.9rem,2vw,1rem)}
+body{padding-bottom:5rem}

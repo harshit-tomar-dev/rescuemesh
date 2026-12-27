@@ -45,3 +45,24 @@ test("provider failures log only the upstream status", async (t) => {
   assert.deepEqual(warn.mock.calls[0].arguments, ["Hosted chat upstream HTTP status", 429]);
   assert.ok(!JSON.stringify(result).includes("private upstream details"));
 });
+
+test("chat passes only known aggregate numbers and enumerated statuses", () => {
+  const { messages } = shapeChat({ messages: [{ role: "user", content: "What next?" }],
+    snapshot: { placed: 25, unmet: 15, hope: "private-data", notes: "private-data", status: "private-data" } });
+  assert.match(messages[0].content, /"placed":25/);
+  assert.doesNotMatch(messages[0].content, /private-data/);
+});
+
+test("local assistant follows the actual rescue through withdrawal and recovery", async () => {
+  const { answer, snapshot } = await import("../../agentified/rescuemesh/js/assistant.js");
+  const { App: { page } } = await import("../../agentified/rescuemesh/app.js");
+  page.startDemo();
+  assert.equal(snapshot(page.getState()).hope, 15);
+  page.triggerRecovery({event: "beta-withdrawn", simulated: true});
+  assert.match(answer("Current status", page.getState()), /25 of 40.*15 unmet/);
+  assert.match(answer("Can I dispatch?", page.getState()), /blocked/);
+  page.recalculate();
+  assert.equal(snapshot(page.getState()).seva, 40);
+  assert.match(answer("Current status", page.getState()), /40 of 40.*0 unmet/);
+  assert.equal(answer("Describe the design", page.getState()), null);
+});

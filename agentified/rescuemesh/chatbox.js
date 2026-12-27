@@ -7,13 +7,6 @@
   if (!fab || document.querySelector(".chatbox-panel")) return;
   const agentName = fab.textContent.trim().replace(/^Ask the\s+/i, "").replace(/\s+Agent$/i, "") || "Rescue";
   const isMain = !document.querySelector(".primary-nav");
-  const HELP = [
-    ["Run the Evening Harvest demo", "Use the demo button below (or ask RescueMesh AI above — no key needed). It allocates 40 synthetic meals: 25 to Seva Kitchen, 15 to Hope Tiffin, then needs your approval before dispatch."],
-    ["What if Hope withdraws?", "Rescue Recovery invalidates Hope's offer, shows 15 unmet meals, re-asks Seva's recovery window, replans 40/40 and asks for fresh approval. It never silently dispatches the old plan."],
-    ["Why was the milk batch rejected?", "Hope Tiffin is dairy-free. Batch B1 declares milk, so deterministic allergen rules reject it there; B2 (dairy-free) and B3 are accepted. Safety is code, not AI opinion."],
-    ["Do I need an API key?", "No. RescueMesh AI is hosted and works automatically — just ask. A bring-your-own-key Open Agentic Web agent is available under Advanced for judges who want peer-site agent calls with their own provider."],
-    ["Explain Rescue Recovery", "When a partner withdraws, the coordinator identifies affected meals, discovers alternative capacity, rechecks diet/allergen/transport, shows a before/after diff, and requires fresh human approval."],
-  ];
   const panel = document.createElement("section");
   panel.className = "chatbox-panel";
   panel.setAttribute("role", "dialog");
@@ -23,7 +16,7 @@
   panel.innerHTML = `
     <div class="chatbox-head">
       <div><strong>${agentName} Agent</strong>
-      <span class="chatbox-status" role="status">${isMain ? "RescueMesh AI · Online · no key needed" : "Guide ready · hosted AI on the main site"}</span></div>
+      <span class="chatbox-status" role="status">${isMain ? "RescueMesh assistant" : "Guide ready · hosted AI on the main site"}</span></div>
       <div class="chatbox-actions">
         <button type="button" class="chatbox-close" aria-label="Close assistant panel">×</button>
       </div>
@@ -62,7 +55,7 @@
   const mountSlot = panel.querySelector(".chatbox-mount");
   const statusPill = panel.querySelector(".chatbox-status");
   const gearBtn = panel.querySelector(".chatbox-gear");
-  let sendHosted = null, hostedUnavailable = false;
+
   let lastFocus = null, moved = false, settingsTimer = null;
 
   function showGuide(q, a) {
@@ -73,24 +66,6 @@
     const p = document.createElement("p"); p.textContent = a;
     box.append(tag, h, p); guide.append(box);
     box.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }
-  function fillChat(text) {
-    if (sendHosted) { sendHosted(text); return; }
-    const hit = HELP.find(([q]) => q === text);
-    if (hit) showGuide(hit[0], hit[1]);
-  }
-  for (const [q, a] of HELP) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "prompt-chip"; b.textContent = q;
-    b.addEventListener("click", () => { if (sendHosted && !hostedUnavailable) fillChat(q); else showGuide(q, a); });
-    chips.append(b);
-  }
-  const demoBtn = document.querySelector("#start-demo, #launch-demo");
-  if (demoBtn && isMain) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "prompt-chip chatbox-demo"; b.textContent = "▶ Run demo on this page";
-    b.addEventListener("click", () => { close(); demoBtn.click(); demoBtn.scrollIntoView({ behavior: "smooth", block: "center" }); });
-    chips.prepend(b);
   }
   function hostMount() {
     if (moved) return; moved = true;
@@ -170,7 +145,7 @@
     panel.classList.remove("is-open");
     fab.setAttribute("aria-expanded", "false");
     document.documentElement.classList.remove("chatbox-open");
-    const done = () => { panel.hidden = true; };
+    const done = () => { if (!panel.classList.contains("is-open")) panel.hidden = true; };
     matchMedia("(prefers-reduced-motion: reduce)").matches ? done() : setTimeout(done, 320);
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
@@ -203,51 +178,102 @@
 
   /* Hosted RescueMesh AI (main site only): server-side key via /api/chat,
      visitors need no key. Official BYOK agent below remains for conformance. */
-  if (isMain) {
-    const box = panel.querySelector(".chatbox-hosted");
-    box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
-      <span class="chatbox-tag">Hosted · no key needed</span></div>
-      <p class="small muted">Ask real-time questions about RescueMesh.
-      Demo data is synthetic; safety decisions are deterministic code.</p>
-      <div class="hosted-log" aria-live="polite"></div>
-      <form class="hosted-form"><label class="sr-only" for="hosted-input">Message RescueMesh AI</label>
-      <textarea id="hosted-input" rows="2" maxlength="2000" placeholder="Ask about the demo, safety, or peer sites…"></textarea>
-      <button type="submit" class="btn accent">Send</button></form>`;
-    const log = box.querySelector(".hosted-log"), form = box.querySelector(".hosted-form");
-    const input = box.querySelector("#hosted-input"), history = [];
-    const addMsg = (who, text) => { const d = document.createElement("div");
-      d.className = "hosted-msg " + who; d.textContent = text; log.append(d);
-      d.scrollIntoView({ block: "nearest" }); return d; };
-    addMsg("ai", "Hi! I'm RescueMesh AI. Ask me how the rescue network, demo, or safety checks work.");
-    sendHosted = (text) => { input.value = text; form.requestSubmit(); };
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault(); const text = input.value.trim(); if (!text) return;
-      input.value = ""; addMsg("user", text); history.push({ role: "user", content: text });
-      const typing = addMsg("ai typing", "RescueMesh AI is typing…");
-      try {
-        const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ messages: history.slice(-12) }) });
-        const data = await r.json().catch(() => ({}));
-        typing.remove();
-        if (!r.ok) throw new Error(data.error || "Hosted AI unavailable.");
-        hostedUnavailable = false;
-        statusPill.textContent = "RescueMesh AI · Online · no key needed";
-        addMsg("ai", data.reply);
-        history.push({ role: "assistant", content: data.reply });
-        window.rmTrack && window.rmTrack("hosted_chat_used");
-      } catch {
-        typing.remove();
-        hostedUnavailable = true;
-        const preset = HELP.find(([q]) => q === text);
-        if (preset) showGuide(...preset);
-        const m = addMsg("ai", "Sorry — RescueMesh AI could not answer just now. Retry live chat or choose a quick prompt for a written guide.");
-        const retry = document.createElement("button"); retry.type = "button";
-        retry.className = "prompt-chip"; retry.textContent = "↻ Retry";
-        retry.addEventListener("click", () => { retry.disabled = true; sendHosted(text); }); m.append(document.createElement("br"), retry);
-        statusPill.textContent = "RescueMesh AI · reconnecting…";
+if (isMain) {
+    panel.querySelector('.chatbox-head strong').textContent = 'RescueMesh assistant';
+    statusPill.textContent = 'Synthetic demo · read only';
+    panel.querySelector('.chatbox-note').remove();
+    const box = panel.querySelector('.chatbox-hosted');
+    box.innerHTML = `<div class="hosted-head"><strong>Rescue desk</strong><button class="chat-clear" type="button">New chat</button></div>
+      <div class="hosted-log" role="log" aria-label="Conversation" aria-live="polite"></div>
+      <form class="hosted-form"><label class="sr-only" for="hosted-input">Ask about RescueMesh</label>
+      <textarea id="hosted-input" rows="2" maxlength="2000" placeholder="Ask about your rescue…"></textarea>
+      <button type="submit" class="btn accent">Send</button></form>
+      <p class="chat-privacy">Plan answers run here. Other questions may send chat history and counts to hosted AI. Keep private details out of chat.</p>`;
+    const log = box.querySelector('.hosted-log'), form = box.querySelector('form');
+    const input = form.querySelector('textarea'), send = form.querySelector('button');
+    const clear = box.querySelector('.chat-clear');
+    const history = [];
+    const reply = (source, text) => {
+      const d = document.createElement('div');
+      d.className = 'hosted-msg ' + (source ? 'ai' : 'user');
+      if (source) {
+        const label = document.createElement('strong');
+        label.textContent = source;
+        d.append(label);
       }
+      d.append(document.createTextNode(text));
+      log.append(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    };
+    function reset() {
+      history.length = 0;
+      log.replaceChildren();
+      input.value = '';
+      reply('Welcome', 'What would you like to check? I can explain the current plan, a rejected batch or your next step.');
+    }
+    reset();
+    clear.onclick = () => { reset(); input.focus(); };
+    chips.replaceChildren();
+    for (const question of ['Current status', 'What changed?', 'Why reject milk?', 'Can I dispatch?', 'Deadlines', 'Peer consent']) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'prompt-chip'; b.textContent = question;
+      b.onclick = () => { if (!send.disabled) ask(question); };
+      chips.append(b);
+    }
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
     });
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (!input.value.trim() || send.disabled) return;
+      const text = input.value.trim(); input.value = ''; ask(text);
+    };
+    async function ask(text) {
+      if (/\b(?:sk-|ghp_|otari[_-])[\w-]{10,}|(?:password|secret|pickup code|api key)\s*[:=]/i.test(text)) {
+        reply('Privacy', 'This looks like a private credential. I did not send it. Revoke any exposed provider key.');
+        return;
+      }
+      send.disabled = clear.disabled = true;
+      reply('', text);
+      const waiting = reply('Checking', 'One moment…');
+      try {
+        const [{App}, helper] = await Promise.all([import('./app.js'), import('./js/assistant.js')]);
+        const state = App.page.getState();
+        const local = helper.answer(text, state, () => App.page.checkDispatch({
+          demoOverride: document.getElementById('demo-override')?.checked === true
+        }));
+        let result = local;
+        if (!local) {
+          const response = await fetch('/api/chat', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(33000),
+            body: JSON.stringify({messages: [...history, {role:'user',content:text}].slice(-12), snapshot: helper.snapshot(state)})
+          });
+          if (!response.ok) throw new Error('Unavailable');
+          result = (await response.json()).reply;
+          if (typeof result !== 'string' || !result.trim()) throw new Error('Empty');
+          window.rmTrack?.('hosted_chat_used');
+        }
+        waiting.remove();
+        reply(local ? 'Project guide · local' : 'Hosted AI', result);
+        // Keep only hosted exchanges. Local explanations can contain operational details.
+        if (!local) {
+          history.push({role:'user',content:text},{role:'assistant',content:result});
+          history.splice(0, Math.max(0,history.length-10));
+        }
+      } catch {
+        waiting.remove();
+        const error = reply('Hosted AI unavailable', 'Try a project question below or retry this message.');
+        const retry = document.createElement('button');
+        retry.type = 'button'; retry.className = 'prompt-chip'; retry.textContent = 'Retry';
+        retry.onclick = () => { if (!send.disabled) { retry.remove(); ask(text); } };
+        error.append(document.createElement('br'), retry);
+      } finally { send.disabled = clear.disabled = false; log.scrollTop = log.scrollHeight; }
+    }
   }
+
   if (!isMain) {
     const box = panel.querySelector(".chatbox-hosted");
     box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
