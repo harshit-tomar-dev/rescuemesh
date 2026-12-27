@@ -53,7 +53,7 @@
   settings.setAttribute("aria-controls", "agent-app");
   settings.setAttribute("aria-label", "Open advanced agent settings");
   settings.title = "Advanced agent settings";
-  settings.textContent = "?";
+  settings.textContent = "\u2699";
   settings.addEventListener("click", () => openSettings(settings));
   fab.before(dock);
   dock.append(settings, fab);
@@ -62,7 +62,7 @@
   const mountSlot = panel.querySelector(".chatbox-mount");
   const statusPill = panel.querySelector(".chatbox-status");
   const gearBtn = panel.querySelector(".chatbox-gear");
-  let sendHosted = null;
+  let sendHosted = null, hostedUnavailable = false;
   let lastFocus = null, moved = false, settingsTimer = null;
 
   function showGuide(q, a) {
@@ -82,7 +82,7 @@
   for (const [q, a] of HELP) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "prompt-chip"; b.textContent = q;
-    b.addEventListener("click", () => { if (sendHosted) fillChat(q); else showGuide(q, a); });
+    b.addEventListener("click", () => { if (sendHosted && !hostedUnavailable) fillChat(q); else showGuide(q, a); });
     chips.append(b);
   }
   const demoBtn = document.querySelector("#start-demo, #launch-demo");
@@ -230,16 +230,20 @@
         const data = await r.json().catch(() => ({}));
         typing.remove();
         if (!r.ok) throw new Error(data.error || "Hosted AI unavailable.");
+        hostedUnavailable = false;
         statusPill.textContent = "RescueMesh AI · Online · no key needed";
         addMsg("ai", data.reply);
         history.push({ role: "assistant", content: data.reply });
         window.rmTrack && window.rmTrack("hosted_chat_used");
       } catch {
         typing.remove();
-        const m = addMsg("ai", "Sorry — RescueMesh AI could not answer just now. Please retry or use a quick prompt below.");
+        hostedUnavailable = true;
+        const preset = HELP.find(([q]) => q === text);
+        if (preset) showGuide(...preset);
+        const m = addMsg("ai", "Sorry — RescueMesh AI could not answer just now. Retry live chat or choose a quick prompt for a written guide.");
         const retry = document.createElement("button"); retry.type = "button";
         retry.className = "prompt-chip"; retry.textContent = "↻ Retry";
-        retry.addEventListener("click", () => sendHosted(text)); m.append(document.createElement("br"), retry);
+        retry.addEventListener("click", () => { retry.disabled = true; sendHosted(text); }); m.append(document.createElement("br"), retry);
         statusPill.textContent = "RescueMesh AI · reconnecting…";
       }
     });

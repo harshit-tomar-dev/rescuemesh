@@ -1,101 +1,70 @@
-# RescueMesh — Vercel Deployment Runbook (for Harshit)
+# RescueMesh production update
 
-Simple steps. No code edits needed — only account clicks, env vars, and origin stamping after first deploy.
-Live checks at the end must pass before submission (target submit 9 Jan 2027, deadline 11 Jan 2027 21:30 IST).
+Use the four existing projects in the harshit-tomar-devs-projects team. The shared GitHub repository is harshit-tomar-dev/rescuemesh. Keep main as the production branch. Do not import duplicates or connect the outer Downloads folder.
 
-## 0. Before anything: key safety
-- If an Otari key was ever pasted in chat, revoke it and create a NEW key with a small spend cap (~\$5).
-- The new key goes ONLY into Vercel Environment Variables. Never in chat, code, GitHub, or zip.
+| Vercel project | Root Directory | Public site |
+|---|---|---|
+| rescuemesh-coordinator | agentified/rescuemesh | https://rescuemesh-coordinator.vercel.app |
+| seva-kitchen-alpha | agentified/seva-kitchen-alpha | https://seva-kitchen-alpha.vercel.app |
+| hope-tiffin-beta | agentified/hope-tiffin-beta | https://hope-tiffin-beta.vercel.app |
+| swiftseva-riders | agentified/swiftseva-riders | https://swiftseva-riders.vercel.app |
 
-## 1. GitHub repo (Windows, in the unzipped `rescuemesh` folder)
-Install Git + Node 22+ first. In VS Code terminal:
-```powershell
-git init
-git add .
-git commit -m "RescueMesh hackathon build"
-```
-Create an empty repo on github.com (name `rescuemesh`, no README), then:
-```powershell
-git remote add origin https://github.com/<your-username>/rescuemesh.git
-git branch -M main
-git push -u origin main
-```
-`.gitignore` already excludes env files, `.vercel`, logs, and `scripts/origins.production.json`.
+## 1. Verify settings before pushing
 
-## 2. Four Vercel projects (same GitHub repo, different Root Directory)
-Vercel → Add New → Project → import `rescuemesh` four times:
+1. Open https://vercel.com/dashboard and choose the team above. Open each project and go to Settings > Build and Deployment. Verify the root directory in the table. Use Other for the framework. Keep Build, Install and Output overrides off. The site files are already built.
+2. Under Settings > Git, verify the connected repository. Under Settings > Environments > Production verify branch tracking for main. Keep preview access controls in place. Production must be accessible signed out.
+3. Revoke the previously exposed key in Otari. Create a fresh key with a small spending cap. Open rescuemesh-coordinator > Settings > Environment Variables. Select Production and save the following separately. Keep credentials out of the repo, peer projects, screenshots, prompts and chat.
 
-| Project name | Root Directory | Framework Preset | Build Command | Output Directory |
-|---|---|---|---|---|
-| rescuemesh-coordinator | `agentified/rescuemesh` | Other | *(leave empty)* | *(leave empty)* |
-| seva-kitchen-alpha | `agentified/seva-kitchen-alpha` | Other | *(leave empty)* | *(leave empty)* |
-| hope-tiffin-beta | `agentified/hope-tiffin-beta` | Other | *(leave empty)* | *(leave empty)* |
-| swiftseva-riders | `agentified/swiftseva-riders` | Other | *(leave empty)* | *(leave empty)* |
-
-Each site's `vercel.json` already sets headers (CORS `*` + revalidate on manifest/network/links/agent-mcp/.well-known, security headers, bridge frameable cross-origin, visitor pages SAMEORIGIN, CSP report-only). Only the main project has `api/` functions (`chat`, `health`, region `bom1` Mumbai).
-
-Deploy all four. Note the four production URLs (e.g. `https://rescuemesh-coordinator.vercel.app`).
-
-## 3. Env vars (main project only)
-Vercel → rescuemesh-coordinator → Settings → Environment Variables (Production):
-
-| Name | Value |
+| Variable | Production value |
 |---|---|
-| `OTARI_API_KEY` | your NEW capped Otari key |
-| `OTARI_MODEL` | `openai/gpt-oss-120b` |
-| `ALLOWED_ORIGIN` | your main production URL, e.g. `https://rescuemesh-coordinator.vercel.app` |
+| OTARI_API_KEY | New capped provider secret, marked sensitive |
+| OTARI_MODEL | A model available to this account. The code defaults to openai/gpt-oss-120b. Verify availability in Otari. |
+| ALLOWED_ORIGIN | https://rescuemesh-coordinator.vercel.app |
 
-Names are listed in `agentified/rescuemesh/.env.example`. After adding, redeploy main project.
-Check: open `https://<main-url>/api/health` → JSON with `configured` booleans (no secrets shown).
+4. Check for obsolete export or webhook credentials and remove them if present. Check Analytics and Speed Insights in each dashboard. Keep free access available through the end of judging. Confirm potential plan costs before enabling paid features.
 
-## 4. Stamp production origins (critical, after first deploy)
-Peer links currently point at localhost. Fix with your real URLs:
-1. Copy `scripts/origins.production.example.json` to `scripts/origins.production.json` and replace the four URLs with your real Vercel URLs (https, no trailing slash).
-2. Clone the official repo beside this folder as `../agentic-web` (needed to rebuild generated network files), then run:
-```powershell
-node scripts/package_sites.mjs --origins scripts/origins.production.json
-npm run check:partner
-```
-Expected: `check_all: all steps passed`. This stamps peer URLs/allowed origins into authored files and rebuilds generated files via the official builder — never hand-edit generated JSON.
-3. Commit + push:
-```powershell
-git add .
-git commit -m "Stamp production origins"
-git push
-```
-Vercel redeploys all four projects automatically. (`origins.production.json` itself is gitignored; the stamped files are what deploy.)
+## 2. Publish the prepared local update
 
-## 5. Live verification checklist
-- [ ] All 4 URLs load; main Home/Restaurant/Command/Network pages, mobile + desktop, no flicker/overflow
-- [ ] Demo: Run Evening Harvest → 40/40 (Seva 25 + Hope 15, milk rejected) → approval dialog → dispatch
-- [ ] Hope withdrawal → Recalculate → Rescue Recovery 40/40 → fresh approval
-- [ ] Hosted AI: Ask the Rescue Agent → chat replies live (no visitor key)
-- [ ] `GET /api/health` shows all configured booleans true
-- [ ] BYOK gear (under collapsed Advanced): ⚙ AI model settings → Connect with Otari / paste own key → live agent asks peers with consent cards → offers recorded → plan → approval
-- [ ] Peer sites each open, capacity boards correct, demo labelling visible
-- [ ] Official conformance per site (from `../agentic-web`):
-```powershell
-node ../agentic-web/conformance/check_site.mjs https://<each-site-url>/
-```
-- [ ] Partner check against production URLs per `docs/DEPLOYMENT.md`
-- [ ] Screenshots + own-voice <2 min YouTube demo; Devpost submission with Otari email + genuine feedback
+Run in PowerShell from C:\Users\harsh\Downloads\Rescuemesh\rescuemesh. Use Node 22 or later, with the official agentic-web checkout next to this repository. Production origins are already committed. No restamping is needed while domains stay the same.
 
-Do not claim conformance/live AI until these actually pass.
+~~~powershell
+git status -sb
+npm.cmd run check:partner
+git log -1 --oneline
+~~~
 
-## 6. Rollback & key rotation
-- Rollback: Vercel project → Deployments → previous deployment → Promote to Production. Or `git revert` + push.
-- Key rotation (every 3–6 months or if leaked): create new capped Otari key → update `OTARI_API_KEY` in Vercel → redeploy main → delete old key in Otari. No code change.
-- Watch Otari Activity + balance weekly; keep spend cap on.
+Stop if a check fails, if the working tree has unexpected changes or if you are on a different branch. For the prepared commit, publish with this command.
 
-## 7. Analytics & Speed Insights (see your visitors)
-Scripts are already added to all 7 pages (`analytics.js` queues + `/_vercel/insights/script.js` + `/_vercel/speed-insights/script.js`, deferred, same-origin, no cookies/personal data). They only exist on Vercel — locally they 404 harmlessly and no data is collected from localhost/preview check copies.
+~~~powershell
+git push origin main
+~~~
 
-**Enable in EACH of the 4 Vercel projects** (data is per project, so main + Seva + Hope + SwiftSeva separately):
-1. Vercel dashboard → project → **Analytics** tab → **Enable** (Web Analytics)
-2. Same project → **Speed Insights** tab → **Enable**
-3. Redeploy (push any commit or Deployments → Redeploy), then visit the live site yourself once.
+Vercel deploys from Git. Check Deployments in all four projects for the pushed commit and Ready status. An unchanged project may skip a build. If you changed only environment variables, use Deployments > latest production deployment > ... > Redeploy. Verify the production domain, not a preview URL.
 
-**Where to see it**
-- **Analytics tab:** visitors, pageviews, top pages, referrers, countries, devices/browsers/OS. Data appears after deployment + real visits (usually within minutes; Speed Insights can take longer / needs more visits).
-- **Speed Insights tab:** real-visitor performance score + Core Web Vitals (LCP/INP/CLS etc.), mobile vs desktop.
-- Custom events wired (name only, no personal data/message content): `demo_run`, `recovery_triggered`, `recovery_recalculated`, `ai_settings_opened`, `hosted_chat_used`. Note honestly: Vercel custom events may require a Pro plan to view; pageviews/visitors work on the free Hobby tier within its monthly event limits, and detailed breakdowns/retention are limited on free tier — check current limits in the dashboard.
+## 3. Verify before recording
+
+- In a private window, open /api/health on the coordinator. Check the configured flags. This only tests configuration. Ask hosted chat a real question and confirm /api/chat returns HTTP 200 with an actual reply. A written guide response does not count.
+- For HTTP 502, open the coordinator's Logs, filter by /api/chat and look for Hosted chat upstream HTTP status. Investigate authorization or model access for 401/403, model and request configuration for 400/404, and quota or rate limits for 429. Never post secret values or raw provider responses.
+- Open /network.html and verify all four manifests. Discovery alone does not prove agent communication. Use the advanced settings with your own provider account, decline one peer request, then start a fresh request and allow once. Verify consent precedes network contact. Keep credentials off camera.
+- Open /command.html in a clean session. Plan 40 meals, simulate Hope withdrawing, verify 25 placed and 15 unmet, then recalculate. Verify 40 placed, fresh approval required and Reject leaves dispatch untouched. Repeat on mobile.
+- Run the official checks below in PowerShell with Chrome installed. Inspect each result. Scripted tests skip the real model. Follow the official conformance README for real-model verification using a fresh restricted credential in a private environment.
+
+~~~powershell
+$sites = Get-Content scripts/origins.production.json -Raw | ConvertFrom-Json
+foreach ($entry in $sites.PSObject.Properties) {
+  $network = $entry.Name.Replace('-','_')
+  $options = @('--origin', $sites.rescuemesh)
+  if ($entry.Name -eq 'rescuemesh') {
+    $network = 'rescuemesh_coordinator'
+    $options = @()
+  }
+  node ../agentic-web/skills/agentify-website/scripts/check_partner.mjs "$($entry.Value)/$network" @options
+  if ($LASTEXITCODE) { throw "Partner check failed for $network" }
+  node ../agentic-web/conformance/check_site.mjs $entry.Value --scripted-only --chrome "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  if ($LASTEXITCODE) { throw "Page check failed for $network" }
+}
+~~~
+
+If a release breaks a flow, use the affected project's Deployments page to restore the last known good production deployment. Keep the four origins compatible and fix the Git branch before publishing again.
+
+References: https://vercel.com/docs/deployments/git and https://vercel.com/docs/environment-variables/managing-environment-variables

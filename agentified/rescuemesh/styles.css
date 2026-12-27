@@ -916,3 +916,6 @@ table{display:block;max-width:100%;overflow-x:auto}
 .assistant-dock>button{flex:none;width:44px;height:44px;padding:0;cursor:pointer;border:1px solid #987d6c;border-radius:50%;background:#fffaf2;color:#432e24;font-size:1.4rem}
 html .assistant-dock .ai-fab{position:static;animation:none;transform:none;max-width:100%;white-space:normal}
 html.chatbox-open .assistant-dock{visibility:hidden}
+
+#recovery-guide{border-top:4px solid #96512e;margin-block:1rem}
+#drill-count{font-weight:800;color:#374c36;background:#edf2e7;padding:.65rem 1rem;border-radius:.6rem;font-variant-numeric:tabular-nums}

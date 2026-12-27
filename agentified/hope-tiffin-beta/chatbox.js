@@ -53,7 +53,7 @@
   settings.setAttribute("aria-controls", "agent-app");
   settings.setAttribute("aria-label", "Open advanced agent settings");
   settings.title = "Advanced agent settings";
-  settings.textContent = "?";
+  settings.textContent = "\u2699";
   settings.addEventListener("click", () => openSettings(settings));
   fab.before(dock);
   dock.append(settings, fab);

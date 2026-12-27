@@ -36,3 +36,12 @@ test("health reports booleans only, no secrets", () => {
   assert.equal(h.configured.otariModel, false);
   assert.ok(!JSON.stringify(h).includes("secret-value"));
 });
+
+test("provider failures log only the upstream status", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const result = await callOtari([], { OTARI_API_KEY: "test-only" },
+    async () => ({ ok: false, status: 429, statusText: "private upstream details" }));
+  assert.equal(result.status, 502);
+  assert.deepEqual(warn.mock.calls[0].arguments, ["Hosted chat upstream HTTP status", 429]);
+  assert.ok(!JSON.stringify(result).includes("private upstream details"));
+});

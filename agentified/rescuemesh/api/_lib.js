@@ -77,7 +77,11 @@ export async function callOtari(messages, env = process.env, fetchFn = fetch) {
       body: JSON.stringify({ model: env.OTARI_MODEL || "openai/gpt-oss-120b", messages, max_tokens: 700, temperature: 0.4 }),
       signal: AbortSignal.timeout(30000),
     });
-    if (!r.ok) return { ok: false, status: 502, error: "AI provider error. Please try again shortly." };
+    if (!r.ok) {
+      // Keep credentials, prompts and provider response bodies out of deployment logs.
+      console.warn("Hosted chat upstream HTTP status", r.status);
+      return { ok: false, status: 502, error: "AI provider error. Please try again shortly." };
+    }
     const data = await r.json();
     const reply = clean(data?.choices?.[0]?.message?.content, 6000);
     if (!reply) return { ok: false, status: 502, error: "AI returned an empty reply. Please try again." };

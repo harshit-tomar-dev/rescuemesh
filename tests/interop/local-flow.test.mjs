@@ -31,11 +31,14 @@ test("Rescue Recovery: Beta withdrawal replans unmet 15, fresh approval, dispatc
   assert.equal(recovery.ok, true, JSON.stringify(recovery).slice(0, 400));
   let state = main.getState();
   assert.notEqual(state.status, "dispatched");
+  assert.deepEqual(state.kitchenCoverage, { allocated: 25, unmet: 15 });
+  assert.equal(state.plan.totalAllocated, 40, "historical plan remains intact");
   const recalc = main.simulateOffers({ includeSecondWindow: true, betaWithdrawn: true });
   assert.equal(recalc.ok, true, JSON.stringify(recalc).slice(0, 400));
   const plan = main.createRescuePlan();
   assert.equal(plan.ok, true, JSON.stringify(plan).slice(0, 400));
   state = main.getState();
+  assert.deepEqual(state.kitchenCoverage, { allocated: 40, unmet: 0 });
   assert.equal(state.plan.totalAllocated, 40);
   const alphaTotal = state.plan.lines
     .filter((l) => l.ngoId === "seva-kitchen-alpha")

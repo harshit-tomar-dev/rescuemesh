@@ -298,7 +298,7 @@ const page = {
     return stripPrivate({
       demo: true, demoLabel: DEMO_LABEL, today: new Date().toISOString().slice(0, 10),
       version: state.version, planVersion: state.planVersion, status: state.status,
-      batches: clone(state.batches), totalMeals: totalMeals(), safety,
+      batches: clone(state.batches), totalMeals: totalMeals(), kitchenCoverage: kitchenCoverage(), safety,
       offers: clone(state.offers), transportOffer: clone(state.transportOffer),
       plan: clone(state.plan), recovery: clone(state.recovery),
       reservationRefs: clone(state.reservationRefs), assignmentRef: state.assignmentRef,
@@ -1224,8 +1224,14 @@ function renderPlan() {
     }).join('') : '<p class="muted">Compatibility scores appear with a plan. Hard constraints ' +
       '(safety, allergens, dietary, capacity, windows, insulation) are checked before any score.</p>';
   }
+  if (alloc && plan && state.status === 'recovery-needed') {
+    const warning = document.createElement('strong');
+    warning.textContent = 'Previous plan for comparison only. Dispatch blocked.';
+    alloc.prepend(warning);
+  }
   const rec = $('recovery-banner');
   if (rec) {
+    rec.hidden = !($('recovery-guide')?.hidden ?? true);
     rec.innerHTML = state.status === 'recovery-needed' && state.recovery
       ? `<div class="notice bad" role="alert"><strong>Rescue Recovery.</strong>
          ${esc(state.recovery.explanation)}
@@ -1286,6 +1292,45 @@ function renderAudit() {
   }
 }
 
+// A recovery retains the original plan for comparison. Only count still-valid kitchen lines.
+function kitchenCoverage() {
+  const plan = state.plan;
+  const withdrawn = state.status === 'recovery-needed' && state.demoFlags.betaWithdrawn;
+  const allocated = !plan ? 0 : withdrawn
+    ? plan.lines.reduce((n, line) => n + (isBetaId(line.ngoId) ? 0 : line.quantity), 0)
+    : plan.totalAllocated;
+  return { allocated, unmet: plan ? Math.max(0, plan.totalMeals - allocated) : 0 };
+}
+
+function renderDrill() {
+  const guide = $('recovery-guide');
+  if (!guide) return;
+  const plan = state.plan;
+  const idle = state.status === 'idle';
+  const simulation = state.offers.length && state.offers.every(o => o.provenance === 'simulated');
+  const recovering = state.status === 'recovery-needed' && state.recovery?.simulated;
+  const ready = state.status === 'awaiting-approval' && plan?.complete;
+  guide.hidden = !(idle || (simulation && (recovering || ready) &&
+    state.audit.some(entry => entry.type === 'demo-started')));
+  if (guide.hidden) return;
+  const [title, copy, label, target] = idle
+    ? ['What if a kitchen pulls out?', 'Plan 40 meals, simulate a withdrawal and find another kitchen window. No peer calls or real deliveries.', 'Plan 40 meals', 'start-demo']
+    : recovering
+    ? ['Dispatch blocked', state.recovery.event === 'beta-withdrawn'
+        ? 'Hope withdrew. Check whether Seva can take a second collection.'
+        : 'The kitchen allocations remain. A replacement rider must be checked.', 'Recalculate allocation', 'recalculate']
+    : state.recovery
+    ? ['New plan ready for review', 'Compare the previous plan with the new allocation. Dispatch still requires fresh human approval.', 'Review the new plan', 'approval-heading']
+    : ['Two kitchens, one constraint', 'Hope cannot accept the milk batch. Seva takes it. Now simulate Hope withdrawing its offer.', 'Simulate Hope withdrawing', 'trigger-beta-sim'];
+  const { allocated, unmet } = kitchenCoverage();
+  $('drill-count').hidden = idle;
+  $('drill-count').textContent = idle ? '' : allocated + ' of ' + plan.totalMeals + ' placed with kitchens | ' + unmet + ' unmet';
+  $('drill-title').textContent = title;
+  $('drill-copy').textContent = copy;
+  $('drill-step').textContent = label;
+  $('drill-step').dataset.target = target;
+}
+
 function renderAll() {
   if (typeof document === 'undefined') return;
   document.querySelectorAll('[data-demo-label]').forEach((el) => { el.textContent = DEMO_LABEL; });
@@ -1293,9 +1338,10 @@ function renderAll() {
   if ($('op-version')) $('op-version').textContent =
     `State v${state.version}${state.plan ? ` · plan v${state.plan.version}` : ''} · ${DEMO_LABEL}`;
   if ($('qty-total')) $('qty-total').textContent = totalMeals();
-  if ($('qty-allocated')) $('qty-allocated').textContent = state.plan?.totalAllocated ?? 0;
-  if ($('qty-unmet')) $('qty-unmet').textContent =
-    (state.plan?.unmet || []).reduce((s, u) => s + u.quantity, 0);
+  const coverage = kitchenCoverage();
+  if ($('qty-allocated')) $('qty-allocated').textContent = coverage.allocated;
+  if ($('qty-unmet')) $('qty-unmet').textContent = coverage.unmet;
+  renderDrill();
   if ($('home-status')) $('home-status').textContent =
     `Current operation: ${statusWord(state.status)} · ${totalMeals()} meals listed · ${DEMO_LABEL}.`;
   const pauseBtn = $('pause-countdown');
@@ -1373,6 +1419,16 @@ function bind() {
   };
   on('launch-demo', 'click', launch);
   on('launch-demo-2', 'click', launch);
+  on('drill-step', 'click', () => {
+    const target = $('drill-step').dataset.target;
+    if (target === 'approval-heading') {
+      $(target).tabIndex = -1;
+      $(target).focus();
+      $(target).scrollIntoView({ block: 'center' });
+    } else if (['start-demo', 'trigger-beta-sim', 'recalculate'].includes(target)) {
+      $(target).click();
+    }
+  });
   on('start-demo', 'click', () => showResult($('command-result'), page.startDemo(),
     'Operation Evening Harvest is live: plan v1 awaiting approval (simulation labelled).'));
   on('simulate-offers', 'click', () => showResult($('command-result'), page.simulateOffers({
@@ -1407,7 +1463,7 @@ function bind() {
     const r = page.triggerRecovery({ event: 'beta-withdrawn', simulated: true });
     if (r.ok && $('toggle-beta-withdrawn')) $('toggle-beta-withdrawn').checked = true;
     showResult($('command-result'), r,
-      'Beta withdrawal simulated: 15 meals unmet, dispatch blocked. Now recalculate.');
+      'Hope withdrew. Dispatch is blocked until the allocation is recalculated and approved.');
   });
   on('trigger-volunteer-sim', 'click', () => {
     const r = page.triggerRecovery({ event: 'volunteer-unavailable', simulated: true });

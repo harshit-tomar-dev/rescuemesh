@@ -51,13 +51,23 @@
       <span class="status-word" id="op-status">Loading…</span>
       <span class="muted" id="op-version"></span>
     </div>
+    <section id="recovery-guide" class="card" aria-labelledby="drill-title" hidden>
+      <p class="eyebrow">Evening Harvest · Simulated offers</p>
+      <h2 id="drill-title"></h2>
+      <p id="drill-count" role="status"></p>
+      <p id="drill-copy"></p>
+      <div class="controls">
+        <button class="btn accent" id="drill-step" type="button"></button>
+        <a class="btn secondary" href="network.html">Inspect the four live sites</a>
+      </div>
+    </section>
     <div id="recovery-banner"></div>
     <div id="command-result" aria-live="polite"></div>
     <div id="private-reveal"></div>
 
     <div class="qty-row">
       <article class="card"><p class="metric" id="qty-total">0</p><p>meals listed</p></article>
-      <article class="card"><p class="metric" id="qty-allocated">0</p><p>meals allocated in current plan</p></article>
+      <article class="card"><p class="metric" id="qty-allocated">0</p><p>meals with a kitchen allocation</p></article>
       <article class="card"><p class="metric" id="qty-unmet">0</p><p>meals unmet</p></article>
       <article class="card">
         <p class="small muted" style="margin:0">Collect by <span id="countdown-collection-deadline">—</span></p>
