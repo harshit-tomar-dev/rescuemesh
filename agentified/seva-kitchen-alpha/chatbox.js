@@ -23,7 +23,7 @@
   panel.innerHTML = `
     <div class="chatbox-head">
       <div><strong>${agentName} Agent</strong>
-      <span class="chatbox-status" role="status">${isMain ? "RescueMesh AI · Online · no key needed" : "Guide ready · hosted AI on the main site"}</span></div>
+      <span class="chatbox-status" role="status">${isMain ? "RescueMesh AI · Online · no key needed" : "Guide ready · local AI on the main site"}</span></div>
       <div class="chatbox-actions">
         <button type="button" class="chatbox-close" aria-label="Close assistant panel">×</button>
       </div>
@@ -116,7 +116,7 @@
     if (status) {
       const sync = () => {
         const t = status.textContent || "";
-        if (!isMain) statusPill.textContent = "Guide ready · hosted AI on the main site";
+        if (!isMain) statusPill.textContent = "Guide ready · local AI on the main site";
       };
       sync(); new MutationObserver(sync).observe(status, { childList: true, characterData: true, subtree: true });
     }
@@ -206,7 +206,7 @@
   if (isMain) {
     const box = panel.querySelector(".chatbox-hosted");
     box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
-      <span class="chatbox-tag">Hosted · no key needed</span></div>
+      <span class="chatbox-tag">Local AI available</span></div>
       <p class="small muted">Ask real-time questions about RescueMesh.
       Demo data is synthetic; safety decisions are deterministic code.</p>
       <div class="hosted-log" aria-live="polite"></div>
@@ -248,7 +248,7 @@
     const box = panel.querySelector(".chatbox-hosted");
     box.innerHTML = `<div class="hosted-head"><strong>RescueMesh AI</strong>
       <span class="chatbox-tag">Hosted · no key needed</span></div>
-      <p class="small muted">Realtime AI chat runs on the main RescueMesh site.</p>
+      <p class="small muted">Open the coordinator and choose Enable local AI to generate answers on your device.</p>
       <p><a class="btn accent" href="https://rescuemesh-coordinator.vercel.app/#assistant">Open RescueMesh AI</a></p>`;
   }
   if (!document.querySelector("#agent-app")) hostMount();

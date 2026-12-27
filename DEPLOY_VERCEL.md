@@ -13,7 +13,7 @@ Use the four existing projects in the harshit-tomar-devs-projects team. The shar
 
 1. Open https://vercel.com/dashboard and choose the team above. Open each project and go to Settings > Build and Deployment. Verify the root directory in the table. Use Other for the framework. Keep Build, Install and Output overrides off. The site files are already built.
 2. Under Settings > Git, verify the connected repository. Under Settings > Environments > Production verify branch tracking for main. Keep preview access controls in place. Production must be accessible signed out.
-3. Revoke the previously exposed key in Otari. The hosted assistant no longer uses Otari. For direct Gemini access, create a key in a Google AI Studio project with free quota and billing disabled. Open rescuemesh-coordinator > Settings > Environment Variables. Select Production and save the following separately. Keep credentials out of the repo, peer projects, screenshots, prompts and chat.
+3. Revoke the previously exposed key in Otari. Hosted Otari requires explicit activation. See docs/HOSTED_ASSISTANT.md for provider selection. For direct Gemini access, create a key in a Google AI Studio project with free quota and billing disabled. Open rescuemesh-coordinator > Settings > Environment Variables. Select Production and save the following separately. Keep credentials out of the repo, peer projects, screenshots, prompts and chat.
 
 | Variable | Production value |
 |---|---|

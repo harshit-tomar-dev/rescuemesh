@@ -974,3 +974,7 @@ body{padding-bottom:5rem}
 #team-alternate{font-size:.85rem}
 #team-view iframe{width:100%;height:65vh;display:block;background:#fffcf6;border:1px solid #d8cab6;border-radius:18px;margin-bottom:1rem}
 @media(max-width:660px){.team-switch{grid-template-columns:1fr;gap:.5rem}.team-switch a{padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}.team-switch a strong{font-size:1.07rem}.team-switch a{font-size:.76rem}}
+.local-model{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.7rem;border-radius:12px;background:#e8f0e7;color:#254838}
+.local-model button.prompt-chip{background:#28513f;color:#fff;border:none;min-height:44px;padding:.6rem .85rem}
+.local-model button[hidden]{display:none}
+#model-progress{flex:1 1 150px;font-size:.8rem;line-height:1.45}
