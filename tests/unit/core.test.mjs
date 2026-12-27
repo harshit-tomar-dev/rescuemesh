@@ -86,7 +86,7 @@ test("demo data: Evening Harvest batches total 40 with distinct deadlines", () =
   assert.deepEqual(batches[1].allergens, []);
   assert.equal(batches[1].vegan, true);
   assert.deepEqual(batches[2].allergens, ["sesame"]);
-  assert.match(DEMO_LABEL, /Synthetic demo data/);
+  assert.match(DEMO_LABEL, /Synthetic data/);
   assert.equal(BATCH_CATALOG.length, 3);
 });
 

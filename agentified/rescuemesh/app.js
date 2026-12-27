@@ -1,6 +1,6 @@
 // RescueMesh main site — page logic + App.page (the same methods the buttons
 // call, and the surface site-actions.js wraps for the assistant).
-// Deterministic safety/allocation lives in ./js/core.js; synthetic demo data
+// Deterministic safety/allocation lives in ./js/core.js; simulated data
 // in ./js/demo-data.js (both copied in at packaging time from shared/).
 // Private exact address / phone live ONLY in a separate variable + storage
 // key: never in getState(), audit, plans, offers, or anything an agent reads.
@@ -17,7 +17,7 @@ import { renderExplorer, fetchPeerManifest } from './js/explorer.js';
 
 const STATE_KEY = 'rescuemesh-main-v1';
 const PRIVATE_KEY = 'rescuemesh-main-private-v1';
-const SIM_LABEL = 'Deterministic demo simulation — no peer agents were called. ' +
+const SIM_LABEL = 'Deterministic simulation — no peer agents were called. ' +
   'Add a key in AI model settings for live cross-site agent calls.';
 const PEER_NOTE = 'Peer networks are fetched and run in the visitor\u2019s browser ' +
   'after consent, on the visitor\u2019s chosen LLM provider — they do not run on a RescueMesh server.';
@@ -314,7 +314,7 @@ const page = {
           'separate and safety is never inferred from a countdown alone.',
       },
       links: { command: 'command.html', restaurant: 'restaurant.html', network: 'network.html', home: 'index.html' },
-      note: PEER_NOTE + ' All organisations, people and quantities are synthetic demo data; ' +
+      note: PEER_NOTE + ' All organisations, people and quantities are simulated data; ' +
         'no real donation, delivery or GPS tracking exists here.',
     });
   },
@@ -323,7 +323,7 @@ const page = {
     let rawBatches = null;
     if (input?.preset === 'evening-harvest') {
       try { rawBatches = eveningHarvestBatches(effectiveNow()); }
-      catch (err) { return refusal(`Demo preset unavailable: ${err.message}`); }
+      catch (err) { return refusal(`Sample preset unavailable: ${err.message}`); }
     } else if (Array.isArray(input?.batches)) rawBatches = input.batches;
     if (!rawBatches?.length) {
       return refusal('No batches supplied. Provide batches[] or preset "evening-harvest".');
@@ -681,7 +681,7 @@ const page = {
         (unmetQty && ack ? ' (acknowledged).' : unmetQty ? ' (not acknowledged).' : '.') : 'No plan.');
     const transport = plan?.transport;
     add('Transport assigned in plan', Boolean(transport?.volunteerId),
-      transport?.volunteerId ? `${transport.volunteerName || transport.volunteerId} (demo volunteer).`
+      transport?.volunteerId ? `${transport.volunteerName || transport.volunteerId} (simulation volunteer).`
         : 'No eligible transport in this plan.');
     const ngoIds = [...new Set((plan?.lines || []).map((l) => l.ngoId))];
     const missingRefs = ngoIds.filter((id) => !state.reservationRefs[id]);
@@ -689,13 +689,13 @@ const page = {
     const simulated = [...state.offers.filter((o) => (plan?.lines || []).some((l) => l.offerId === o.offerId)),
       state.transportOffer].every((o) => o?.provenance === 'simulated');
     const demoOverride = input?.demoOverride === true && simulated;
-    add('Reservation + assignment references, or labelled demo override',
+    add('Reservation + assignment references, or labelled simulation override',
       refsOk || demoOverride,
       refsOk ? 'All kitchens and transport hold references.'
         : demoOverride ? 'Demo override: dispatching a simulation without peer reservation references.'
           : `Missing reference(s): ${[...missingRefs.map(ngoLabel),
               ...(state.assignmentRef ? [] : ['transport assignment'])].join(', ')}. ` +
-            'Confirm on each peer site, or explicitly choose the labelled demo override.');
+            'Confirm on each peer site, or explicitly choose the labelled simulation override.');
     const deadline = earliest('collectionDeadline');
     add('Collection deadline still ahead', Boolean(deadline) && new Date(deadline) > now,
       deadline ? `Collect by ${fmtTime(deadline)}.` : 'No collection deadline set.');
@@ -703,7 +703,7 @@ const page = {
     const failed = checks.filter((c) => !c.ok);
     const destinations = [...new Set((plan?.lines || []).map((l) => ngoLabel(l.ngoId)))];
     const summary = [
-      `${DEMO_LABEL}. Synthetic demo operation — no real food moves.`,
+      `Simulated data. Simulated operation — no real food moves.`,
       ...(plan ? [partial
         ? `PARTIAL PLAN: only ${plan.totalAllocated} of ${plan.totalMeals} meals are allocated` +
           `${unmetQty ? `; ${unmetQty} meals are unmet and will NOT be dispatched or delivered by this plan` : ''}. ` +
@@ -721,7 +721,7 @@ const page = {
       `Collect by ${fmtTime(deadline)}; verified safe-use until ${fmtTime(earliest('verifiedSafeUseDeadline'))}.`,
       ...(unmetQty ? [`Unmet: ${unmetQty} meals${ack ? ' (explicitly acknowledged)' : ''}.`] : []),
       ...(demoOverride && !refsOk ? ['DEMO OVERRIDE: no peer reservation references — simulation only.'] : []),
-      'Confirming dispatch is irreversible for this demo operation.',
+      'Confirming dispatch is irreversible for this simulation operation.',
     ];
     return {
       ok: failed.length === 0, version: state.version, planVersion: plan?.version ?? null,
@@ -802,7 +802,7 @@ const page = {
       `${check.totalMeals} meals dispatched (allocated portion only)` +
       (check.unmetQuantity ? `; ${check.unmetQuantity} unmet meals were acknowledged and ` +
         'are not dispatched or claimed delivered' : '') +
-      (check.demoOverride ? ' under the labelled demo override (simulation, no peer references)' : '') +
+      (check.demoOverride ? ' under the labelled simulation override (simulation, no peer references)' : '') +
       '. Pickup code issued privately; it is not in this audit trail.',
       { planVersion: state.plan.version, demoOverride: check.demoOverride,
         partial: check.partial, unmetQuantity: check.unmetQuantity }, 'visitor');
@@ -813,9 +813,9 @@ const page = {
       totalMeals: check.totalMeals, unmet: clone(check.unmet),
       unmetQuantity: check.unmetQuantity,
       note: check.partial
-        ? 'Partial dispatch (demo): only the allocated portion was dispatched; ' +
+        ? 'Partial dispatch (simulation): only the allocated portion was dispatched; ' +
           'unmet meals are not claimed allocated or delivered.'
-        : 'Dispatched (demo).',
+        : 'Dispatched (simulation).',
       sly_data: { pickup_code: code }, demo: true, demoLabel: DEMO_LABEL };
   },
 
@@ -824,7 +824,7 @@ const page = {
     if (!idempotencyKey) return refusal('idempotencyKey is required.');
     if (state.status === 'completed' && state.delivery?.idempotencyKey === idempotencyKey) {
       return { ok: true, duplicate: true, status: state.status, version: state.version, demo: true,
-        note: 'Idempotent repeat of the demo completion acknowledgement.' };
+        note: 'Idempotent repeat of the simulation completion acknowledgement.' };
     }
     if (state.status !== 'dispatched') {
       return refusal(`Delivery can only be marked completed after dispatch (current status: ${state.status}).`);
@@ -836,11 +836,11 @@ const page = {
     state.plan = { ...state.plan, status: 'completed' };
     state.delivery = { at: new Date().toISOString(), idempotencyKey, demo: true };
     audit('delivery-completed',
-      'Delivery marked completed — demo acknowledgement only; no real delivery is claimed.',
+      'Delivery marked completed — simulation acknowledgement only; no real delivery is claimed.',
       { planVersion: state.plan.version }, 'visitor');
     bump();
     return { ok: true, status: state.status, version: state.version, demo: true,
-      demoLabel: DEMO_LABEL, note: 'Demo acknowledgement only — not proof of a real delivery.' };
+      demoLabel: DEMO_LABEL, note: 'Simulated acknowledgement only — not proof of a real delivery.' };
   },
 
   /* ----- page-only methods (never agent tools) ----- */
@@ -851,7 +851,7 @@ const page = {
     const sim = page.simulateOffers({});
     if (!sim.ok) return sim;
     const plan = page.createRescuePlan();
-    audit('demo-started', 'Operation Evening Harvest started (synthetic demo data). ' + SIM_LABEL, {}, 'visitor');
+    audit('demo-started', 'Operation Evening Harvest started (simulated data). ' + SIM_LABEL, {}, 'visitor');
     bump();
     return { ok: plan.ok, status: state.status, version: state.version,
       plan: clone(state.plan), offers: clone(state.offers),
@@ -934,7 +934,7 @@ const page = {
     privateDetails = { exactAddress: '', phone: '' };
     store.remove(PRIVATE_KEY);
     privatePickupCode = null; privateDispatchKey = null;
-    audit('operation-reset', 'Operation reset. Synthetic demo data only.', {}, 'visitor');
+    audit('operation-reset', 'Operation reset. Simulated data only.', {}, 'visitor');
     save(); renderAll();
     return { ok: true, status: state.status, version: state.version, demo: true, demoLabel: DEMO_LABEL };
   },
@@ -1061,7 +1061,7 @@ function statusWord(s) {
   return { idle: 'No operation yet', 'listing-ready': 'Listing ready',
     'safety-refused': 'Safety gate refused', 'offers-recorded': 'Offers recorded',
     'awaiting-approval': 'Awaiting your approval', 'recovery-needed': 'Rescue Recovery needed',
-    dispatched: 'Dispatched (demo)', completed: 'Completed (demo acknowledgement)' }[s] || s;
+    dispatched: 'Dispatched (simulation)', completed: 'Completed (simulation acknowledgement)' }[s] || s;
 }
 function batchName(id) {
   const b = state.batches.find((x) => batchIdOf(x) === String(id));
@@ -1103,7 +1103,7 @@ function renderPeerCards() {
       <p class="eyebrow">${esc(p.role || 'Peer site')}</p>
       <h3>${esc(p.name || p.id)}</h3>
       <p class="small muted">Independent site, own origin, own agent network
-        <code>${esc(p.networkName || '')}</code>. Synthetic demo data.</p>
+        <code>${esc(p.networkName || '')}</code>. Simulated data.</p>
       <p><code>${esc(p.networkUrl || '')}</code></p>
       <p class="controls">
         <a class="btn secondary" href="${dashboardUrl(p)}">Open dashboard</a>
@@ -1139,7 +1139,7 @@ function renderBatches() {
            <ul class="tight small">${verdict.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`}
     </article>`;
   }).join('')}</div>`
-    : '<p class="muted">No batches yet. Start the Evening Harvest demo or create a listing in the restaurant portal.</p>';
+    : '<p class="muted">No batches yet. Start the Evening Harvest simulation or create a listing in the restaurant portal.</p>';
   if ($('batch-list')) $('batch-list').innerHTML = html;
   if ($('inventory')) $('inventory').innerHTML = html;
   const safetyEl = $('safety-list');
@@ -1176,7 +1176,7 @@ function renderOffers() {
   if (t) {
     const o = state.transportOffer;
     t.innerHTML = o ? `<article class="card offer-card ${o.status === 'invalidated' ? 'invalidated' : ''}">
-      <p class="eyebrow">SwiftSeva Riders — Volunteer Transport (demo)</p>
+      <p class="eyebrow">SwiftSeva Riders — Volunteer Transport (simulation)</p>
       <h3>${o.volunteerId ? esc(o.volunteerName || o.volunteerId) : 'No eligible transport'}</h3>
       <p class="small">${esc(o.summary || '')}</p>
       ${o.rejections?.length ? `<h4>Not eligible, with reasons</h4><ul class="tight">${o.rejections.map((r) =>
@@ -1248,7 +1248,7 @@ function renderPlan() {
     approval.innerHTML = plan
       ? `<p>Plan v${plan.version} is <strong>${esc(plan.status)}</strong>. Dispatch needs every check
          below to pass, reservation/assignment references from the peer sites — or the explicitly
-         labelled demo override — and your confirmation in the dialog.</p>`
+         labelled simulation override — and your confirmation in the dialog.</p>`
       : '<p class="muted">Nothing awaiting approval yet.</p>';
   }
   const partialNotice = $('partial-plan-notice');
@@ -1268,8 +1268,8 @@ function renderPlan() {
   if (reveal) {
     const dispatched = state.status === 'dispatched' || state.status === 'completed';
     reveal.innerHTML = dispatched ? `<div class="notice good">
-      <strong>${state.dispatch?.partial ? 'Partial dispatch (demo) — allocated portion only.'
-        : 'Dispatched (demo).'}</strong>
+      <strong>${state.dispatch?.partial ? 'Partial dispatch (simulation) — allocated portion only.'
+        : 'Dispatched (simulation).'}</strong>
       ${state.dispatch?.partial ? `<br>${state.dispatch.totalAllocated} of ${state.dispatch.totalMeals}
         meals dispatched; ${state.dispatch.unmetQuantity} unmet meals were acknowledged and are
         not claimed allocated or delivered.` : ''}
@@ -1277,7 +1277,7 @@ function renderPlan() {
       ${privateDetails.exactAddress ? `<br>Exact pickup address (this page only, never sent to agents): ${esc(privateDetails.exactAddress)}` : ''}
       ${privateDetails.phone ? `<br>Contact phone (this page only): ${esc(privateDetails.phone)}` : ''}
       <br><span class="small">In a real deployment these would reach the assigned rider through
-      their own channel; this demo keeps them on your page.</span></div>` : '';
+      their own channel; this simulation keeps them on your page.</span></div>` : '';
   }
   const mapEl = $('route-map');
   if (mapEl) {
@@ -1292,7 +1292,7 @@ function renderAudit() {
   if (el) {
     el.innerHTML = state.audit.length ? [...state.audit].slice(-30).reverse().map((e) =>
       `<li><time datetime="${esc(e.at)}">${esc(new Date(e.at).toLocaleTimeString())}</time>
-       <span><strong>${esc(e.type)}</strong> · ${esc(e.actor)} — ${esc(e.summary)}</span></li>`).join('')
+       <span><strong>${esc(e.type === 'demo-started' ? 'simulation started' : e.type)}</strong> · ${esc(e.actor)} — ${esc(e.summary)}</span></li>`).join('')
       : '<li class="muted">No audit events yet.</li>';
   }
 }
@@ -1339,17 +1339,17 @@ function renderDrill() {
 
 function renderAll() {
   if (typeof document === 'undefined') return;
-  document.querySelectorAll('[data-demo-label]').forEach((el) => { el.textContent = DEMO_LABEL; });
+  document.querySelectorAll('[data-demo-label]').forEach((el) => { el.textContent = "Simulated data"; });
   if ($('op-status')) $('op-status').textContent = statusWord(state.status);
   if ($('op-version')) $('op-version').textContent =
-    `State v${state.version}${state.plan ? ` · plan v${state.plan.version}` : ''} · ${DEMO_LABEL}`;
+    `State v${state.version}${state.plan ? ` · plan v${state.plan.version}` : ''} · Simulated data`;
   if ($('qty-total')) $('qty-total').textContent = totalMeals();
   const coverage = kitchenCoverage();
   if ($('qty-allocated')) $('qty-allocated').textContent = coverage.allocated;
   if ($('qty-unmet')) $('qty-unmet').textContent = coverage.unmet;
   renderDrill();
   if ($('home-status')) $('home-status').textContent =
-    `Current operation: ${statusWord(state.status)} · ${totalMeals()} meals listed · ${DEMO_LABEL}.`;
+    `Current operation: ${statusWord(state.status)} · ${totalMeals()} meals listed · Simulated data.`;
   const pauseBtn = $('pause-countdown');
   if (pauseBtn) pauseBtn.textContent = state.countdown.paused ? 'Resume countdown' : 'Pause countdown';
   const ack = $('ack-unmet');
@@ -1368,7 +1368,7 @@ function expiredPreset() {
   try { batches = eveningHarvestBatches(now).map((b, i) => normalizeBatch(b, i)); }
   catch { batches = []; }
   if (!batches.length) {
-    batches = [normalizeBatch({ batchId: 'BX', foodName: 'Expired demo batch', quantityMeals: 10,
+    batches = [normalizeBatch({ batchId: 'BX', foodName: 'Expired simulation batch', quantityMeals: 10,
       allergens: ['unknown'], vegetarian: true, category: 'cooked-meals', packagingSealed: false,
       storageRequired: 'unknown' }, 0)];
   }
@@ -1436,7 +1436,7 @@ function bind() {
     }
   });
   on('start-demo', 'click', () => showResult($('command-result'), page.startDemo(),
-    'Operation Evening Harvest is live: plan v1 awaiting approval (simulation labelled).'));
+    'Operation Evening Harvest is live: plan v1 awaiting approval (simulation).'));
   on('simulate-offers', 'click', () => showResult($('command-result'), page.simulateOffers({
     includeSecondWindow: $('toggle-second-window')?.checked === true,
     betaWithdrawn: $('toggle-beta-withdrawn')?.checked === true,
@@ -1539,10 +1539,10 @@ function bind() {
     if (r.ok) {
       $('dispatch-dialog')?.close?.();
       showResult($('command-result'), r, r.partial
-        ? `Partial dispatch (demo): ${r.totalAllocated} allocated meals dispatched; ` +
+        ? `Partial dispatch (simulation): ${r.totalAllocated} allocated meals dispatched; ` +
           `${r.unmetQuantity} unmet meals are not dispatched or claimed delivered. ` +
           'The pickup code is shown on this page only, never in the audit trail.'
-        : 'Dispatched (demo). The pickup code is shown on this page only, never in the audit trail.');
+        : 'Dispatched (simulation). The pickup code is shown on this page only, never in the audit trail.');
     } else if ($('dispatch-dialog-error')) {
       $('dispatch-dialog-error').innerHTML =
         `<div class="notice bad" role="alert">${esc(r.reason)}</div>`;
@@ -1554,7 +1554,7 @@ function bind() {
     const r = page.markDeliveryCompleted({ expectedVersion: state.version, idempotencyKey: deliveryKey });
     if (r.ok) deliveryKey = null;
     showResult($('command-result'), r,
-      'Marked completed — demo acknowledgement only, not a real delivery claim.');
+      'Marked completed — simulation acknowledgement only, not a real delivery claim.');
   });
 
   // Restaurant portal
@@ -1604,7 +1604,7 @@ function bind() {
     });
   });
 
-  // Prefill private form + sensible demo times (page only).
+  // Prefill private form + sensible simulation times (page only).
   if ($('f-exact-address')) $('f-exact-address').value = privateDetails.exactAddress;
   if ($('f-phone')) $('f-phone').value = privateDetails.phone;
   const local = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -1623,7 +1623,7 @@ function bind() {
     const names = (Array.isArray(BATCH_CATALOG) ? BATCH_CATALOG : Object.values(BATCH_CATALOG))
       .map((c) => c?.foodName || c?.name).filter(Boolean);
     if (names.length) $('catalog-note').textContent =
-      `Demo catalog examples: ${names.join(', ')}. Synthetic data only.`;
+      `Sample catalog examples: ${names.join(', ')}. Synthetic data only.`;
   }
 }
 

@@ -1,5 +1,5 @@
 // RescueMesh route map: custom SVG over demo/public-area coordinates.
-// Tries OSRM for calculated route geometry (demo coordinates only, 4s timeout);
+// Tries OSRM for calculated route geometry (sample coordinates only, 4s timeout);
 // falls back to straight legs labelled as estimates. Never claims GPS or live
 // tracking: a calculated route is geometry, progress animation is simulated.
 import { PICKUP, NGO_ALPHA, NGO_BETA, VOLUNTEERS } from './demo-data.js';
@@ -26,12 +26,12 @@ function esc(s) {
 }
 
 function stopsFor(plan, state) {
-  const pickup = { id: 'pickup', label: PICKUP?.name || 'Pickup', sub: PICKUP?.area || 'Pickup area (demo)',
+  const pickup = { id: 'pickup', label: PICKUP?.name || 'Pickup', sub: PICKUP?.area || 'Pickup area (simulated)',
     coord: coordOf(PICKUP), kind: 'pickup' };
   const alpha = { id: NGO_ALPHA?.id || 'ngo-alpha', label: NGO_ALPHA?.name || 'Seva Kitchen',
-    sub: 'NGO Alpha (demo)', coord: coordOf(NGO_ALPHA), kind: 'ngo' };
+    sub: 'NGO Alpha (simulated)', coord: coordOf(NGO_ALPHA), kind: 'ngo' };
   const beta = { id: NGO_BETA?.id || 'ngo-beta', label: NGO_BETA?.name || 'Hope Tiffin Trust',
-    sub: 'NGO Beta (demo)', coord: coordOf(NGO_BETA), kind: 'ngo' };
+    sub: 'NGO Beta (simulated)', coord: coordOf(NGO_BETA), kind: 'ngo' };
   const all = [pickup, alpha, beta];
   const lines = plan?.lines || [];
   if (!lines.length) return { stops: all, planned: false };
@@ -78,7 +78,7 @@ function draw(el, { stops, planned, volunteer, status, route }) {
   const pts = stops.filter((s) => s.coord);
   if (volunteer?.coord) pts.push({ coord: volunteer.coord });
   if (!pts.length) {
-    el.innerHTML = '<p class="muted">Map unavailable: demo coordinates are missing. ' +
+    el.innerHTML = '<p class="muted">Map unavailable: sample coordinates are missing. ' +
       'The allocation above is unaffected.</p>';
     return;
   }
@@ -124,17 +124,17 @@ function draw(el, { stops, planned, volunteer, status, route }) {
     <g>
       <circle cx="${X(volunteer.coord.lng)}" cy="${Y(volunteer.coord.lat)}" r="11" fill="#D9A05B" stroke="#96512E" stroke-width="2"/>
       <text class="map-label" x="${X(volunteer.coord.lng)}" y="${Y(volunteer.coord.lat) - 18}" text-anchor="middle">${esc(volunteer.name)}</text>
-      <text class="map-sub" x="${X(volunteer.coord.lng)}" y="${Y(volunteer.coord.lat) + 28}" text-anchor="middle">volunteer start (demo)</text>
+      <text class="map-sub" x="${X(volunteer.coord.lng)}" y="${Y(volunteer.coord.lat) + 28}" text-anchor="middle">volunteer start (simulated)</text>
     </g>` : '';
 
   const routeNote = route
-    ? `Calculated route via OSRM from demo coordinates: about ${route.distanceKm.toFixed(1)} km, ` +
+    ? `Calculated route via OSRM from sample coordinates: about ${route.distanceKm.toFixed(1)} km, ` +
       `${Math.round(route.durationMin)} min driving. This is route geometry, not live GPS tracking.`
     : 'Estimated route — routing unavailable (offline, timed out, or blocked). ' +
-      'Straight legs between demo coordinates; distances and times are estimates only.';
+      'Straight legs between sample coordinates; distances and times are estimates only.';
   const progressNote = dispatched
-    ? ' Animated dashes show simulated progress for the demo, not a rider\u2019s real position.' : '';
-  const planNote = planned ? '' : ' No allocation yet — showing the demo pickup and both kitchens.';
+    ? ' Animated dashes show simulated progress for this simulation, not a rider\u2019s real position.' : '';
+  const planNote = planned ? '' : ' No allocation yet — showing the sample pickup and both kitchens.';
 
   el.innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" role="img"
@@ -157,7 +157,7 @@ export async function renderMap(el, plan, state) {
     // Immediate labelled-estimate paint, then upgrade if OSRM answers.
     draw(el, { stops, planned, volunteer, status, route: null });
     const note = el.querySelector('[data-map-note]');
-    if (note) note.textContent = 'Calculating route from demo coordinates… ' + note.textContent;
+    if (note) note.textContent = 'Calculating route from sample coordinates… ' + note.textContent;
     const coords = stops.filter((s) => s.coord).map((s) => s.coord);
     if (coords.length > 1 && typeof fetch === 'function') {
       const route = await fetchOsrmRoute(coords);

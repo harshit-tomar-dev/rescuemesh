@@ -486,7 +486,7 @@ export function evaluateCapacityOffer(profileInput, requestInput, now = new Date
     : "";
   const summary =
     `Offer ${offerId}: ${ngoName} offers ${offeredText}${rejectedText}; ` +
-    `expires ${expiresAt}. Synthetic demo data.`;
+    `expires ${expiresAt}. Synthetic data.`;
 
   return {
     ok: true,
@@ -586,9 +586,9 @@ export function evaluateTransportOffer(volunteersInput, requestInput, now = new 
   const summary = chosen
     ? `Offer ${offerId}: ${chosen.volunteer.firstName} (${chosen.volunteer.vehicleType}, ` +
       `capacity ${chosen.volunteer.capacityMeals}, ETA ${chosen.volunteer.etaMinutes} min) ` +
-      `can carry ${meals} meals; expires ${expiresAt}. Synthetic demo data.`
+      `can carry ${meals} meals; expires ${expiresAt}. Synthetic data.`
     : `Offer ${offerId}: no eligible volunteer can carry ${Number.isInteger(meals) ? meals : "?"} meals` +
-      `${needsInsulated ? " with an insulated box" : ""}. Synthetic demo data.`;
+      `${needsInsulated ? " with an insulated box" : ""}. Synthetic data.`;
 
   return {
     ok: chosen !== null,
@@ -1028,7 +1028,7 @@ export function validateRecordedOffer(input, batchesInput, now = new Date()) {
       summary:
         `Recorded offer ${offer.offerId} from ${profile.name}: ${offeredText}; ` +
         `expires ${expiresAt.toISOString()}. Agent-reported, unverified until reservation confirms. ` +
-        "Synthetic demo data.",
+        "Synthetic data.",
     },
   };
 }

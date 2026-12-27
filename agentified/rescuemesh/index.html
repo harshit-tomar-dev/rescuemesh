@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5C4033">
+<meta name="theme-color" content="#143755">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235C4033'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D9A05B'/%3E%3C/svg%3E">
 <title>RescueMesh — Good food deserves another destination</title>
-<meta name="description" content="RescueMesh coordinates surplus food rescue across independent agent websites: a restaurant, two NGO kitchens and volunteer transport, each publishing its own agent network. Synthetic demo data.">
-<style>html{background:#F7F1E8}body{background:#F7F1E8}</style>
+<meta name="description" content="RescueMesh coordinates surplus food rescue across independent agent websites: a restaurant, two NGO kitchens and volunteer transport, each publishing its own agent network. Simulated data.">
+<style>html{background:#F3F7FB}body{background:#F3F7FB}</style>
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="RescueMesh home">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#D9A05B" stroke-width="2.5"/><circle cx="17" cy="10" r="3.4" fill="#F7F1E8"/><circle cx="9" cy="22" r="3.4" fill="#EFE3D3"/><circle cx="25" cy="22" r="3.4" fill="#EFE3D3"/><path d="M17 13.5 10.5 19M17 13.5l6.5 5.5M12.5 22h9" stroke="#F7F1E8" stroke-width="1.8"/></svg>
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#55E3C3" stroke-width="2.5"/><circle cx="17" cy="10" r="3.4" fill="#F3F7FB"/><circle cx="9" cy="22" r="3.4" fill="#E4F2F6"/><circle cx="25" cy="22" r="3.4" fill="#E4F2F6"/><path d="M17 13.5 10.5 19M17 13.5l6.5 5.5M12.5 22h9" stroke="#F3F7FB" stroke-width="1.8"/></svg>
       <span>RescueMesh<small>Open agentic food rescue</small></span>
     </a>
     <nav class="main-nav" aria-label="Main">
@@ -42,33 +42,33 @@
   <div class="wrap home-hero">
     <div class="hero-blob" aria-hidden="true"></div>
     <div class="hero-copy">
-      <h1 class="hero-title"><span class="line"><span>Good food deserves</span></span><span class="line"><span>another destination.</span></span></h1>
-      <p class="lede">An open network connecting surplus food, community kitchens and volunteer transport through independent cooperating agents.</p>
-      <p class="actions"><button class="btn" id="launch-demo" type="button" data-magnetic>Run the demo rescue</button> <a class="btn secondary" href="restaurant.html" data-magnetic>List surplus food</a></p>
-      <p data-demo-label>Synthetic demo data</p>
+      <h1 class="hero-title"><span class="line"><span>Good food deserves</span></span><span class="line"><span>a second chance.</span></span></h1>
+      <p class="lede">Match surplus meals with kitchens and riders. When a kitchen pulls out, see what changes and review a new plan.</p>
+      <p class="actions"><button class="btn" id="launch-demo" type="button" data-magnetic>Start a rescue</button> <a class="btn secondary" href="restaurant.html" data-magnetic>List surplus food</a></p>
+      <p data-demo-label>Simulated data</p>
       <p class="small" id="home-status" role="status"></p>
       <div id="home-result"></div>
     </div>
     <div class="hero-visual">
       <div id="hero-scene" aria-hidden="true"></div>
       <svg class="hero-pathways" viewBox="0 0 520 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path id="hero-route-a" d="M30 60 C 170 10, 340 30, 492 96" stroke="#C99A4A"/>
-        <path id="hero-route-b" d="M16 330 C 160 400, 350 392, 500 300" stroke="#C08A7E"/>
+        <path id="hero-route-a" d="M30 60 C 170 10, 340 30, 492 96" stroke="#00847C"/>
+        <path id="hero-route-b" d="M16 330 C 160 400, 350 392, 500 300" stroke="#9470CF"/>
         <path id="hero-route-c" d="M60 400 C 90 260, 60 150, 30 60" stroke="#245C7A"/>
-        <circle class="meal-dot" cx="30" cy="60" r="6" fill="#C99A4A"><animateMotion dur="7s" repeatCount="indefinite" begin="indefinite"><mpath href="#hero-route-a"/></animateMotion></circle>
-        <circle class="meal-dot" cx="16" cy="330" r="5" fill="#5C4033"><animateMotion dur="9.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#hero-route-b"/></animateMotion></circle>
+        <circle class="meal-dot" cx="30" cy="60" r="6" fill="#00847C"><animateMotion dur="7s" repeatCount="indefinite" begin="indefinite"><mpath href="#hero-route-a"/></animateMotion></circle>
+        <circle class="meal-dot" cx="16" cy="330" r="5" fill="#143755"><animateMotion dur="9.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#hero-route-b"/></animateMotion></circle>
         <circle class="meal-dot" cx="60" cy="400" r="5" fill="#245C7A"><animateMotion dur="8s" repeatCount="indefinite" begin="indefinite"><mpath href="#hero-route-c"/></animateMotion></circle>
       </svg>
       <span class="float-chip c1" aria-hidden="true">25 meals → Seva Kitchen</span>
       <span class="float-chip c2" aria-hidden="true">10 dairy-free → Hope Tiffin</span>
       <span class="float-chip c3" aria-hidden="true">5 sesame → Hope Tiffin</span>
       <p class="visually-hidden">Decorative animation: four participants — the restaurant, Seva Kitchen, Hope Tiffin and SwiftSeva Riders — connected by routes carrying the 25, 10 and 5 meal batches. The ledger beside this text lists the same batches.</p>
-    <div class="ledger hero-ledger" data-parallax="0.03"><p><b>Evening Harvest: each square is one demo meal</b></p><div class="cells big" aria-hidden="true"><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i><i style="--c:#C99A4A"></i></div><p><b class="key" style="background:#C99A4A"></b>B1, 25 meals, contains milk and wheat → Seva Kitchen</p><div class="cells big" aria-hidden="true"><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i><i style="--c:#5C4033"></i></div><p><b class="key" style="background:#5C4033"></b>B2, 10 meals, dairy-free → Hope Tiffin</p><div class="cells big" aria-hidden="true"><i style="--c:#C08A7E"></i><i style="--c:#C08A7E"></i><i style="--c:#C08A7E"></i><i style="--c:#C08A7E"></i><i style="--c:#C08A7E"></i></div><p><b class="key" style="background:#C08A7E"></b>B3, 5 meals, sesame → Hope Tiffin</p></div>
+    <div class="ledger hero-ledger" data-parallax="0.03"><p><b>Evening Harvest: one square per meal</b></p><div class="cells big" aria-hidden="true"><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i><i style="--c:#00847C"></i></div><p><b class="key" style="background:#00847C"></b>B1, 25 meals, contains milk and wheat → Seva Kitchen</p><div class="cells big" aria-hidden="true"><i style="--c:#143755"></i><i style="--c:#143755"></i><i style="--c:#143755"></i><i style="--c:#143755"></i><i style="--c:#143755"></i><i style="--c:#143755"></i><i style="--c:#143755"></i><i style="--c:#143755"></i><i style="--c:#143755"></i><i style="--c:#143755"></i></div><p><b class="key" style="background:#143755"></b>B2, 10 meals, dairy-free → Hope Tiffin</p><div class="cells big" aria-hidden="true"><i style="--c:#9470CF"></i><i style="--c:#9470CF"></i><i style="--c:#9470CF"></i><i style="--c:#9470CF"></i><i style="--c:#9470CF"></i></div><p><b class="key" style="background:#9470CF"></b>B3, 5 meals, sesame → Hope Tiffin</p></div>
     </div>
   </div>
-  <div class="wrap roles"><article class="role" style="border-top-color:#C99A4A"><h2>Restaurant</h2><p>Lists surplus food and declares what is in it.</p></article><article class="role" style="border-top-color:#5C4033"><h2>Seva Kitchen</h2><p>Receives up to 40 meals in two windows.</p></article><article class="role" style="border-top-color:#C08A7E"><h2>Hope Tiffin</h2><p>Dairy-free kitchen with room for 15.</p></article><article class="role" style="border-top-color:#245C7A"><h2>SwiftSeva Riders</h2><p>Offers a volunteer with an insulated box.</p></article></div>
+  <div class="wrap roles"><article class="role" style="border-top-color:#00847C"><h2>Restaurant</h2><p>Lists surplus food and declares what is in it.</p></article><article class="role" style="border-top-color:#143755"><h2>Seva Kitchen</h2><p>Receives up to 40 meals in two windows.</p></article><article class="role" style="border-top-color:#9470CF"><h2>Hope Tiffin</h2><p>Dairy-free kitchen with room for 15.</p></article><article class="role" style="border-top-color:#245C7A"><h2>SwiftSeva Riders</h2><p>Offers a volunteer with an insulated box.</p></article></div>
 
-  <svg class="wave-divider" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 34 C 240 4, 480 58, 720 32 C 960 6, 1200 54, 1440 26 L1440 56 L0 56 Z" fill="#EFE3D3"/></svg>
+  <svg class="wave-divider" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 34 C 240 4, 480 58, 720 32 C 960 6, 1200 54, 1440 26 L1440 56 L0 56 Z" fill="#E4F2F6"/></svg>
 
   <section class="block wrap" aria-labelledby="journey-heading">
     <p class="eyebrow">One rescue, four moves</p>
@@ -76,7 +76,7 @@
     <div class="journey" data-story data-active-step="1">
       <div class="journey-visual">
         <h3>Evening Harvest route</h3>
-        <p>40 demo meals travel from one restaurant to two kitchens, carried by a volunteer rider.</p>
+        <p>40 meals travel from one restaurant to two kitchens, carried by a volunteer rider.</p>
         <svg class="journey-svg" viewBox="0 0 420 300" aria-hidden="true" focusable="false" data-draw-path>
           <path class="route" d="M52 66 C 150 20, 270 44, 366 92 C 300 150, 300 196, 362 240"/>
           <path class="route-draw" pathLength="1" d="M52 66 C 150 20, 270 44, 366 92 C 300 150, 300 196, 362 240"/>
@@ -85,7 +85,7 @@
           <circle class="node n3" cx="318" cy="172" r="13"/><text x="262" y="162">Allocate</text>
           <circle class="node n4" cx="362" cy="240" r="13"/><text x="300" y="272">Recover</text>
         </svg>
-        <p class="small"><span data-demo-label>Synthetic demo data</span> — the same 25 + 10 + 5 batches as the ledger above.</p>
+        <p class="small"><span data-demo-label>Simulated data</span> — the same 25 + 10 + 5 batches as the ledger above.</p>
       </div>
       <div class="journey-steps">
         <article class="journey-step is-active" data-story-step="1"><p class="step-num">1 · List</p>
@@ -125,7 +125,7 @@
 
   <section class="block wrap" aria-labelledby="metrics-heading">
     <p class="eyebrow">Honest numbers</p>
-    <h2 id="metrics-heading">Demo metrics, labelled as demo</h2>
+    <h2 id="metrics-heading">Simulation results</h2>
     <div class="grid cols4">
       <article class="card"><p class="metric" data-count="40">40</p><p>vegetarian meals in the seeded
         Evening Harvest scenario (25 + 10 + 5 across three batches).</p></article>
@@ -134,14 +134,10 @@
       <article class="card"><p class="metric">25 + 15</p><p>the plan v1 split — Alpha takes
         the standard batch, Beta the dairy-free batches it can safely accept.</p></article>
       <article class="card"><p class="metric">0</p><p>real donations, deliveries or GPS
-        tracks claimed. Every organisation and person here is synthetic demo data.</p></article>
+        tracks claimed. Every organisation and person here is simulated data.</p></article>
     </div>
-    <div class="notice"><strong>Data-flow disclosure.</strong> This page works fully without
-    an API key using a labelled deterministic simulation. If you use the assistant, your
-    messages and the page data it reads go to the LLM provider <em>you</em> choose in its
-    settings; your key stays in your browser and is sent only to that provider, never to
-    peer sites. Exact pickup address and phone are page-only fields that never enter agent
-    context. Map routes, when shown, send only demo/public-area coordinates to the OSRM
+    <div class="notice"><strong>Data-flow disclosure.</strong> The guide runs in your browser. Open questions may send recent messages and meal counts to a hosted model. The optional developer agent shares page context with its configured provider. Exact pickup address and phone are page-only fields that never enter agent
+    context. Map routes, when shown, send only simulation/public-area coordinates to the OSRM
     routing service, with a labelled estimate fallback offline.</div>
   </section>
 
@@ -149,15 +145,15 @@
   <section class="block wrap" aria-labelledby="ai-heading">
     <div class="ai-assist" data-reveal>
       <p class="eyebrow">AI assistance</p>
-      <h2 id="ai-heading">RescueMesh AI — automatic, no API key needed</h2>
-      <p>Open <strong>Ask the Rescue Agent</strong> for instant plan details. Choose Enable local AI for private generation after a 429 MB model download.</p>
+      <h2 id="ai-heading">Ask about your rescue</h2>
+      <p>Open <strong>Ask RescueMesh</strong> for instant plan details. Choose a suggested question or type your own. No sign-in needed.</p>
       <div class="grid cols2">
-        <article class="card"><h3>Ask anything, instantly</h3>
+        <article class="card"><h3>Understand each decision</h3>
           <p>“Why was the milk batch rejected?” “What if Hope withdraws?” “How does dispatch
-          approval work?” Answers are specialised in RescueMesh; synthetic demo data is labelled,
+          approval work?” Answers are specialised in RescueMesh; simulated data is labelled,
           and safety/allocation remain deterministic code, never a model’s guess.</p></article>
-        <article class="card"><h3>Try the no-key demo</h3>
-          <p>The full Evening Harvest demo — 40 meals allocated 25 + 15, milk batch B1 rejected
+        <article class="card"><h3>Explore the rescue workflow</h3>
+          <p>The full Evening Harvest simulation — 40 meals allocated 25 + 15, milk batch B1 rejected
           for dairy-free safety, Rescue Recovery replanning and fresh human approval — runs in
           your browser with no key and no sign-in.</p></article>
       </div>
@@ -168,8 +164,8 @@
         <button class="prompt-chip" type="button" data-prompt="Explain why the milk-containing batch cannot go to Hope Tiffin Trust, and what would make a batch unsafe to allocate at all.">“Why was the milk batch rejected?”</button>
       </div>
       <p class="controls"><a class="btn accent" href="command.html#assistant">Open RescueMesh AI</a>
-      <a class="btn secondary" href="command.html">Try the 60-second demo</a></p>
-      <details class="advanced-note"><summary>Advanced: Open Agentic Web agent (bring your own key)</summary>
+      <a class="btn secondary" href="command.html">Try the 60-second simulation</a></p>
+      <details class="advanced-note"><summary>Developer tools · Open Agentic Web</summary>
       <p class="small muted">For judges/developers, the official runtime agent can discover and call
       peer sites with your own provider key and your consent, inside the panel under Advanced.
       Everyday visitors never need this.</p>
@@ -182,7 +178,7 @@
     <h2 id="peers-heading">Kitchen and rider dashboards</h2>
     <p>Manage both kitchens and volunteer transport here in RescueMesh. Team records and simulated offers are separate.</p>
     <div class="grid cols3" id="peer-cards">
-      <p class="muted">Loading peer sites… (If this stays, JavaScript or the shared demo
+      <p class="muted">Loading peer sites… (If this stays, JavaScript or the shared simulation
       data module could not load; the pages still describe the operation.)</p>
     </div>
   </section>
@@ -216,7 +212,7 @@
       <a href="rescuemesh_coordinator.network.json">network definition</a>
       <a href="links.json">peer links</a>
       <a href="network.html">network explorer</a>
-      <a href="command.html">60-second demo</a>
+      <a href="command.html">60-second simulation</a>
     </div>
   </section>
 </main>
@@ -226,7 +222,7 @@
     <div>
       <h3>RescueMesh</h3>
       <p>Good food deserves another destination.</p>
-      <p class="small"><span data-demo-label>Synthetic demo data</span>. RescueMesh does not
+      <p class="small"><span data-demo-label>Simulated data</span>. RescueMesh does not
       certify real food safety; a real deployment needs partner food-safety processes.
       Peer networks run in the visitor's browser after consent.</p>
     </div>
@@ -251,7 +247,7 @@
   </div>
 </footer>
 <p id="announcer" class="small" role="status" aria-live="polite" style="position:absolute;left:-999px"></p>
-<a class="ai-fab" href="command.html#assistant"><span class="ai-dot" aria-hidden="true"></span>Ask the Rescue Agent</a>
+<a class="ai-fab" href="command.html#assistant"><span class="ai-dot" aria-hidden="true"></span>Ask RescueMesh</a>
 <script defer src="analytics.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5C4033">
+<meta name="theme-color" content="#143755">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235C4033'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D9A05B'/%3E%3C/svg%3E">
-  <meta name="description" content="SwiftSeva Riders (Volunteer Transport) publishes tonight's volunteer rider roster for the RescueMesh surplus food network. Synthetic demo data.">
+  <meta name="description" content="SwiftSeva Riders (Volunteer Transport) publishes tonight's volunteer rider roster for the RescueMesh surplus food network. Simulated data.">
   <title>SwiftSeva Riders — Volunteer Transport · RescueMesh partner</title>
-  <style>html{background:#F7F1E8}body{background:#F7F1E8}</style>
+  <style>html{background:#F3F7FB}body{background:#F3F7FB}</style>
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@
         <a href="#assistant">Assistant</a>
         <a data-main-link href="/">RescueMesh main</a>
       </nav>
-      <span class="demo-pill" id="demo-label">Demo data</span>
+      <span class="demo-pill" id="demo-label">simulation data</span>
     </div>
   </header>
 
@@ -44,8 +44,8 @@
           <p class="hero-lede" data-reveal>Our volunteers collect safe surplus and carry it to community
             kitchens. Check tonight's roster here — our agent answers RescueMesh directly from
             this board, with your permission.</p>
-          <p class="hero-note" data-reveal><span id="demo-label-2">Demo data</span>: riders, availability and
-            assignments are synthetic demonstration data, held as per-browser demo state on this
+          <p class="hero-note" data-reveal><span id="demo-label-2">simulation data</span>: riders, availability and
+            assignments are synthetic demonstration data, held as per-browser simulation state on this
             site's origin. No real rider is dispatched, and there is no live GPS tracking.</p>
           <div class="button-row" data-reveal>
             <a class="button button-accent" href="#evaluate">Check tonight's transport</a>
@@ -64,7 +64,7 @@
             <div><dt>Roster</dt><dd id="roster-count">4 riders</dd></div>
             <div><dt>Assignments</dt><dd id="assignment-count">0 active</dd></div>
             <div><dt>Insulated boxes</dt><dd>For hot food</dd></div>
-            <div><dt>Area</dt><dd>Bengaluru (demo)</dd></div>
+            <div><dt>Area</dt><dd>Bengaluru (simulation)</dd></div>
           </dl>
         </div>
       </div>
@@ -73,16 +73,16 @@
     <div class="wrap">
       <section class="block" id="roster" aria-labelledby="roster-title">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Volunteer portal · demo controls</p>
+          <p class="eyebrow">Volunteer portal · simulation controls</p>
           <h2 id="roster-title">Tonight's rider roster</h2>
           <p>First names, vehicle, meal capacity, insulation and availability are the public facts
             other sites may read — never phone numbers. Toggling availability changes this site's
-            own demo state (volunteer-unavailability failure injection), so the next RescueMesh
+            own simulation state (volunteer-unavailability failure injection), so the next RescueMesh
             ask sees it too. Sana is tonight's backup rider.</p>
         </div>
         <ul class="roster grid-2" id="roster-list"></ul>
         <div class="button-row">
-          <button class="button button-ghost" type="button" id="reset-btn">Reset demo state</button>
+          <button class="button button-ghost" type="button" id="reset-btn">Reset simulation state</button>
         </div>
       </section>
 
@@ -157,7 +157,7 @@
             <div class="result" id="assign-result" role="status" aria-live="polite" tabindex="-1"></div>
           </form>
           <div class="panel" data-reveal>
-            <h3>Active demo assignments</h3>
+            <h3>Active simulation assignments</h3>
             <ul class="reservation-list" id="assignments-list"></ul>
             <p class="panel-note">References only — no visitor names are stored or shown.</p>
           </div>
@@ -179,7 +179,7 @@
           <article class="card" data-reveal><h3>Confirmation here</h3>
             <p>A rider is assigned only after explicit confirmation on this site.</p></article>
           <article class="card" data-reveal><h3>Honest limits</h3>
-            <p>ETA figures are demo estimates. There is no live GPS, and no real dispatch happens here.</p></article>
+            <p>ETA figures are simulation estimates. There is no live GPS, and no real dispatch happens here.</p></article>
         </div>
       </section>
 
@@ -221,7 +221,7 @@
     <div class="wrap">
       <p><strong>SwiftSeva Riders</strong> — Volunteer Transport, an independent RescueMesh
         partner site. Good food deserves another destination.</p>
-      <p>Synthetic demo data only; no real rider is dispatched from this page.
+      <p>Simulated data only; no real rider is dispatched from this page.
         <a data-main-link href="/">Back to RescueMesh main</a></p>
     </div>
   </footer>
@@ -230,8 +230,8 @@
     <form method="dialog">
       <p class="eyebrow">Confirm assignment</p>
       <h2 id="confirm-title">Assign this rider?</h2>
-      <p class="confirm-warning">Confirming assigns this demo rider and removes them from
-        tonight's available roster in this browser's demo state.</p>
+      <p class="confirm-warning">Confirming assigns this simulation rider and removes them from
+        tonight's available roster in this browser's simulation state.</p>
       <dl class="confirm-details" id="confirm-details"></dl>
       <div class="dialog-actions">
         <button class="button button-ghost" id="cancel-assign-button" value="cancel" formnovalidate>Not yet</button>

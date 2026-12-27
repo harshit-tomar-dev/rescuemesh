@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5C4033">
+<meta name="theme-color" content="#143755">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235C4033'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D9A05B'/%3E%3C/svg%3E">
-  <meta name="description" content="Seva Kitchen (NGO Alpha) publishes tonight's receiving capacity for the RescueMesh surplus food network. Synthetic demo data.">
+  <meta name="description" content="Seva Kitchen (NGO Alpha) publishes tonight's receiving capacity for the RescueMesh surplus food network. Simulated data.">
   <title>Seva Kitchen — NGO Alpha · RescueMesh partner</title>
-  <style>html{background:#F7F1E8}body{background:#F7F1E8}</style>
+  <style>html{background:#F3F7FB}body{background:#F3F7FB}</style>
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +31,7 @@
         <a href="#assistant">Assistant</a>
         <a data-main-link href="/">RescueMesh main</a>
       </nav>
-      <span class="demo-pill" id="demo-label">Demo data</span>
+      <span class="demo-pill" id="demo-label">simulation data</span>
     </div>
   </header>
 
@@ -43,8 +43,8 @@
           <p class="eyebrow" data-reveal>Community kitchen · independent RescueMesh partner site</p>
           <h1 id="hero-title" data-reveal>Room for good food, <em>tonight.</em></h1>
           <p class="hero-lede" data-reveal>We serve dinner to our neighbourhood every evening. Tonight we can take 25 vegetarian meals in our first receiving window — plus 15 more in a recovery window that opens if another kitchen has to withdraw. Check the board; our agent answers RescueMesh from exactly these numbers.</p>
-          <p class="hero-note" data-reveal><span id="demo-label-2">Demo data</span>: this kitchen, its capacity
-            and its reservations are synthetic demonstration data. State is per-browser demo state
+          <p class="hero-note" data-reveal><span id="demo-label-2">simulation data</span>: this kitchen, its capacity
+            and its reservations are synthetic demonstration data. State is per-browser simulation state
             on this site's origin — not a shared real-world ledger, and no real food is accepted.</p>
           <div class="button-row" data-reveal>
             <a class="button button-accent" href="#evaluate">Check tonight's offer</a>
@@ -66,7 +66,7 @@
             <div><dt>Total capacity</dt><dd id="capacity-total">40 meals</dd></div>
             <div><dt>Already reserved</dt><dd id="capacity-reserved">0 meals</dd></div>
             <div><dt>Recovery-window room</dt><dd id="capacity-recovery">15 meals</dd></div>
-            <div><dt>Area</dt><dd>HAL 2nd Stage, Bengaluru (demo)</dd></div>
+            <div><dt>Area</dt><dd>HAL 2nd Stage, Bengaluru (simulation)</dd></div>
           </dl>
         </div>
       </div>
@@ -74,7 +74,7 @@
 
     <div class="wrap">
       <p class="banner banner-withdrawn" id="withdrawn-banner" role="alert" hidden>
-        Seva Kitchen has withdrawn (demo failure injection) and is not accepting food right now.
+        Seva Kitchen has withdrawn (simulation failure injection) and is not accepting food right now.
         Offers and reservations will be refused until the kitchen reopens in the portal below.
       </p>
 
@@ -176,7 +176,7 @@
             <div class="result" id="reserve-result" role="status" aria-live="polite" tabindex="-1"></div>
           </form>
           <div class="panel" data-reveal>
-            <h3>Active demo reservations</h3>
+            <h3>Active simulation reservations</h3>
             <ul class="reservation-list" id="reservations-list"></ul>
             <p class="panel-note">References only — no visitor names are stored or shown.</p>
           </div>
@@ -185,9 +185,9 @@
 
       <section class="block" id="portal" aria-labelledby="portal-title">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Kitchen portal · demo controls</p>
+          <p class="eyebrow">Kitchen portal · simulation controls</p>
           <h2 id="portal-title">Run tonight's board</h2>
-          <p>These controls change this site's own demo state on this origin, so the page, the
+          <p>These controls change this site's own simulation state on this origin, so the page, the
             assistant and RescueMesh's next ask all see the same truth.</p>
         </div>
         <div class="grid-2">
@@ -207,7 +207,7 @@
               </label>
             </div>
             <div class="button-row">
-              <button class="button button-ghost" type="button" id="reset-btn">Reset demo state</button>
+              <button class="button button-ghost" type="button" id="reset-btn">Reset simulation state</button>
               <a class="button" data-main-link href="/">RescueMesh command centre</a>
             </div>
             <p class="panel-note">Reset restores the published seed capacity, clears reservations
@@ -273,7 +273,7 @@
     <div class="wrap">
       <p><strong>Seva Kitchen</strong> — NGO Alpha, an independent RescueMesh partner site.
         Good food deserves another destination.</p>
-      <p>Synthetic demo data only; this site does not accept real food donations.
+      <p>Simulated data only; this site does not accept real food donations.
         <a data-main-link href="/">Back to RescueMesh main</a></p>
     </div>
   </footer>
@@ -283,7 +283,7 @@
       <p class="eyebrow">Confirm reservation</p>
       <h2 id="confirm-title">Reserve this capacity?</h2>
       <p class="confirm-warning">Confirming holds this room for 30 minutes and reduces the
-        capacity shown to everyone else in this browser's demo state.</p>
+        capacity shown to everyone else in this browser's simulation state.</p>
       <dl class="confirm-details" id="confirm-details"></dl>
       <div class="dialog-actions">
         <button class="button button-ghost" id="cancel-reserve-button" value="cancel" formnovalidate>Not yet</button>

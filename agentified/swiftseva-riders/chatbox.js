@@ -30,13 +30,13 @@
     </div>
     <div class="chatbox-body" data-lenis-prevent>
       <p class="chatbox-note">${isMain
-        ? "<strong>Ask RescueMesh AI</strong> — ask anything, no API key or sign-in needed. Synthetic demo data only; safety decisions are deterministic code."
+        ? "<strong>Ask RescueMesh AI</strong> — ask anything, no API key or sign-in needed. Simulation data only; safety decisions are deterministic code."
         : "Instant <strong>Guide</strong> answers here. For realtime AI chat, use <strong>RescueMesh AI</strong> on the main site — no API key needed."}</p>
       <div class="chatbox-hosted"></div>
       <div class="prompt-chips chatbox-chips" role="group" aria-label="Quick prompts"></div>
       <div class="chatbox-guide" aria-live="polite"></div>
       <details class="chatbox-advanced">
-        <summary>Advanced: Open Agentic Web agent (bring your own key)</summary>
+        <summary>Developer tools · Open Agentic Web</summary>
         <p class="small muted">For judges/developers: the official runtime agent can call peer
         sites with your own provider key and your consent. Everyday questions above need no key.</p>
         <button type="button" class="chatbox-gear prompt-chip" aria-label="Open advanced AI model settings"><span aria-hidden="true">⚙</span> AI model settings</button>

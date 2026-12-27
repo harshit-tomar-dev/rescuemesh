@@ -15,11 +15,11 @@
 // their inputs and never mutate these objects.
 
 export const DEMO_LABEL =
-  "Synthetic demo data — not a real organisation, person, or food-safety record";
+  "Synthetic data — not a real organisation, person, or food-safety record";
 
 /** Public pickup area for Operation Evening Harvest (demo coordinates). */
 export const PICKUP = {
-  area: "Indiranagar, Bengaluru (demo)",
+  area: "Indiranagar, Bengaluru",
   coordinates: { lat: 12.9784, lng: 77.6408 },
 };
 
@@ -33,7 +33,7 @@ export const NGO_ALPHA = {
   id: "seva-kitchen-alpha",
   name: "Seva Kitchen",
   role: "NGO Alpha",
-  area: "HAL 2nd Stage, Bengaluru (demo)",
+  area: "HAL 2nd Stage, Bengaluru",
   coordinates: { lat: 12.9719, lng: 77.6412 },
   capacityTotal: 40,
   windows: [
@@ -69,7 +69,7 @@ export const NGO_BETA = {
   id: "hope-tiffin-beta",
   name: "Hope Tiffin Trust",
   role: "NGO Beta",
-  area: "Domlur, Bengaluru (demo)",
+  area: "Domlur, Bengaluru",
   coordinates: { lat: 12.961, lng: 77.6387 },
   capacityTotal: 15,
   windows: [
@@ -100,7 +100,7 @@ export const VOLUNTEERS = [
     vehicleType: "motorbike",
     capacityMeals: 50,
     insulatedBox: true,
-    serviceArea: "Indiranagar, Bengaluru (demo)",
+    serviceArea: "Indiranagar, Bengaluru",
     etaMinutes: 18,
     available: true,
     coordinates: { lat: 12.976, lng: 77.639 },
@@ -112,7 +112,7 @@ export const VOLUNTEERS = [
     vehicleType: "bicycle",
     capacityMeals: 20,
     insulatedBox: true,
-    serviceArea: "Indiranagar, Bengaluru (demo)",
+    serviceArea: "Indiranagar, Bengaluru",
     etaMinutes: 12,
     available: true,
     coordinates: { lat: 12.98, lng: 77.643 },
@@ -124,7 +124,7 @@ export const VOLUNTEERS = [
     vehicleType: "auto-rickshaw",
     capacityMeals: 80,
     insulatedBox: false,
-    serviceArea: "Indiranagar, Bengaluru (demo)",
+    serviceArea: "Indiranagar, Bengaluru",
     etaMinutes: 28,
     available: true,
     coordinates: { lat: 12.973, lng: 77.636 },
@@ -136,7 +136,7 @@ export const VOLUNTEERS = [
     vehicleType: "auto-rickshaw",
     capacityMeals: 40,
     insulatedBox: true,
-    serviceArea: "Indiranagar, Bengaluru (demo)",
+    serviceArea: "Indiranagar, Bengaluru",
     etaMinutes: 22,
     available: false,
     coordinates: { lat: 12.975, lng: 77.645 },
@@ -151,7 +151,7 @@ export const VOLUNTEERS = [
 export const BATCH_CATALOG = [
   {
     batchId: "B1",
-    foodName: "Standard vegetarian thali (demo)",
+    foodName: "Standard vegetarian thali",
     category: "cooked-meals",
     quantityMeals: 25,
     ingredients: ["rice", "lentils", "paneer (milk)", "wheat roti", "seasonal vegetables"],
@@ -161,7 +161,7 @@ export const BATCH_CATALOG = [
   },
   {
     batchId: "B2",
-    foodName: "Dairy-free vegetarian meals (demo)",
+    foodName: "Dairy-free vegetarian meals",
     category: "cooked-meals",
     quantityMeals: 10,
     ingredients: ["rice", "lentils", "seasonal vegetables", "coconut"],
@@ -171,7 +171,7 @@ export const BATCH_CATALOG = [
   },
   {
     batchId: "B3",
-    foodName: "Sesame vegetarian meals (demo)",
+    foodName: "Sesame vegetarian meals",
     category: "cooked-meals",
     quantityMeals: 5,
     ingredients: ["rice", "lentils", "seasonal vegetables", "sesame"],
@@ -209,7 +209,7 @@ export function eveningHarvestBatches(now = new Date()) {
     verifiedSafeUseDeadline,
     safetyVerification: {
       status: "declared",
-      basis: "Synthetic demo record: sealed, hot-held, declared ingredients",
+      basis: "Synthetic record: sealed, hot-held, declared ingredients",
     },
     ingredients: [...entry.ingredients],
     allergens: [...entry.allergens],
@@ -223,7 +223,7 @@ export function eveningHarvestBatches(now = new Date()) {
           at: preparedAt,
           condition: "hot-holding",
           synthetic: true,
-          note: "Synthetic demo record: sealed and hot-held since preparation",
+          note: "Synthetic record: sealed and hot-held since preparation",
         },
       ],
       temperatureRecords: [{ at: at(-15), celsius: 65, synthetic: true }],

@@ -109,7 +109,7 @@ function renderState() {
   const list = document.getElementById('assignments-list');
   if (list) {
     if (!state.assignments.length) {
-      list.replaceChildren(el('li', 'reservation-item', 'No active demo assignments right now.'));
+      list.replaceChildren(el('li', 'reservation-item', 'No active simulated assignments right now.'));
     } else {
       list.replaceChildren(...state.assignments.map((a) => {
         const li = el('li', 'reservation-item');
@@ -254,7 +254,7 @@ function initPage() {
   if (resetBtn) resetBtn.addEventListener('click', () => {
     App.page.resetDemoState();
     renderState(); runEvaluation();
-    showAssignResult({ ok: true, summary: 'Demo state reset to the published roster.' });
+    showAssignResult({ ok: true, summary: 'Simulation state reset to the published roster.' });
   });
   runEvaluation(); // preset Evening Harvest transport evaluation on load
 }

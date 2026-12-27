@@ -11,7 +11,7 @@ const stats = document.querySelector('.qty-row');
 if (controls && stats) controls.append(stats);
 host?.classList.add('board');
 host?.removeAttribute('aria-live');
-const COLOURS = { B1: '#C99A4A', B2: '#5C4033', B3: '#C08A7E' };
+const COLOURS = { B1: '#00847C', B2: '#143755', B3: '#9470CF' };
 const ALPHA = 'seva-kitchen-alpha';
 const BETA = 'hope-tiffin-beta';
 const STATUS_WORD = {
@@ -19,7 +19,7 @@ const STATUS_WORD = {
   'safety-refused': 'Safety gate refused', 'offers-recorded': 'Offers recorded',
   'awaiting-approval': 'Awaiting your approval',
   'recovery-needed': 'Rescue Recovery needed',
-  dispatched: 'Dispatched (demo)', completed: 'Completed (demo acknowledgement)',
+  dispatched: 'Dispatched (simulation)', completed: 'Completed (simulation acknowledgement)',
 };
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -127,7 +127,7 @@ function route(names, { broken = false, replanned = false, animate = false } = {
     `<svg viewBox="0 0 300 120" aria-hidden="true">` +
     `<path class="${pathCls}" pathLength="100" d="M30 90C100 90 140 30 270 30" fill="none" ` +
     `stroke-width="4" stroke-linecap="round"/>` +
-    `<circle cx="30" cy="90" r="11" fill="#C99A4A"/>` +
+    `<circle cx="30" cy="90" r="11" fill="#00847C"/>` +
     `<circle class="route-node${broken ? ' disconnected' : ''}" cx="270" cy="30" r="11"/></svg>`);
   box.append(el('p', '', broken
     ? 'Route blocked — recalculate before anything moves'
@@ -176,8 +176,8 @@ function render() {
   if (!batches.length) {
     setApprovalHighlight(false); setMapState(false, false);
     host.replaceChildren(el('div', 'banner', el('div', '', el('h2', '', 'No surplus listed yet'),
-      el('p', '', 'Run the demo, or list food in the restaurant portal.')),
-    button('Run the demo rescue', () => document.getElementById('start-demo')?.click(), 'run-demo')));
+      el('p', '', 'Start a rescue, or list food in the restaurant portal.')),
+    button('Start a rescue', () => document.getElementById('start-demo')?.click(), 'run-demo')));
     prevKey = key; prevStatus = s.status; prevPlanVersion = planVersion; prevCounts = null;
     return;
   }
@@ -196,7 +196,7 @@ function render() {
   const awaitingFresh = Boolean(withdrew && moved.length && s.status === 'awaiting-approval');
 
   const title = broken ? (withdrew ? `Hope Tiffin withdrew. ${open} meals need a new home.` : 'The rider is unavailable.')
-    : done ? 'Dispatched (demo)' : plan ? `Plan ${plan.version} is ready for your review` : 'Waiting for kitchen offers';
+    : done ? 'Dispatched (simulation)' : plan ? `Plan ${plan.version} is ready for your review` : 'Waiting for kitchen offers';
   const note = broken ? 'The old plan is blocked. Recalculate, then approve before anything is dispatched.'
     : done ? 'No real food moves.'
     : awaitingFresh ? 'Replanned into Seva window 2. Awaiting your fresh approval — nothing is dispatched without it.'

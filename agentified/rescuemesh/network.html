@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5C4033">
+<meta name="theme-color" content="#143755">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235C4033'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D9A05B'/%3E%3C/svg%3E">
 <title>Network explorer — RescueMesh</title>
 <meta name="description" content="Inspect each peer site's public agent manifest, network, front agent and raw artifacts. Discovery fetches only; agent contact needs consent in the assistant.">
-<style>html{background:#F7F1E8}body{background:#F7F1E8}</style>
+<style>html{background:#F3F7FB}body{background:#F3F7FB}</style>
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="RescueMesh home">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#D9A05B" stroke-width="2.5"/><circle cx="17" cy="10" r="3.4" fill="#F7F1E8"/><circle cx="9" cy="22" r="3.4" fill="#EFE3D3"/><circle cx="25" cy="22" r="3.4" fill="#EFE3D3"/><path d="M17 13.5 10.5 19M17 13.5l6.5 5.5M12.5 22h9" stroke="#F7F1E8" stroke-width="1.8"/></svg>
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#55E3C3" stroke-width="2.5"/><circle cx="17" cy="10" r="3.4" fill="#F3F7FB"/><circle cx="9" cy="22" r="3.4" fill="#E4F2F6"/><circle cx="25" cy="22" r="3.4" fill="#E4F2F6"/><path d="M17 13.5 10.5 19M17 13.5l6.5 5.5M12.5 22h9" stroke="#F3F7FB" stroke-width="1.8"/></svg>
       <span>RescueMesh<small>Network explorer</small></span>
     </a>
     <nav class="main-nav" aria-label="Main">
@@ -56,7 +56,7 @@
       <button type="button" class="btn" id="prepare-question">Open draft in browser agent</button>
       <p role="status" id="draft-status"></p>
     </details>
-    <p><span class="demo-badge" data-demo-label>Synthetic demo data</span></p>
+    <p><span class="demo-badge" data-demo-label>Simulated data</span></p>
     <p class="controls">
       <button class="btn" id="retry-explorer" type="button">Re-fetch all manifests</button>
       <a class="btn secondary" href="command.html#assistant">Open project guide</a>
@@ -92,7 +92,7 @@
       <a href="rescuemesh_coordinator.network.json">network definition</a>
       <a href="links.json">peer links</a>
       <a href="network.html">network explorer</a>
-      <a href="command.html">60-second demo</a>
+      <a href="command.html">60-second simulation</a>
     </div>
   </section>
 </main>
@@ -101,7 +101,7 @@
   <div class="wrap footer-grid">
     <div><h3>RescueMesh</h3>
       <p>Good food deserves another destination.</p>
-      <p class="small"><span data-demo-label>Synthetic demo data</span>.</p></div>
+      <p class="small"><span data-demo-label>Simulated data</span>.</p></div>
     <nav aria-label="Footer"><h3>Pages</h3>
       <ul><li><a href="index.html">Home</a></li>
       <li><a href="restaurant.html">Restaurant portal</a></li>
@@ -114,7 +114,7 @@
   </div>
 </footer>
 <p id="announcer" class="small" role="status" aria-live="polite" style="position:absolute;left:-999px"></p>
-<a class="ai-fab" href="command.html#assistant"><span class="ai-dot" aria-hidden="true"></span>Ask the Rescue Agent</a>
+<a class="ai-fab" href="command.html#assistant"><span class="ai-dot" aria-hidden="true"></span>Ask RescueMesh</a>
 <script defer src="analytics.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>

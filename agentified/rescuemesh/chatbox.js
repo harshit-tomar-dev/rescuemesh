@@ -16,20 +16,20 @@
   panel.innerHTML = `
     <div class="chatbox-head">
       <div><strong>${agentName} Agent</strong>
-      <span class="chatbox-status" role="status">${isMain ? "RescueMesh assistant" : "Guide ready · hosted AI on the main site"}</span></div>
+      <span class="chatbox-status" role="status">${isMain ? "RescueMesh assistant" : "Guide ready · Ask RescueMesh"}</span></div>
       <div class="chatbox-actions">
         <button type="button" class="chatbox-close" aria-label="Close assistant panel">×</button>
       </div>
     </div>
     <div class="chatbox-body" data-lenis-prevent>
       <p class="chatbox-note">${isMain
-        ? "<strong>Ask RescueMesh AI</strong> — ask anything, no API key or sign-in needed. Synthetic demo data only; safety decisions are deterministic code."
+        ? "<strong>Ask RescueMesh AI</strong> — ask anything, no API key or sign-in needed. Simulation data only; safety decisions are deterministic code."
         : "Instant <strong>Guide</strong> answers here. For realtime AI chat, use <strong>RescueMesh AI</strong> on the main site — no API key needed."}</p>
       <div class="chatbox-hosted"></div>
       <div class="prompt-chips chatbox-chips" role="group" aria-label="Quick prompts"></div>
       <div class="chatbox-guide" aria-live="polite"></div>
       <details class="chatbox-advanced">
-        <summary>Advanced: Open Agentic Web agent (bring your own key)</summary>
+        <summary>Developer tools · Open Agentic Web</summary>
         <p class="small muted">For judges/developers: the official runtime agent can call peer
         sites with your own provider key and your consent. Everyday questions above need no key.</p>
         <button type="button" class="chatbox-gear prompt-chip" aria-label="Open advanced AI model settings"><span aria-hidden="true">⚙</span> AI model settings</button>
@@ -91,7 +91,7 @@
     if (status) {
       const sync = () => {
         const t = status.textContent || "";
-        if (!isMain) statusPill.textContent = "Guide ready · hosted AI on the main site";
+        if (!isMain) statusPill.textContent = "Guide ready · Ask RescueMesh";
       };
       sync(); new MutationObserver(sync).observe(status, { childList: true, characterData: true, subtree: true });
     }
@@ -188,10 +188,10 @@
      visitors need no key. Official BYOK agent below remains for conformance. */
 if (isMain) {
     panel.querySelector('.chatbox-head strong').textContent = 'RescueMesh assistant';
-    statusPill.textContent = 'Synthetic demo · read only';
+    statusPill.textContent = 'Simulation · read only';
     panel.querySelector('.chatbox-note').remove();
     const box = panel.querySelector('.chatbox-hosted');
-    box.innerHTML = `<div class="hosted-head"><strong>Rescue desk</strong><button class="chat-clear" type="button">New chat</button></div>
+    box.innerHTML = `<div class="hosted-head"><strong>Your rescue plan</strong><button class="chat-clear" type="button">New chat</button></div>
       <div class="local-model">
         <button type="button" class="prompt-chip" id="enable-local">Enable local AI</button>
         <span id="model-progress" role="status">Qwen · 429 MB from Hugging Face. Runs on this device. Desktop recommended.</span>
@@ -200,10 +200,16 @@ if (isMain) {
       <form class="hosted-form"><label class="sr-only" for="hosted-input">Ask about RescueMesh</label>
       <textarea id="hosted-input" rows="2" maxlength="2000" placeholder="Ask about your rescue…"></textarea>
       <button type="submit" class="btn accent">Send</button></form>
-      <p class="chat-privacy">Project guide answers stay here. Without local AI, open questions may share chat history and counts with the hosted model. Keep private details out of chat.</p>`;
+      <p class="chat-privacy">Plan answers stay here. Open questions may go to a hosted model. Leave out private details.</p>`;
     const log = box.querySelector('.hosted-log'), form = box.querySelector('form');
     const input = form.querySelector('textarea'), send = form.querySelector('button');
     const clear = box.querySelector('.chat-clear');
+    const options = document.createElement('details');
+    options.className = 'model-options';
+    options.innerHTML = '<summary>Optional on-device AI</summary>';
+    options.append(box.querySelector('.local-model'));
+    box.after(options);
+    box.insertBefore(chips, form);
     const history = [], deviceHistory = [];
     const reply = (source, text) => {
       const d = document.createElement('div');
@@ -218,8 +224,8 @@ if (isMain) {
       log.scrollTop = log.scrollHeight;
       return d;
     };
-    const load = box.querySelector('#enable-local');
-    const progress = box.querySelector('#model-progress');
+    const load = options.querySelector('#enable-local');
+    const progress = options.querySelector('#model-progress');
     let generator, loading = false;
     load.onclick = async () => {
       if (send.disabled || loading) return;
@@ -234,7 +240,7 @@ if (isMain) {
         generator = module;
         load.hidden = true;
         progress.textContent = 'Local AI ready · Qwen 0.5B · Messages stay on this device. AI can be wrong. Approval does not verify food safety.';
-        statusPill.textContent = 'Local AI · Synthetic demo';
+        statusPill.textContent = 'Local AI · Simulation';
         input.focus();
       } catch {
         progress.textContent = 'Model could not load. Check storage and connection or use the project guide.';
@@ -245,7 +251,7 @@ if (isMain) {
       history.length = deviceHistory.length = 0;
       log.replaceChildren();
       input.value = '';
-      reply('Welcome', 'What would you like to check? I can explain the current plan, a rejected batch or your next step.');
+      reply('Welcome', 'Ask about a batch, a kitchen or the next step. I’ll use the plan on this page.');
     }
     reset();
     clear.onclick = () => { reset(); input.focus(); };
@@ -271,11 +277,14 @@ if (isMain) {
         return;
       }
       send.disabled = clear.disabled = true;
+      if (log.childElementCount === 1 && log.querySelector('strong')?.textContent === 'Welcome') log.replaceChildren();
       reply('', text);
+      let fallback = 'Try Current status or open the command centre.';
       const waiting = reply('Checking', 'One moment…');
       try {
         const [{App}, helper] = await Promise.all([import('./app.js'), import('./js/assistant.js')]);
         const state = App.page.getState();
+        fallback = helper.answer('Current status', state, () => App.page.checkDispatch({}));
         const local = (quick || !generator || /dispatch|deadline|status|pickup code|password|secret|approve/i.test(text)) && helper.answer(text, state, () => App.page.checkDispatch({
           demoOverride: document.getElementById('demo-override')?.checked === true
         }));
@@ -304,7 +313,7 @@ if (isMain) {
           window.rmTrack?.('hosted_chat_used');
         }
         waiting.remove();
-        reply(local ? 'Project guide · local' : device ? (generator ? 'Local AI · Qwen' : 'On-device AI') : 'Hosted AI', result);
+        reply(local ? 'RescueMesh guide' : device ? (generator ? 'Local AI · Qwen' : 'On-device AI') : 'Hosted AI', result);
         // Never forward device-only conversations to a hosted model.
         if (!local) {
           const turns = device ? deviceHistory : history;
@@ -313,7 +322,11 @@ if (isMain) {
         }
       } catch {
         waiting.remove();
-        const error = reply(generator ? 'Local model unavailable' : 'Hosted AI unavailable', generator ? 'Try a shorter question or choose a guide prompt.' : 'Enable local AI above for key-free generation, or choose a guide prompt.');
+        if (!generator) {
+          reply('RescueMesh guide', 'I couldn’t reach the language model. Here’s the current plan. ' + fallback);
+          return;
+        }
+        const error = reply('Local model unavailable', 'Try a shorter question or choose a guide prompt.');
         const retry = document.createElement('button');
         retry.type = 'button'; retry.className = 'prompt-chip'; retry.textContent = 'Retry';
         retry.onclick = () => { if (!send.disabled) { retry.remove(); ask(text); } };

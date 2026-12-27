@@ -11,6 +11,12 @@ export function snapshot(s) {
 
 export function answer(question, s, check) {
   const q = question.trim().toLowerCase();
+  if (/^(hi|hello|hey|help|what can you do)\b[!?. ]*$/.test(q))
+    return 'I can explain the kitchen split, check deadlines or show what happens if Hope cancels. Choose a question below to get started.';
+  if (/sign.?up|login|sign in|how.*access|download/.test(q))
+    return 'Open Command centre and select Plan 40 meals. The rescue workflow and guide work without registration or a model download.';
+  if (/how.*(list|donate|add|offer).*food|restaurant portal/.test(q))
+    return 'Choose Restaurant, enter a sample batch with quantity, allergens and deadlines, then check the plan in Command centre. Use fictional information only.';
   const a = snapshot(s);
   const idle = 'There is no current plan. Open Command Centre and choose Plan 40 meals to start the synthetic walkthrough.';
   const recovering = s.status === 'recovery-needed';
@@ -36,11 +42,11 @@ export function answer(question, s, check) {
   if (/\b(hi|hello|hey|help)\b|what can you/.test(q) && q.length < 35)
     return 'I can explain RescueMesh, check your meal counts and deadlines, or tell you why dispatch is blocked. Try “Current status” or “How do I list food?”';
   if (/who is|which kitchen|capacity|seva|hope tiffin|ngo/.test(q) && !/withdraw|recover|allocat|how many|milk|unmet|dairy|status/.test(q))
-    return 'Seva Kitchen has 25 places in the first window and 15 in a recovery window. Hope Tiffin accepts up to 15 dairy-free meals. SwiftSeva offers transport. These are demo capacities. Ask for current status to see actual placement in this simulation.';
+    return 'Seva Kitchen has 25 places in the first window and 15 in a recovery window. Hope Tiffin accepts up to 15 dairy-free meals. SwiftSeva offers transport. These are simulation capacities. Ask for current status to see actual placement in this simulation.';
   if (/withdraw|pulls? out|cancel|recover|what changed/.test(q)) {
     if (recovering) return next + ' ' + a.unmet + ' meals currently lack a kitchen.';
     if (s.recovery && s.plan) return 'Plan v' + a.version + ' now places ' + a.placed + ' of ' + a.total + ' meals. ' + next;
-    return 'In the guided demo, losing Hope’s offer leaves 15 meals without a kitchen. Dispatch stops. Recalculate to check Seva’s second window. The new plan requires fresh approval.';
+    return 'In the guided simulation, losing Hope’s offer leaves 15 meals without a kitchen. Dispatch stops. Recalculate to check Seva’s second window. The new plan requires fresh approval.';
   }
   if (/dispatch|approv|blocked|reject plan|send the rider/.test(q)) {
     if (!s.plan) return idle;
@@ -57,7 +63,7 @@ export function answer(question, s, check) {
     }).join('\n') + '\nLocal times. A countdown alone cannot establish food safety.';
   }
   if (/milk|allerg|dairy|food safety|safe to/.test(q))
-    return 'Hope accepts dairy-free meals. In Evening Harvest, B1 declares milk and wheat, so Hope rejects it. Seva takes B1. Missing safety information blocks matching. This demo cannot certify food safety.';
+    return 'Hope accepts dairy-free meals. In Evening Harvest, B1 declares milk and wheat, so Hope rejects it. Seva takes B1. Missing safety information blocks matching. This simulation cannot certify food safety.';
   if (/volunteer|rider|transport|aarav/.test(q)) {
     if (recovering) return next;
     return s.plan?.transport?.volunteerName ? 'The plan lists ' + s.plan.transport.volunteerName + ' for simulated transport. ' + next : 'No rider is listed in the current plan.';
@@ -67,8 +73,8 @@ export function answer(question, s, check) {
     return a.placed + ' of ' + a.total + ' meals placed · ' + a.unmet + ' unmet\nSeva Kitchen ' + a.seva + ' · Hope Tiffin ' + a.hope + '\n' + next;
   }
   if (/network|peer|consent|agentic|interoperab/.test(q))
-    return 'Network Explorer reads public manifests from four sites. To call a partner, open the advanced browser agent. It asks for consent before contact. The guided demo uses simulated offers.';
-  if (/demo|start|walkthrough|how.*work|what is rescuemesh/.test(q))
+    return 'Network Explorer reads public manifests from four sites. To call a partner, open the advanced browser agent. It asks for consent before contact. The guided simulation uses simulated offers.';
+  if (/demo|simulation|start|walkthrough|explain rescue|what does rescue|tell me about rescue|how.*work|what is rescuemesh/.test(q))
     return 'A restaurant lists batches. Two kitchens offer capacity and a rider offers transport. Open Command Centre, choose Plan 40 meals, simulate Hope withdrawing and recalculate. Review the revised allocation before deciding.';
   return null;
 }
@@ -81,7 +87,7 @@ export async function deviceAnswer(question, state, history, model = globalThis.
     if (await model.availability() !== 'available') return null;
     session = await model.create({ initialPrompts: [{
       role: 'system',
-      content: 'Answer only about RescueMesh, a synthetic food rescue demo. Be concise. Seva has 25 places and 15 recovery places. Hope is dairy-free and has 15 places. SwiftSeva provides transport. Browser agents need consent. Deterministic rules decide allocation. Humans approve dispatch. You are read-only. Do not claim any action, real delivery or food safety certification. Current synthetic plan: ' + JSON.stringify(snapshot(state))
+      content: 'Answer only about RescueMesh, a synthetic food rescue simulation. Be concise. Seva has 25 places and 15 recovery places. Hope is dairy-free and has 15 places. SwiftSeva provides transport. Browser agents need consent. Deterministic rules decide allocation. Humans approve dispatch. You are read-only. Do not claim any action, real delivery or food safety certification. Current synthetic plan: ' + JSON.stringify(snapshot(state))
     }, ...history.slice(-4)] });
     const answer = await session.prompt(question, { signal: AbortSignal.timeout(18000) });
     return answer?.trim().slice(0, 4000) || null;
