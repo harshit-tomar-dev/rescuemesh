@@ -233,7 +233,7 @@ if (isMain) {
         });
         generator = module;
         load.hidden = true;
-        progress.textContent = 'Local AI ready · Qwen 0.5B · Messages stay on this device.';
+        progress.textContent = 'Local AI ready · Qwen 0.5B · Messages stay on this device. AI can be wrong. Approval does not verify food safety.';
         statusPill.textContent = 'Local AI · Synthetic demo';
         input.focus();
       } catch {
