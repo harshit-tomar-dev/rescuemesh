@@ -981,9 +981,16 @@ body{padding-bottom:5rem}
 
 
 :root{--serif:Manrope,system-ui,sans-serif;--shadow:0 12px 34px #102c4810}
-body{background:#f4f8fc;color:#152c47}
+body{
+  min-height:100vh;
+  color:#152c47;
+  background:
+    radial-gradient(ellipse 80% 75vh at 100% 0%,#ccf1e7,transparent 95%),
+    radial-gradient(ellipse 82% 88vh at 0% 0%,#dae9fb,transparent 95%),
+    linear-gradient(120deg,#edf4fc,#f8fbfc 48%,#e5f7f3);
+}
 h1,h2,h3{letter-spacing:-.035em}
-.home-hero{background:radial-gradient(ellipse at 85% 30%,#c8f7ef,transparent 51%);border-radius:28px}
+.home-hero{background:transparent;border-radius:28px}
 .home-hero .hero-title{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.055em;font-weight:800;color:#102a49}
 .home-hero .hero-title .line:last-child{color:#007769}
 .btn:not(.secondary):not(.danger),.ai-fab,#drill-step,.hosted-form .btn{background:#006e68;border-color:#006e68;color:white;box-shadow:0 5px 14px #006d6821}
@@ -1007,7 +1014,7 @@ h1,h2,h3{letter-spacing:-.035em}
 .model-options summary{cursor:pointer;font-weight:650}
 @media(max-width:520px){.chatbox-body{padding:.75rem}.chatbox-chips button.prompt-chip{font-size:.77rem;padding:.4rem .56rem}.home-hero .hero-title{font-size:clamp(1.7rem,7.5vw,2.4rem)}}
 
-.home-hero .hero-blob{background:radial-gradient(ellipse,#a9ede3,transparent 70%)}
+.home-hero .hero-blob{background:radial-gradient(ellipse,#bbefe56b,transparent 70%)}
 #rescue-tour{width:min(460px,94vw);max-height:90dvh;border:0;border-radius:24px;padding:clamp(18px,4vw,30px);color:#132e49;background:white;box-shadow:0 26px 100px #06192c55;font:inherit}
 #rescue-tour::backdrop{background:#071b36a6;backdrop-filter:blur(4px)}
 body:has(#rescue-tour[open]){overflow:hidden}
