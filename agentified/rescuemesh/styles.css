@@ -985,9 +985,9 @@ body{
   min-height:100vh;
   color:#152c47;
   background:
-    radial-gradient(ellipse 80% 75vh at 100% 0%,#ccf1e7,transparent 95%),
-    radial-gradient(ellipse 82% 88vh at 0% 0%,#dae9fb,transparent 95%),
-    linear-gradient(120deg,#edf4fc,#f8fbfc 48%,#e5f7f3);
+    radial-gradient(ellipse 80% 75vh at 100% 0%,#a9e3d6,transparent 95%),
+    radial-gradient(ellipse 82% 88vh at 0% 0%,#bbd6f4,transparent 95%),
+    linear-gradient(120deg,#dae9fa,#f1f7fb 48%,#d1eee8);
 }
 h1,h2,h3{letter-spacing:-.035em}
 .home-hero{background:transparent;border-radius:28px}
